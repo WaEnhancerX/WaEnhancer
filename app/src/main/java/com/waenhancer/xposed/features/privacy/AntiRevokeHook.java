@@ -73,6 +73,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import com.waenhancer.xposed.features.automation.PresenceToastsHook;
+import org.json.JSONObject;
 import java.lang.reflect.Constructor;
 import java.util.IdentityHashMap;
 import java.util.regex.Matcher;
@@ -329,12 +330,13 @@ public class AntiRevokeHook extends BaseFeature {
                                 // Fall through: never set a result here.
                             } else {
                                 // Incoming message being revoked by the sender.
-                                if (!isAntiRevokeEnabled()) return;
+                                String senderJid = extractSenderJid(fMessage);
+                                if (!isAntiRevokeEnabledFor(senderJid)) return;
                                 long now = System.currentTimeMillis();
                                 REVOKED_MESSAGES.put(keyId, now);
                                 DelMessageStore.getInstance(context).insertMessage(null, keyId, now);
                                 dispatchRealtimeRevokeUI(keyId, now);
-                                showDeletedMessageToast(extractSenderJid(fMessage), isGroupChat(fMessage));
+                                showDeletedMessageToast(senderJid, isGroupChat(fMessage));
                                 // Keep the original incoming message row. The anti-revoke
                                 // indicator is rendered from the persisted key below.
                                 param.setResult(blockedRevokeResult.create());
@@ -558,7 +560,8 @@ public class AntiRevokeHook extends BaseFeature {
                                 if (msgType != 15 && keyId != null) {
                                     // Incoming revokes are handled by the revoke-method hook when it is
                                     // installed; this database path is only its fallback.
-                                    boolean preserveIncoming = fromMe == 0 && isAntiRevokeEnabled()
+                                    boolean preserveIncoming = fromMe == 0
+                                            && isAntiRevokeEnabledFor(resolveChatJid(db, chatRowId))
                                             && !messageRevokeHooked;
                                     boolean preserveOwnRevoke = fromMe == 1 && isPreserveOwnRevokeEnabled();
 
@@ -625,7 +628,7 @@ public class AntiRevokeHook extends BaseFeature {
                     Integer fromMe = cv.getAsInteger("from_me");
 
                     boolean preserveIncoming = fromMe != null && fromMe == 0
-                            && isAntiRevokeEnabled() && !messageRevokeHooked;
+                            && isAntiRevokeEnabledFor(resolveSenderJid(db, cv)) && !messageRevokeHooked;
                     boolean preserveOwnRevoke = fromMe != null && fromMe == 1
                             && isPreserveOwnRevokeEnabled();
 
@@ -2607,6 +2610,19 @@ public class AntiRevokeHook extends BaseFeature {
         // preservation path as well.
         if (HideAntiRevokeProFeature.isEnabled(prefs) && HideAntiRevokeProFeature.isHiddenForActiveConversation(prefs)) return true;
         return isEnabled("anti_revoke", false);
+    }
+
+    /**
+     * Same decision as {@link #isAntiRevokeEnabled()}, but an explicit per-contact "AntiRevoke"
+     * rule (set from either the native Custom Privacy sheet or the app's per-contact screen)
+     * overrides the global switch for that one chat. Was previously stored but never read here.
+     */
+    private boolean isAntiRevokeEnabledFor(@Nullable String chatJid) {
+        boolean global = isAntiRevokeEnabled();
+        if (chatJid == null) return global;
+        JSONObject rule = CustomPrivacyHook.getContactPrivacy(context, prefs, chatJid);
+        if (rule == null || !rule.has("AntiRevoke")) return global;
+        return rule.optBoolean("AntiRevoke", global);
     }
 
     private boolean isPreserveOwnRevokeEnabled() {

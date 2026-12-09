@@ -20,6 +20,7 @@ public final class RevokeSqliteBindingChecks {
     volatile boolean messageRevokeHooked, statusRevokeHooked;
 
     private boolean isAntiRevokeEnabled() { return messages; }
+    private boolean isAntiRevokeEnabledFor(String chatJid) { return messages; }
     private boolean isAntiRevokeStatusEnabled() { return statuses; }
     private boolean isPreserveOwnRevokeEnabled() { return own; }
     private void showDeletedMessageToast(String sender) { toasts.add(sender); }
