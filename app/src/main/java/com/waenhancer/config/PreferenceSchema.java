@@ -129,6 +129,7 @@ public final class PreferenceSchema {
         add(entries, "background_color", Type.INT, Sensitivity.PUBLIC_SETTING, Store.PUBLIC);
         add(entries, "backup_privacy_notice_seen", Type.BOOLEAN, Sensitivity.RUNTIME, Store.PRIVATE);
         add(entries, "blueonreply", Type.BOOLEAN, Sensitivity.PUBLIC_SETTING, Store.PUBLIC);
+        add(entries, "bottom_bar_mode", Type.STRING, Sensitivity.PUBLIC_SETTING, Store.PUBLIC);
         add(entries, "bootloader_spoofer", Type.BOOLEAN, Sensitivity.PUBLIC_SETTING, Store.PUBLIC);
         add(entries, "bootloader_spoofer_custom", Type.BOOLEAN, Sensitivity.PUBLIC_SETTING, Store.PUBLIC);
         add(entries, "bootloader_spoofer_xml", Type.STRING, Sensitivity.SECRET, Store.PRIVATE);
