@@ -334,7 +334,7 @@ public class AntiRevokeHook extends BaseFeature {
                                 REVOKED_MESSAGES.put(keyId, now);
                                 DelMessageStore.getInstance(context).insertMessage(null, keyId, now);
                                 dispatchRealtimeRevokeUI(keyId, now);
-                                showDeletedMessageToast(extractSenderJid(fMessage));
+                                showDeletedMessageToast(extractSenderJid(fMessage), isGroupChat(fMessage));
                                 // Keep the original incoming message row. The anti-revoke
                                 // indicator is rendered from the persisted key below.
                                 param.setResult(blockedRevokeResult.create());
@@ -523,7 +523,7 @@ public class AntiRevokeHook extends BaseFeature {
                                 // No sender identity was verified by this query.
                                 DelMessageStore.getInstance(context).insertMessage(null, keyId, now);
                             }
-                            showDeletedMessageToast(null);
+                            showDeletedStatusToast(null);
                         } catch (Throwable t) {
                             // Query/close failures leave the host operation untouched. Once a
                             // verified plan suppresses it, marker failures must not delete the rows.
@@ -569,8 +569,9 @@ public class AntiRevokeHook extends BaseFeature {
                                         DelMessageStore.getInstance(context).insertMessage(String.valueOf(chatRowId), keyId, now);
                                         dispatchRealtimeRevokeUI(keyId, now);
                                         String senderJid = resolveJidRowId(db, senderJidRowId);
-                                        if (senderJid == null) senderJid = resolveChatJid(db, chatRowId);
-                                        showDeletedMessageToast(senderJid);
+                                        String chatJid = resolveChatJid(db, chatRowId);
+                                        if (senderJid == null) senderJid = chatJid;
+                                        showDeletedMessageToast(senderJid, isGroupJid(chatJid));
                                         param.setResult(0);
                                     } else if (preserveOwnRevoke) {
                                         // Own-message "delete for everyone" with preserve enabled:
@@ -644,7 +645,7 @@ public class AntiRevokeHook extends BaseFeature {
                             } else if (preserveIncoming && alreadyPreserved) {
                                 // Incoming revokes have no outbound work to complete. Keep the
                                 // original row and discard only their local placeholder.
-                                showDeletedMessageToast(resolveSenderJid(db, cv));
+                                showDeletedMessageToast(resolveSenderJid(db, cv), isGroupInsert(db, cv));
                                 param.setResult(-1L);
                             } else if (preserveIncoming) {
                                 // Fallback: incoming type-15 not seen in delete hook yet.
@@ -653,7 +654,7 @@ public class AntiRevokeHook extends BaseFeature {
                                 REVOKED_MESSAGES.put(keyId, now);
                                 DelMessageStore.getInstance(context).insertMessage(null, keyId, now);
                                 dispatchRealtimeRevokeUI(keyId, now);
-                                showDeletedMessageToast(resolveSenderJid(db, cv));
+                                showDeletedMessageToast(resolveSenderJid(db, cv), isGroupInsert(db, cv));
                                 param.setResult(-1L);
                             }
                             // If neither: own message with preserve OFF — let WhatsApp write
@@ -726,8 +727,16 @@ public class AntiRevokeHook extends BaseFeature {
     }
 
     private void showDeletedMessageToast(@Nullable String senderJid) {
+        showDeletedMessageToast(senderJid, false);
+    }
+
+    private void showDeletedMessageToast(@Nullable String senderJid, boolean isGroup) {
         PresenceToastsHook.showDeletedMessageToast(
-                context, prefs, senderJid, uiHandler);
+                context, prefs, senderJid, uiHandler, isGroup);
+    }
+
+    private boolean isGroupJid(@Nullable String jid) {
+        return jid != null && jid.endsWith("@g.us");
     }
 
     private void showDeletedStatusToast(@Nullable String senderJid) {
@@ -759,6 +768,12 @@ public class AntiRevokeHook extends BaseFeature {
         if (jid != null) return jid;
         Long chatRowId = values.getAsLong("chat_row_id");
         return resolveChatJid(db, chatRowId != null ? chatRowId : 0L);
+    }
+
+    private boolean isGroupInsert(@NonNull SQLiteDatabase db, @NonNull ContentValues values) {
+        Long chatRowId = values.getAsLong("chat_row_id");
+        if (chatRowId == null) return false;
+        return isGroupJid(resolveChatJid(db, chatRowId));
     }
 
     @Nullable
@@ -800,6 +815,18 @@ public class AntiRevokeHook extends BaseFeature {
             if (!jid.contains("@broadcast")) return jid;
         }
         return candidates.isEmpty() ? null : candidates.iterator().next();
+    }
+
+    /** True when the FMessage/key graph carries a group JID anywhere within it. */
+    private boolean isGroupChat(@Nullable Object value) {
+        LinkedHashSet<String> candidates = new LinkedHashSet<>();
+        collectJids(value, 4,
+                Collections.newSetFromMap(new IdentityHashMap<>()),
+                candidates);
+        for (String jid : candidates) {
+            if (isGroupJid(jid)) return true;
+        }
+        return false;
     }
 
     private void collectJids(@Nullable Object value, int depth, @NonNull Set<Object> seen,

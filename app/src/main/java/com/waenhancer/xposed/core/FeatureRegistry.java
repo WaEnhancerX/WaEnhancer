@@ -728,7 +728,8 @@ public final class FeatureRegistry {
             PropsOverrideHook.setBooleanOverride(gate, metaAiFullyDisabled, false);
         }
         MediaQualityBypassHook.configurePropertyOverrides(
-                prefs.getBoolean("imagequality", false));
+                prefs.getBoolean("imagequality", false),
+                prefs.getBoolean("video_maxfps", false));
         for (FeatureEntry entry : features) {
             if (entry.policy == null || entry.policy.preHook == null || !isEntryEnabled(entry)) continue;
             try {
