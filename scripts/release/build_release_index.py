@@ -23,9 +23,9 @@ MAX_FILE_BYTES = 900_000
 CHANNEL_REPOS = {
     "stable": "Xposed-Modules-Repo/com.waenhancer",
     "beta": "Xposed-Modules-Repo/com.waenhancer",
-    "nightly": "WaEnhancerX/WaEnhancerX",
+    "nightly": "WaEnhancerX/WaEnhancer",
 }
-ALLOWED_REPOS = ("WaEnhancerX/WaEnhancerX", "Xposed-Modules-Repo/com.waenhancer")
+ALLOWED_REPOS = frozenset(CHANNEL_REPOS.values())
 VERSION = re.compile(r"^(\d+)\.(\d+)\.(\d+)(?:-(beta-(\d+)|nightly\.(\d+)))?$")
 DIGEST = re.compile(r"^sha256:([0-9a-f]{64})$")
 
