@@ -1,3 +1,5 @@
+# Modified for Yamikaze (fork of WaEnhancerX)
+# Modified for Yamikaze ( )
 name: "⚡ WhatsApp Compatibility / Hook Breakage"
 description: "Report hook failures, broken features, or crashes after a WhatsApp update"
 title: "[Compat]: "

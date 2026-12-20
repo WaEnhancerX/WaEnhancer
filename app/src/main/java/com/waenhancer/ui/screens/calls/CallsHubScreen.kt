@@ -100,6 +100,7 @@ import com.waenhancer.ui.components.WaexConfirmationBottomSheet
 import com.waenhancer.ui.components.WaexSearchBar
 import com.waenhancer.ui.components.StitchSwitch
 import com.waenhancer.ui.components.WaexTopBar
+import com.waenhancer.ui.components.YamikazeSegmentedTabs
 import com.waenhancer.ui.designsystem.WaexIcons
 import com.waenhancer.ui.designsystem.WaexTheme
 import com.waenhancer.ui.navigation.LocalWaexNavController
@@ -389,81 +390,21 @@ fun CallsHubScreen() {
                 .fillMaxSize()
                 .padding(paddingValues)
         ) {
-            // ── Top Sub-Tab Navigation Bar ──────────────────────────────────────────
-            BoxWithConstraints(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = spacing.pageMargin, vertical = 12.dp)
-                    .height(44.dp)
-                    .clip(radius.defaultShape)
-                    .background(colors.surfaceDim)
-                    .padding(3.dp)
-            ) {
-                val totalWidth = maxWidth
-                val tabWidth = totalWidth / 2
-                val tabOffset = if (selectedTab == "configs") 0.dp else tabWidth
-
-                val animatedOffset by animateDpAsState(
-                    targetValue = tabOffset,
-                    animationSpec = spring(
-                        dampingRatio = Spring.DampingRatioLowBouncy,
-                        stiffness = Spring.StiffnessLow
-                    ),
-                    label = "tab_offset"
-                )
-
-                // Sliding highlight box
-                Box(
-                    modifier = Modifier
-                        .offset(x = animatedOffset)
-                        .width(tabWidth)
-                        .fillMaxHeight()
-                        .clip(radius.defaultShape)
-                        .background(colors.surface)
-                        .border(1.dp, colors.outlineVariant, radius.defaultShape)
-                )
-
-                Row(
-                    modifier = Modifier.fillMaxSize(),
-                    horizontalArrangement = Arrangement.SpaceAround
-                ) {
-                    val configsLabel = stringResource(R.string.title_call_configurations)
-                    val recordingsLabel = if (recordingsList.isNotEmpty()) {
-                        "${stringResource(R.string.title_call_recordings)} (${recordingsList.size})"
-                    } else {
-                        stringResource(R.string.title_call_recordings)
-                    }
-                    listOf(
-                        "configs" to configsLabel,
-                        "recordings" to recordingsLabel
-                    ).forEach { (tabId, label) ->
-                        val isSelected = selectedTab == tabId
-                        val textColor by animateColorAsState(
-                            targetValue = if (isSelected) colors.primary else colors.onSurfaceVariant,
-                            animationSpec = tween(150),
-                            label = "tab_text_color"
-                        )
-
-                        Box(
-                            modifier = Modifier
-                                .fillMaxHeight()
-                                .weight(1f)
-                                .clickable(
-                                    interactionSource = remember { MutableInteractionSource() },
-                                    indication = null
-                                ) { selectedTab = tabId },
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Text(
-                                text = label,
-                                style = typography.bodyMd,
-                                fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-                                color = textColor
-                            )
-                        }
-                    }
-                }
+            val configsLabel = stringResource(R.string.title_call_configurations)
+            val recordingsLabel = if (recordingsList.isNotEmpty()) {
+                "${stringResource(R.string.title_call_recordings)} (${recordingsList.size})"
+            } else {
+                stringResource(R.string.title_call_recordings)
             }
+            YamikazeSegmentedTabs(
+                options = listOf(
+                    "configs" to configsLabel,
+                    "recordings" to recordingsLabel
+                ),
+                selectedId = selectedTab,
+                onSelect = { selectedTab = it },
+                modifier = Modifier.padding(horizontal = spacing.pageMargin, vertical = 12.dp)
+            )
 
             // ── Tab Content ────────────────────────────────────────────────────────
             AnimatedContent(
@@ -486,11 +427,10 @@ fun CallsHubScreen() {
                             .padding(bottom = 32.dp),
                         verticalArrangement = Arrangement.spacedBy(16.dp)
                     ) {
-                        // ── SWITCH TILE: ENABLE CALL BLOCKING ───────────────────────────
                         Surface(
                             shape = radius.bentoCardShape,
-                            color = colors.surfaceDim,
-                            border = BorderStroke(1.dp, colors.outlineVariant),
+                            color = colors.surfaceContainerLow,
+                            border = BorderStroke(0.85.dp, colors.outlineVariant.copy(alpha = 0.7f)),
                             modifier = Modifier.fillMaxWidth()
                         ) {
                             Row(
@@ -558,8 +498,8 @@ fun CallsHubScreen() {
 
                                 Surface(
                                     shape = radius.bentoCardShape,
-                                    color = colors.surfaceDim,
-                                    border = BorderStroke(1.dp, colors.outlineVariant),
+                                    color = colors.surfaceContainerLow,
+                                    border = BorderStroke(0.85.dp, colors.outlineVariant.copy(alpha = 0.7f)),
                                     modifier = Modifier.fillMaxWidth()
                                 ) {
                                     Column(modifier = Modifier.fillMaxWidth()) {
@@ -759,8 +699,8 @@ fun CallsHubScreen() {
 
                             Surface(
                                 shape = radius.bentoCardShape,
-                                color = colors.surfaceDim,
-                                border = BorderStroke(1.dp, colors.outlineVariant),
+                                color = colors.surfaceContainerLow,
+                                border = BorderStroke(0.85.dp, colors.outlineVariant.copy(alpha = 0.7f)),
                                 modifier = Modifier.fillMaxWidth()
                             ) {
                                 Column(modifier = Modifier.fillMaxWidth()) {
@@ -848,8 +788,8 @@ fun CallsHubScreen() {
 
                                 Surface(
                                     shape = radius.bentoCardShape,
-                                    color = colors.surfaceDim,
-                                    border = BorderStroke(1.dp, colors.outlineVariant),
+                                    color = colors.surfaceContainerLow,
+                                    border = BorderStroke(0.85.dp, colors.outlineVariant.copy(alpha = 0.7f)),
                                     modifier = Modifier.fillMaxWidth()
                                 ) {
                                     Column(modifier = Modifier.padding(16.dp)) {
@@ -1035,10 +975,10 @@ fun CallsHubScreen() {
                                             Box(
                                                 modifier = Modifier
                                                     .clip(RoundedCornerShape(20.dp))
-                                                    .background(if (selected) colors.primary.copy(alpha = 0.14f) else colors.surfaceDim)
+                                                    .background(if (selected) colors.primaryContainer else colors.surfaceContainer)
                                                     .border(
-                                                        1.dp,
-                                                        if (selected) colors.primary else colors.outlineVariant,
+                                                        0.85.dp,
+                                                        if (selected) colors.primary else colors.outlineVariant.copy(alpha = 0.65f),
                                                         RoundedCornerShape(20.dp)
                                                     )
                                                     .clickable { recordingAppFilter = packageName }
@@ -1111,10 +1051,10 @@ fun CallsHubScreen() {
                                 }
                                 Surface(
                                     shape = radius.bentoCardShape,
-                                    color = if (isSelected || isActive) colors.primary.copy(alpha = 0.08f) else colors.surfaceDim,
+                                    color = if (isSelected || isActive) colors.primaryContainer.copy(alpha = 0.45f) else colors.surfaceContainerLow,
                                     border = BorderStroke(
-                                        1.dp,
-                                        if (isSelected || isActive) colors.primary else colors.outlineVariant
+                                        0.85.dp,
+                                        if (isSelected || isActive) colors.primary else colors.outlineVariant.copy(alpha = 0.7f)
                                     ),
                                     modifier = Modifier
                                         .fillMaxWidth()
@@ -1324,7 +1264,7 @@ fun CallsHubScreen() {
                                                         Icon(
                                                             imageVector = if (isActive && isAudioPlaying) Icons.Rounded.Pause else WaexIcons.Play,
                                                             contentDescription = if (isActive && isAudioPlaying) "Pause" else UiText.get(R.string.waex_ui_play, "Play"),
-                                                            tint = if (isActive && isAudioPlaying) Color.White else colors.primary,
+                                                            tint = if (isActive && isAudioPlaying) colors.onPrimary else colors.primary,
                                                             modifier = Modifier.size(20.dp)
                                                         )
                                                     }

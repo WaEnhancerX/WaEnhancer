@@ -1,8 +1,9 @@
+<!-- Modified for Yamikaze ( ) -->
 # Security Policy
 
 ## Supported Versions
 
-Security updates and patches are actively applied to the following versions of WAEX:
+Security updates and patches are actively applied to the following versions of Yamikaze:
 
 | Version | Supported          |
 | ------- | ------------------ |
@@ -14,12 +15,12 @@ Security updates and patches are actively applied to the following versions of W
 
 ## Reporting a Vulnerability
 
-The WAEX team takes security seriously. If you discover a security vulnerability in this project, please report it responsibly so we can investigate and address it promptly.
+The Yamikaze project takes security seriously. If you discover a security vulnerability in this project, please report it responsibly so we can investigate and address it promptly.
 
 ### How to Report
 
 1. **Do not create a public issue or discussion.**
-2. Send an email to **[hello@mubashar.dev](mailto:hello@mubashar.dev)** with the subject line `[SECURITY] WAEX Vulnerability Report`.
+2. Use GitHub's private vulnerability reporting via [Security Advisories](https://github.com/yadavnikhil03/Yamikaze/security/advisories/new).
 3. In your report, please include:
    - A clear description of the vulnerability.
    - Step-by-step instructions or Proof of Concept (PoC) to reproduce the issue.
@@ -38,7 +39,7 @@ The WAEX team takes security seriously. If you discover a security vulnerability
 
 ## Security Considerations
 
-WAEX operates as an Android application with hook extensions (such as Xposed/LSPosed). As such:
+Yamikaze operates as an Android application with hook extensions (such as Xposed/LSPosed). As such:
 - We prioritize user data integrity, privacy, and prevention of unintended privilege escalation.
 - We do not store or transmit sensitive communication data externally without explicit user authorization.
 - All dependencies are audited regularly for known CVEs.

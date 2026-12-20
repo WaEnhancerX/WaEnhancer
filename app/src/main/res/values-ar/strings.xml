@@ -1,26 +1,26 @@
 <resources>
-    <string name="app_name">Wa Enhancer X</string>
+    <string name="app_name">Yamikaze</string>
     <string name="xposed_description">إطار عمل تعزيزي معياري لتطبيقي WhatsApp وWhatsApp Business.</string>
     <string name="about_title">حول والاعتمادات</string>
-    <string name="maintainer">mubashardev</string>
-    <string name="developer">تم التطوير بواسطة مباشر ديف</string>
+    <string name="maintainer">Nikhil Yadav (@yadavnikhil03)</string>
+    <string name="developer">تم التطوير بواسطة yadavnikhil03 (WaEnhancerX / Mubashar Dev)</string>
     <string name="about_section_title">نبذة</string>
-    <string name="about_info">WaEnhancer X عبارة عن وحدة Xpose متقدمة تم تصميمها وتطويرها بواسطة Mubashar Dev والتي تعمل على الارتقاء بتجربة WhatsApp الخاصة بك من خلال ميزات الخصوصية المتطورة والتخصيص الجمالي والأدوات القوية.</string>
+    <string name="about_info">Yamikaze عبارة عن وحدة Xpose متقدمة تم تصميمها وتطويرها بواسطة yadavnikhil03 (fork of WaEnhancerX by Mubashar Dev) والتي تعمل على الارتقاء بتجربة WhatsApp الخاصة بك من خلال ميزات الخصوصية المتطورة والتخصيص الجمالي والأدوات القوية.</string>
     <string name="installation">التثبيت</string>
-    <string name="installation_desc">1. تأكد من أن جهازك مزوّد بحق الوصول إلى الجذر.\n2. قم بتثبيت Xpose Framework على جهازك.\n3. قم بتنزيل WaEnhancer X من قسم \"الإجراءات\".\n4. قم بتثبيت WaEnhancer X APK.\n5. قم بتمكين وحدة WaEnhancer X في تطبيق Xpose Installer.</string>
+    <string name="installation_desc">1. تأكد من أن جهازك مزوّد بحق الوصول إلى الجذر.\n2. قم بتثبيت Xpose Framework على جهازك.\n3. قم بتنزيل Yamikaze من قسم \"الإجراءات\".\n4. قم بتثبيت Yamikaze APK.\n5. قم بتمكين وحدة Yamikaze في تطبيق Xpose Installer.</string>
     <string name="community">المجتمع</string>
     <string name="go_to_telegram">قناة التليجرام</string>
     <string name="go_to_github">مشكلات جيثب</string>
     <string name="contributors">المساهمين</string>
     <string name="contributor">مساهم</string>
     <string name="stargazers_title">أنصارنا</string>
-    <string name="stargazers_thank_you">شكرًا لك على دعم WaEnhancerX</string>
+    <string name="stargazers_thank_you">شكرًا لك على دعم Yamikaze</string>
     <string name="stargazers_message">كل نجم يساعد المزيد من الناس على اكتشاف المشروع. هذا الجدار مخصص لكل من أظهر دعمه.</string>
     <string name="stargazers_last_updated">آخر تحديث: %1$s</string>
     <string name="support">الدعم</string>
-    <string name="support_desc">إذا واجهت أي مشكلات أو كانت لديك أسئلة حول WaEnhancer X، فيرجى زيارة Telegram.</string>
+    <string name="support_desc">إذا واجهت أي مشكلات أو كانت لديك أسئلة حول Yamikaze، فيرجى زيارة Telegram.</string>
     <string name="license">الترخيص</string>
-    <string name="license_desc">هذا المشروع مرخص بموجب ترخيص Apache 2.0 - راجع ملف الترخيص للحصول على التفاصيل.\n\nتم تطوير WaEnhancer X بشكل مستقل بواسطة Mubashar Dev. إنه ليس تابعًا أو معتمدًا أو مرتبطًا بأي شكل من الأشكال بشركة WhatsApp Inc. أو Meta Platforms, Inc. ويتم توفير هذا المشروع \"كما هو\" للأغراض البحثية والتعليمية. استخدم على مسؤوليتك الخاصة. قد يؤدي سوء استخدام هذه الأداة إلى عواقب قانونية.</string>
+    <string name="license_desc">هذا المشروع مرخص بموجب ترخيص Apache 2.0 - راجع ملف الترخيص للحصول على التفاصيل.\n\nتم تطوير Yamikaze بشكل مستقل بواسطة yadavnikhil03 (fork of WaEnhancerX by Mubashar Dev). إنه ليس تابعًا أو معتمدًا أو مرتبطًا بأي شكل من الأشكال بشركة WhatsApp Inc. أو Meta Platforms, Inc. ويتم توفير هذا المشروع \"كما هو\" للأغراض البحثية والتعليمية. استخدم على مسؤوليتك الخاصة. قد يؤدي سوء استخدام هذه الأداة إلى عواقب قانونية.</string>
     <string name="show_message_device_source">إظهار مصدر جهاز الرسالة</string>
     <string name="show_message_device_source_sum">يوضح ما إذا كانت الرسالة قد تم إرسالها من الجهاز الأساسي أو من جهاز مرتبط</string>
     <string name="message_sent_via_phone">تم إرسال هذه الرسالة عبر الهاتف</string>
@@ -33,7 +33,7 @@
     <string name="nav_search">بحث</string>
     <string name="module_settings_title">إعدادات الوحدة</string>
     <string name="app_theme_title">موضوع التطبيق</string>
-    <string name="app_theme_desc">اختر كيف يبدو WAEX</string>
+    <string name="app_theme_desc">اختر كيف يبدو Yamikaze</string>
     <string name="choose_app_theme">اختر موضوع التطبيق</string>
     <string name="theme_follow_system">اتبع النظام</string>
     <string name="theme_light">النور</string>
@@ -61,7 +61,7 @@
     <string name="filter_all">الكل</string>
     <string name="requires_pro">يتطلب برو</string>
     <string name="pro_feature_tag">برو</string>
-    <string name="dashboard_title">WaEnhancerX</string>
+    <string name="dashboard_title">Yamikaze</string>
     <string name="module_active">الوحدة نشطة</string>
     <string name="module_inactive">الوحدة غير نشطة</string>
     <string name="module_active_version">الوحدة النشطة • v%s</string>
@@ -154,8 +154,8 @@
     <string name="feat_show_dndmode_desc">إظهار زر وضع DND على شريط أدوات الشاشة الرئيسية</string>
     <string name="feat_restartbutton_title">تمكين زر إعادة التشغيل</string>
     <string name="feat_restartbutton_desc">إضافة زر في الشاشة الرئيسية لإعادة تشغيل التطبيق</string>
-    <string name="feat_open_wae_title">تمكين زر WAEX</string>
-    <string name="feat_open_wae_desc">إضافة زر في الشاشة الرئيسية أو إعدادات الواتساب لفتح Wa Enhancer</string>
+    <string name="feat_open_wae_title">تمكين زر Yamikaze</string>
+    <string name="feat_open_wae_desc">إضافة زر في الشاشة الرئيسية أو إعدادات الواتساب لفتح Yamikaze</string>
     <string name="feat_message_bomber_title">رسالة منفذها</string>
     <string name="feat_message_bomber_desc">إرسال سلسلة قصيرة ومؤجلة من الرسائل من داخل دردشة الواتس اب</string>
     <string name="feat_anti_edit_messages_title">إظهار سجل التعديلات</string>
@@ -325,7 +325,7 @@
     <string name="diag_hma_sheet_desc">نظرة عامة على قواعد عزل Hide My Applist التي تؤثر على حزم الأهداف وظهور الموديول.</string>
     <string name="diag_btn_fix">إصلاح</string>
     <string name="diag_hma_fix_title">إصلاح عزل التطبيقات</string>
-    <string name="diag_hma_fix_message">سيؤدي هذا إلى تعديل إعدادات Hide My Applist لإزالة قواعد حظر الموديول والإعدادات المسبقة من %1$s، مما يسمح لـ WaEnhancerX بالعمل بشكل صحيح.</string>
+    <string name="diag_hma_fix_message">سيؤدي هذا إلى تعديل إعدادات Hide My Applist لإزالة قواعد حظر الموديول والإعدادات المسبقة من %1$s، مما يسمح لـ Yamikaze بالعمل بشكل صحيح.</string>
     <string name="diag_hma_fix_success">تم تحديث قواعد عزل التطبيقات بنجاح</string>
     <string name="diag_hma_fix_failed">فشل تحديث إعدادات HMA</string>
     <string name="diag_label_android">أندرويد</string>
@@ -440,7 +440,7 @@
     <string name="waex_ui_github_rate_limited_desc" formatted="false">تم الوصول إلى الحد الأقصى لواجهة برمجة تطبيقات GitHub. اسحب للتحديث أو أعد المحاولة بعد بضع دقائق.</string>
     <string name="waex_ui_native_igstatus" formatted="false">IGStatus أصلي</string>
     <string name="waex_ui_network_timeout_message" formatted="false">استغرق الطلب وقتاً طويلاً. تحقق من اتصالك وأعد المحاولة.</string>
-    <string name="waex_ui_network_unreachable_message" formatted="false">تعذر على WAEX الوصول إلى الخدمة. تحقق من اتصالك وأعد المحاولة.</string>
+    <string name="waex_ui_network_unreachable_message" formatted="false">تعذر على Yamikaze الوصول إلى الخدمة. تحقق من اتصالك وأعد المحاولة.</string>
     <string name="waex_ui_show_as_deleted" formatted="false">إظهار كرسالة محذوفة</string>
     <string name="waex_ui_show_as_deleted_desc" formatted="false">عرض الرسائل المحذوفة باستخدام تصميم واتساب الأصلي للرسائل المحذوفة</string>
 </resources>

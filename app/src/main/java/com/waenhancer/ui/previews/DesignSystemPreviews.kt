@@ -58,7 +58,7 @@ fun DesignSystemDashboard() {
     Scaffold(
         topBar = {
             WaexTopBar(
-                title = "Wa Enhancer X",
+                title = "Yamikaze",
                 actions = {
                     IconButton(onClick = {}) {
                         Icon(imageVector = WaexIcons.Refresh, contentDescription = "Refresh", tint = colors.onSurface)

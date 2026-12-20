@@ -33,7 +33,9 @@ fun WaexSearchBar(
     TextField(
         value = query,
         onValueChange = onQueryChange,
-        modifier = modifier.fillMaxWidth(),
+        modifier = modifier
+            .fillMaxWidth()
+            .neumorphicInset(cornerRadius = 16.dp, depth = 3.dp, containerColor = colors.surfaceContainerLow),
         textStyle = typography.bodyLg,
         placeholder = {
             androidx.compose.material3.Text(
@@ -66,9 +68,9 @@ fun WaexSearchBar(
         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
         keyboardActions = KeyboardActions(onSearch = { onSearch?.invoke() }),
         colors = TextFieldDefaults.colors(
-            focusedContainerColor = colors.surfaceContainerHigh,
-            unfocusedContainerColor = colors.surfaceContainerHigh,
-            disabledContainerColor = colors.surfaceContainerLow,
+            focusedContainerColor = androidx.compose.ui.graphics.Color.Transparent,
+            unfocusedContainerColor = androidx.compose.ui.graphics.Color.Transparent,
+            disabledContainerColor = androidx.compose.ui.graphics.Color.Transparent,
             focusedIndicatorColor = androidx.compose.ui.graphics.Color.Transparent,
             unfocusedIndicatorColor = androidx.compose.ui.graphics.Color.Transparent,
             disabledIndicatorColor = androidx.compose.ui.graphics.Color.Transparent,

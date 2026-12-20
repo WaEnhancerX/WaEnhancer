@@ -1,20 +1,22 @@
 package com.waenhancer.ui.components
 
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.tween
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.KeyboardArrowDown
 import androidx.compose.material3.Icon
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -25,23 +27,21 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.waenhancer.ui.designsystem.WaexTheme
 
-/**
- * Sticky Category Section Header used across preference screens.
- * Designed to pin to the top of LazyColumn lists with a solid background
- * to prevent scrolled content bleed-through.
- *
- * Includes an animated collapse/expand button, expanded by default.
- */
 @Composable
 fun WaexCategoryHeader(
     title: String,
     modifier: Modifier = Modifier,
     icon: ImageVector? = null,
     isExpanded: Boolean = true,
-    onToggleExpand: (() -> Unit)? = null
+    onToggleExpand: (() -> Unit)? = null,
+    subtitle: String? = null,
+    activeCount: Int = 0,
+    totalCount: Int = 0
 ) {
     val colors = WaexTheme.colors
     val typography = WaexTheme.typography
@@ -49,7 +49,7 @@ fun WaexCategoryHeader(
 
     val rotationDegrees by animateFloatAsState(
         targetValue = if (isExpanded) 180f else 0f,
-        animationSpec = tween(durationMillis = 250),
+        animationSpec = YamikazeMotion.fastSpatial(),
         label = "collapse_chevron"
     )
 
@@ -71,58 +71,92 @@ fun WaexCategoryHeader(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(vertical = 4.dp),
+                .padding(vertical = 3.dp),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
+            horizontalArrangement = Arrangement.spacedBy(10.dp)
         ) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                modifier = Modifier.weight(1f, fill = false)
-            ) {
-                if (icon != null) {
-                    Box(
-                        modifier = Modifier
-                            .size(26.dp)
-                            .background(colors.primary.copy(alpha = 0.12f), CircleShape),
-                        contentAlignment = Alignment.Center
-                    ) {
+            if (icon != null) {
+                Surface(
+                    shape = RoundedCornerShape(10.dp),
+                    color = if (activeCount > 0) colors.primaryContainer else colors.surfaceContainerLow,
+                    border = BorderStroke(
+                        0.85.dp,
+                        if (activeCount > 0) colors.primary.copy(alpha = 0.25f) else colors.outlineVariant.copy(alpha = 0.7f)
+                    ),
+                    modifier = Modifier.size(32.dp)
+                ) {
+                    Box(contentAlignment = Alignment.Center) {
                         Icon(
                             imageVector = icon,
                             contentDescription = null,
-                            tint = colors.primary,
-                            modifier = Modifier.size(15.dp)
+                            tint = if (activeCount > 0) colors.primary else colors.onSurfaceVariant,
+                            modifier = Modifier.size(16.dp)
                         )
                     }
                 }
+            }
+            Column(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(1.dp)
+            ) {
                 Text(
                     text = title,
-                    style = typography.bodyLg,
+                    style = typography.titleMd,
                     fontWeight = FontWeight.Bold,
-                    color = colors.onSurface
+                    color = if (activeCount > 0) colors.primary else colors.onSurface,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
                 )
+                if (subtitle != null) {
+                    Text(
+                        text = subtitle,
+                        style = typography.bodySm,
+                        fontSize = 11.sp,
+                        color = colors.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
+            }
+            if (totalCount > 0 && activeCount > 0) {
+                Surface(
+                    shape = RoundedCornerShape(9.dp),
+                    color = colors.primaryContainer
+                ) {
+                    Text(
+                        text = "$activeCount active",
+                        style = typography.labelSm,
+                        fontSize = 10.5.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = colors.onPrimaryContainer,
+                        modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp)
+                    )
+                }
             }
             if (onToggleExpand != null) {
-                Box(
+                Surface(
+                    shape = RoundedCornerShape(9.dp),
+                    color = colors.surfaceContainerLow,
+                    border = BorderStroke(0.85.dp, colors.outlineVariant.copy(alpha = 0.7f)),
                     modifier = Modifier
-                        .size(30.dp)
-                        .clip(CircleShape)
-                        .background(colors.surfaceContainerHighest.copy(alpha = 0.5f))
+                        .size(28.dp)
+                        .clip(RoundedCornerShape(9.dp))
                         .clickable(
                             interactionSource = remember { MutableInteractionSource() },
                             indication = null,
                             onClick = onToggleExpand
-                        ),
-                    contentAlignment = Alignment.Center
+                        )
                 ) {
-                    Icon(
-                        imageVector = Icons.Rounded.KeyboardArrowDown,
-                        contentDescription = if (isExpanded) "Collapse section" else "Expand section",
-                        tint = colors.onSurfaceVariant,
-                        modifier = Modifier
-                            .size(18.dp)
-                            .graphicsLayer { rotationZ = rotationDegrees }
-                    )
+                    Box(contentAlignment = Alignment.Center) {
+                        Icon(
+                            imageVector = Icons.Rounded.KeyboardArrowDown,
+                            contentDescription = if (isExpanded) "Collapse section" else "Expand section",
+                            tint = colors.onSurfaceVariant,
+                            modifier = Modifier
+                                .size(17.dp)
+                                .graphicsLayer { rotationZ = rotationDegrees }
+                        )
+                    }
                 }
             }
         }

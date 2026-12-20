@@ -224,8 +224,8 @@ fun SupportedVersionsScreen() {
 
                 Surface(
                     shape = radius.mdShape,
-                    color = colors.surfaceDim,
-                    border = BorderStroke(1.dp, colors.outlineVariant),
+                    color = colors.surfaceContainerLow,
+                    border = BorderStroke(0.85.dp, colors.outlineVariant.copy(alpha = 0.7f)),
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
@@ -285,7 +285,7 @@ fun SupportedVersionsScreen() {
                                     fontWeight = FontWeight.SemiBold
                                 )
                                 Text(
-                                    text = UiText.get(R.string.waex_ui_force_waex_hooks_to_run_on_any_version, "Force WAEX hooks to run on any version without checking (Advanced)"),
+                                    text = UiText.get(R.string.waex_ui_force_waex_hooks_to_run_on_any_version, "Force Yamikaze hooks to run on any version without checking (Advanced)"),
                                     style = typography.labelSm,
                                     color = colors.onSurfaceVariant
                                 )
@@ -356,8 +356,8 @@ fun SupportedVersionsScreen() {
                 item {
                     Surface(
                         shape = radius.mdShape,
-                        color = colors.surfaceDim.copy(alpha = 0.5f),
-                        border = BorderStroke(1.dp, colors.outlineVariant),
+                        color = colors.surfaceContainer,
+                        border = BorderStroke(0.85.dp, colors.outlineVariant.copy(alpha = 0.6f)),
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Box(modifier = Modifier.padding(20.dp), contentAlignment = Alignment.Center) {
@@ -435,8 +435,8 @@ fun SupportedVersionsScreen() {
                         val wildcard = UniversalVersionValidator.toWildcard(cleanVer)
                         Surface(
                             shape = radius.smShape,
-                            color = colors.surfaceDim,
-                            border = BorderStroke(1.dp, colors.outlineVariant),
+                            color = colors.surfaceContainerLow,
+                            border = BorderStroke(0.85.dp, colors.outlineVariant.copy(alpha = 0.7f)),
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .clickable {
@@ -465,7 +465,7 @@ fun SupportedVersionsScreen() {
                                         color = colors.onSurface
                                     )
                                     Text(
-                                        text = "${app.packageName} • v$cleanVer",
+                                        text = "${app.packageName} | v$cleanVer",
                                         style = typography.labelSm,
                                         color = colors.onSurfaceVariant
                                     )
@@ -514,10 +514,10 @@ private fun AppVersionStatusCard(
 
     Surface(
         shape = radius.mdShape,
-        color = colors.surfaceDim,
+        color = colors.surfaceContainerLow,
         border = BorderStroke(
-            1.dp,
-            if (!isInstalled) colors.outlineVariant
+            0.85.dp,
+            if (!isInstalled) colors.outlineVariant.copy(alpha = 0.7f)
             else if (isSupported) colors.success.copy(alpha = 0.55f)
             else colors.warning.copy(alpha = 0.6f)
         ),
@@ -537,15 +537,15 @@ private fun AppVersionStatusCard(
                                 .size(40.dp)
                                 .clip(CircleShape)
                                 .background(
-                                    if (packageName == "com.whatsapp") Color(0xFF25D366).copy(alpha = 0.15f)
-                                    else Color(0xFF3B82F6).copy(alpha = 0.15f)
+                                    if (packageName == "com.whatsapp") colors.primaryContainer
+                                    else colors.secondaryContainer
                                 ),
                             contentAlignment = Alignment.Center
                         ) {
                             Icon(
                                 imageVector = Icons.Rounded.Security,
                                 contentDescription = appName,
-                                tint = if (packageName == "com.whatsapp") Color(0xFF25D366) else Color(0xFF3B82F6),
+                                tint = if (packageName == "com.whatsapp") colors.onPrimaryContainer else colors.onSecondaryContainer,
                                 modifier = Modifier.size(20.dp)
                             )
                         }
@@ -688,8 +688,8 @@ private fun VersionRuleItem(
 
     Surface(
         shape = radius.smShape,
-        color = colors.surfaceDim,
-        border = BorderStroke(1.dp, colors.outlineVariant),
+        color = colors.surfaceContainerLow,
+        border = BorderStroke(0.85.dp, colors.outlineVariant.copy(alpha = 0.7f)),
         modifier = Modifier.fillMaxWidth()
     ) {
         Row(

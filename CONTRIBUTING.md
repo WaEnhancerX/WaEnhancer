@@ -1,4 +1,4 @@
-# Contributing to WAEX
+# Contributing to Yamikaze
 
 Contributions to code, translations, documentation and reproducible test cases are
 welcome. Follow the [Code of Conduct](CODE_OF_CONDUCT.md), inspect existing issues
@@ -7,18 +7,15 @@ and pull requests, and keep each contribution focused.
 ## Getting started
 
 Fork the project, clone your fork, and create a topic branch based on current
-upstream `main`:
+`main`:
 
 ```bash
-git clone https://github.com/YOUR_GITHUB_USER/WaEnhancerX.git
-cd WaEnhancerX
-git remote add upstream https://github.com/WaEnhancerX/WaEnhancerX.git
+git clone https://github.yadavnikhil03/Yamikaze.git
+cd Yamikaze
+git remote add upstream https://github.com/yadavnikhil03/Yamikaze.git
 git fetch upstream
 git switch -c fix/my-change upstream/main
 ```
-
-The public source and its standalone QA can be reviewed without access to the
-private licensing module. Full Android builds have additional prerequisites.
 
 ## Development setup
 
@@ -31,7 +28,7 @@ The following values are declared by the checked-in build configuration:
 | Gradle distribution | 9.1.0 declared by the wrapper properties | [gradle-wrapper.properties](gradle/wrapper/gradle-wrapper.properties) |
 | Android Gradle Plugin | 9.0.1 | [version catalog](gradle/libs.versions.toml) |
 | Kotlin | Catalog entry 2.0.20 | [version catalog](gradle/libs.versions.toml) |
-| Project modules | `:app`, `:licensing` | [settings.gradle.kts](settings.gradle.kts) |
+| Project modules | `:app` | [settings.gradle.kts](settings.gradle.kts) |
 
 Use Android Studio compatible with AGP 9.0.1; consult the
 [official Studio/AGP compatibility table](https://developer.android.com/build/releases/about-agp).
@@ -48,35 +45,11 @@ do not change those compatibility flags as an incidental documentation fix.
 
 ### Full APK builds
 
-The `:licensing` project requires a separate, authorized checkout of
-[`mubashardev/waex-licensing`](https://github.com/mubashardev/waex-licensing)
-at the repository's `licensing/` path. Although [.gitmodules](.gitmodules)
-declares that path and URL, the public revision documented here has no Git
-submodule entry (gitlink) and therefore pins no licensing commit.
-`git submodule update --init --recursive` alone does not obtain this module.
-Builders who already have access can obtain its repository with:
-
-```bash
-git clone https://github.com/mubashardev/waex-licensing.git licensing
-```
-
-Before building, check out a licensing revision confirmed compatible with the
-selected public app revision by the maintainers. Record both commit SHAs in the
-build evidence; the private repository's latest default branch is not an
-established compatibility pin. If a later public revision adds a gitlink, use and
-record that pinned revision. The current public
-[source QA workflow](.github/workflows/source-qa.yml) does not fetch or build
-`licensing`.
-
-Both Debug and Release use `releaseConfig`, which requires a keystore whose
-certificate matches the fingerprint checked in `app/build.gradle.kts`. The
-configuration accepts `androidStoreFile`, `androidStorePassword`,
-`androidKeyAlias` and `androidKeyPassword` as Gradle properties or entries in local
-`local.properties`. Configure those authorized values and the local Android SDK
-without committing credentials. A missing module or signing key is a build
-prerequisite failure; the public QA path below remains available.
-
-With those prerequisites present:
+The `:app` module is fully self-contained and builds without any private
+submodule or upstream keystore. Configure the Android SDK (and optional Release
+signing properties `androidStoreFile`, `androidStorePassword`, `androidKeyAlias`,
+`androidKeyPassword` in `local.properties` or Gradle properties) without
+committing credentials, then run:
 
 ```bash
 ./gradlew :app:assembleDebug
@@ -85,8 +58,8 @@ With those prerequisites present:
 
 The configured artifacts are:
 
-- `app/build/outputs/apk/debug/WaEnhancerX-v<VERSION_NAME>_debug.apk`
-- `app/build/outputs/apk/release/WaEnhancerX-v<VERSION_NAME>_release.apk`
+- `app/build/outputs/apk/debug/Yamikaze-v<VERSION_NAME>_debug.apk`
+- `app/build/outputs/apk/release/Yamikaze-v<VERSION_NAME>_release.apk`
 
 `VERSION_NAME` and `VERSION_CODE` come from
 [gradle.properties](gradle.properties). Release enables code minification and
@@ -134,7 +107,7 @@ LSPosed/WhatsApp acceptance.
 ## Reporting issues
 
 Search existing issues first. Include steps to reproduce, the affected setting,
-WAEX version/commit and Debug or Release variant, exact target package/version,
+Yamikaze version/commit and Debug or Release variant, exact target package/version,
 Android version, and the loaded root/hook framework. State whether the problem
 survives a target-process restart and whether the manager shows a preference,
 compatibility or injection error. Share relevant redacted diagnostics; omit
@@ -169,8 +142,8 @@ and sample identity without redistributing the host binary.
 
 The implemented source map is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 `app` contains the manager UI, configuration, preferences, update code, bridge and
-Xposed features; `licensing` is the required, separately obtained private module. There are no separate
-`core-ui`, `feature-*` or `plugin-host` Gradle modules in this tree.
+Xposed features. There are no separate
+`core-ui`, `feature-*`, `licensing` or `plugin-host` Gradle modules in this tree.
 
 Use existing Compose/Material components for manager UI and the existing native
 view helpers where host hooks require Android views. Keep persisted keys and types

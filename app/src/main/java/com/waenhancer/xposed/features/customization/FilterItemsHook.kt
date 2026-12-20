@@ -1,8 +1,12 @@
+ // Modified for Yamikaze
 package com.waenhancer.xposed.features.customization
 
 import android.app.Activity
 import android.content.Context
 import android.content.SharedPreferences
+import android.content.res.ColorStateList
+import android.graphics.PorterDuff
+import android.graphics.PorterDuffColorFilter
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
@@ -10,7 +14,8 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.view.ViewTreeObserver
-import com.waenhancer.licensing.features.FilterItemsProFeature
+import android.widget.ImageView
+import android.widget.TextView
 import com.waenhancer.model.FilterItem
 import com.waenhancer.xposed.core.BaseFeature
 import com.waenhancer.xposed.core.ViewHookDispatcher
@@ -266,17 +271,28 @@ class FilterItemsHook(
     }
 
     private fun applyFilterToView(target: View, item: FilterItem) {
-        if (FilterItem.BEHAVIOR_GONE == item.behavior) {
-            removeFilteredView(target)
-        } else {
-            FilterItemsProFeature.applyProFilter(
-                target,
-                item.behavior,
-                item.color,
-                item.opacity,
-                item.scale,
-                prefs
-            )
+        when (item.behavior) {
+            FilterItem.BEHAVIOR_GONE -> removeFilteredView(target)
+            FilterItem.BEHAVIOR_COLOR -> applyColorFilter(target, item.color)
+            FilterItem.BEHAVIOR_OPACITY -> {
+                target.alpha = item.opacity.coerceIn(0, 100) / 100f
+            }
+            FilterItem.BEHAVIOR_RESIZE -> {
+                val scale = item.scale.coerceIn(0.1f, 3.0f)
+                target.scaleX = scale
+                target.scaleY = scale
+            }
+        }
+    }
+
+    private fun applyColorFilter(target: View, color: Int) {
+        when (target) {
+            is ImageView -> {
+                target.imageTintList = ColorStateList.valueOf(color)
+                target.colorFilter = PorterDuffColorFilter(color, PorterDuff.Mode.SRC_IN)
+            }
+            is TextView -> target.setTextColor(color)
+            else -> target.setBackgroundColor(color)
         }
     }
 

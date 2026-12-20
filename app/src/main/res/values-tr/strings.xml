@@ -1,26 +1,26 @@
 <resources>
-    <string name="app_name">Wa Enhancer X</string>
+    <string name="app_name">Yamikaze</string>
     <string name="xposed_description">WhatsApp ve WhatsApp Business için modüler geliştirme çerçevesi.</string>
     <string name="about_title">Hakkında ve Krediler</string>
-    <string name="maintainer">mubashardev</string>
-    <string name="developer">Mubashar Dev tarafından geliştirildi</string>
+    <string name="maintainer">Nikhil Yadav (@yadavnikhil03)</string>
+    <string name="developer">yadavnikhil03 (fork of WaEnhancerX by Mubashar Dev) tarafından geliştirildi</string>
     <string name="about_section_title">Hakkında</string>
-    <string name="about_info">WaEnhancer X, Mubashar Dev tarafından tasarlanıp geliştirilen, en son gizlilik özellikleri, estetik özelleştirme ve güçlü araçlarla WhatsApp deneyiminizi geliştiren gelişmiş bir Xposed modülüdür.</string>
+    <string name="about_info">Yamikaze, yadavnikhil03 (fork of WaEnhancerX by Mubashar Dev) tarafından tasarlanıp geliştirilen, en son gizlilik özellikleri, estetik özelleştirme ve güçlü araçlarla WhatsApp deneyiminizi geliştiren gelişmiş bir Xposed modülüdür.</string>
     <string name="installation">Kurulum</string>
-    <string name="installation_desc">1. Cihazınızın rootlandığından emin olun.\n2. Xposed Framework\'ü cihazınıza yükleyin.\n3. Eylemler bölümünden WaEnhancer X\'i indirin.\n4. WaEnhancer X APK\'sını yükleyin.\n5. Xposed Installer uygulamasında WaEnhancer X modülünü etkinleştirin.</string>
+    <string name="installation_desc">1. Cihazınızın rootlandığından emin olun.\n2. Xposed Framework\'ü cihazınıza yükleyin.\n3. Eylemler bölümünden Yamikaze\'i indirin.\n4. Yamikaze APK\'sını yükleyin.\n5. Xposed Installer uygulamasında Yamikaze modülünü etkinleştirin.</string>
     <string name="community">Topluluk</string>
     <string name="go_to_telegram">Telegram Kanalı</string>
     <string name="go_to_github">GitHub Sorunları</string>
     <string name="contributors">Katkıda Bulunanlar</string>
     <string name="contributor">Katkıda Bulunan</string>
     <string name="stargazers_title">Destekçilerimiz</string>
-    <string name="stargazers_thank_you">WaEnhancerX\'i desteklediğiniz için teşekkür ederiz</string>
+    <string name="stargazers_thank_you">Yamikaze\'i desteklediğiniz için teşekkür ederiz</string>
     <string name="stargazers_message">Her yıldız daha fazla kişinin projeyi keşfetmesine yardımcı oluyor. Bu duvar desteğini gösteren herkes içindir.</string>
     <string name="stargazers_last_updated">Son güncelleme: %1$s</string>
     <string name="support">Destek</string>
-    <string name="support_desc">WaEnhancer X ile ilgili herhangi bir sorunla karşılaşırsanız veya sorularınız varsa lütfen Telegram\'ı ziyaret edin.</string>
+    <string name="support_desc">Yamikaze ile ilgili herhangi bir sorunla karşılaşırsanız veya sorularınız varsa lütfen Telegram\'ı ziyaret edin.</string>
     <string name="license">Lisans</string>
-    <string name="license_desc">Bu proje Apache Lisansı 2.0 kapsamında lisanslanmıştır - ayrıntılar için LİSANS dosyasına bakın.\n\nWaEnhancer X, Mubashar Dev tarafından bağımsız olarak geliştirilmiştir. WhatsApp Inc. veya Meta Platforms, Inc. ile hiçbir bağlantısı yoktur, bunlar tarafından desteklenmez veya bunlarla herhangi bir şekilde ilişkili değildir. Bu proje, araştırma ve eğitim amaçlı olarak \"olduğu gibi\" sağlanmaktadır. Riski size ait olmak üzere kullanın. Bu aracın yanlış kullanımı yasal sonuçlara yol açabilir.</string>
+    <string name="license_desc">Bu proje Apache Lisansı 2.0 kapsamında lisanslanmıştır - ayrıntılar için LİSANS dosyasına bakın.\n\nYamikaze, yadavnikhil03 (fork of WaEnhancerX by Mubashar Dev) tarafından bağımsız olarak geliştirilmiştir. WhatsApp Inc. veya Meta Platforms, Inc. ile hiçbir bağlantısı yoktur, bunlar tarafından desteklenmez veya bunlarla herhangi bir şekilde ilişkili değildir. Bu proje, araştırma ve eğitim amaçlı olarak \"olduğu gibi\" sağlanmaktadır. Riski size ait olmak üzere kullanın. Bu aracın yanlış kullanımı yasal sonuçlara yol açabilir.</string>
     <string name="show_message_device_source">Mesaj Cihaz Kaynağını Göster</string>
     <string name="show_message_device_source_sum">Bir mesajın birincil cihazdan mı yoksa bağlı bir cihazdan mı gönderildiğini gösterir</string>
     <string name="message_sent_via_phone">Bu mesaj Telefon aracılığıyla gönderildi</string>
@@ -33,7 +33,7 @@
     <string name="nav_search">Ara</string>
     <string name="module_settings_title">Modül Ayarları</string>
     <string name="app_theme_title">Uygulama Teması</string>
-    <string name="app_theme_desc">WAEX\'in nasıl görüneceğini seçin</string>
+    <string name="app_theme_desc">Yamikaze\'in nasıl görüneceğini seçin</string>
     <string name="choose_app_theme">Uygulama temasını seçin</string>
     <string name="theme_follow_system">Sistemi takip et</string>
     <string name="theme_light">Işık</string>
@@ -61,7 +61,7 @@
     <string name="filter_all">Hepsi</string>
     <string name="requires_pro">Pro gerektirir</string>
     <string name="pro_feature_tag">Profesyonel</string>
-    <string name="dashboard_title">WaEnhancerX</string>
+    <string name="dashboard_title">Yamikaze</string>
     <string name="module_active">Modül Aktif</string>
     <string name="module_inactive">Modül Aktif Değil</string>
     <string name="module_active_version">Modül Aktif • v%s</string>
@@ -154,8 +154,8 @@
     <string name="feat_show_dndmode_desc">Ana ekran araç çubuğunda DND Modu düğmesini göster</string>
     <string name="feat_restartbutton_title">Yeniden Başlatma Düğmesini Etkinleştir</string>
     <string name="feat_restartbutton_desc">Uygulamayı Yeniden Başlatmak için Ana Ekrana düğme ekleyin</string>
-    <string name="feat_open_wae_title">WAEX Düğmesini Etkinleştir</string>
-    <string name="feat_open_wae_desc">Wa Enhancer\'ı açmak için Ana Ekrana veya WhatsApp Ayarlarına düğme ekleyin</string>
+    <string name="feat_open_wae_title">Yamikaze Düğmesini Etkinleştir</string>
+    <string name="feat_open_wae_desc">Yamikaze\'ı açmak için Ana Ekrana veya WhatsApp Ayarlarına düğme ekleyin</string>
     <string name="feat_message_bomber_title">Mesaj Bombacısı</string>
     <string name="feat_message_bomber_desc">WhatsApp sohbetinin içinden kısa, gecikmeli bir dizi mesaj gönderin</string>
     <string name="feat_anti_edit_messages_title">Düzenleme geçmişini göster</string>
@@ -440,7 +440,7 @@
     <string name="waex_ui_github_rate_limited_desc" formatted="false">GitHub API sınırına ulaşıldı. Yenilemek için aşağı çekin veya birkaç dakika sonra tekrar deneyin.</string>
     <string name="waex_ui_native_igstatus" formatted="false">Yerel IGStatus</string>
     <string name="waex_ui_network_timeout_message" formatted="false">İstek çok uzun sürdü. Bağlantınızı kontrol edip tekrar deneyin.</string>
-    <string name="waex_ui_network_unreachable_message" formatted="false">WAEX hizmete ulaşamadı. Bağlantınızı kontrol edip tekrar deneyin.</string>
+    <string name="waex_ui_network_unreachable_message" formatted="false">Yamikaze hizmete ulaşamadı. Bağlantınızı kontrol edip tekrar deneyin.</string>
     <string name="waex_ui_show_as_deleted" formatted="false">Silinmiş Mesaj Olarak Göster</string>
     <string name="waex_ui_show_as_deleted_desc" formatted="false">Silinen mesajları WhatsApp\'ın yerel silinmiş mesaj düzenini kullanarak görüntüleyin</string>
 </resources>

@@ -1,3 +1,4 @@
+ // Modified for Yamikaze
 package com.waenhancer.xposed.features.updates
 
 import com.waenhancer.app.R
@@ -59,7 +60,7 @@ object WhatsAppUpdateSheet {
             return
         }
         val availableTag = publicPrefs.getString("available_update_tag", availableVersion) ?: availableVersion
-        val availableName = publicPrefs.getString("available_update_name", "WaEnhancerX $availableVersion") ?: "WaEnhancerX $availableVersion"
+        val availableName = publicPrefs.getString("available_update_name", "Yamikaze $availableVersion") ?: "Yamikaze $availableVersion"
         val availableBody = publicPrefs.getString("available_update_changelog", "") ?: ""
 
         val now = System.currentTimeMillis()
@@ -82,13 +83,13 @@ object WhatsAppUpdateSheet {
                     .setPositiveButton(UiText.get(R.string.waex_ui_update_now, "Update Now")) { dialog, _ ->
                         try {
                             val intent = Intent().apply {
-                                setClassName("com.waenhancer", "com.waenhancer.app.MainActivity")
+                                setClassName("com.yamikaze", "com.waenhancer.app.MainActivity")
                                 putExtra("release_tag", availableTag)
                                 addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
                             }
                             activity.startActivity(intent)
                         } catch (t: Throwable) {
-                            XposedBridge.log("$TAG Failed to launch WaEnhancer: ${t.message}")
+                            XposedBridge.log("$TAG Failed to launch Yamikaze: ${t.message}")
                         }
                         dialog.dismiss()
                     }

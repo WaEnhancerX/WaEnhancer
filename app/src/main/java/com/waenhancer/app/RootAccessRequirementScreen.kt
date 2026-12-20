@@ -1,3 +1,4 @@
+// Modified for Yamikaze
 package com.waenhancer.app
 
 import com.waenhancer.app.R
@@ -104,7 +105,7 @@ fun RootAccessRequirementScreen(
             text = if (checking) {
                 UiText.get(R.string.waex_ui_approve_the_superuser_request_if_your, "Approve the superuser request if your root manager asks for permission.")
             } else {
-                UiText.get(R.string.waex_ui_waenhancerx_supports_rooted_devices_wi, "WaEnhancerX supports rooted devices with an approved Xposed framework only. The app cannot continue until root access is available.")
+                UiText.get(R.string.waex_ui_waenhancerx_supports_rooted_devices_wi, "Yamikaze supports rooted devices with an approved Xposed framework only. The app cannot continue until root access is available.")
             },
             style = typography.bodyMd,
             color = colors.onSurfaceVariant,
@@ -126,7 +127,7 @@ fun RootAccessRequirementScreen(
             ) {
                 RequirementRow(
                     title = UiText.get(R.string.waex_ui_why_this_is_required, "Why this is required"),
-                    description = UiText.get(R.string.waex_ui_root_lets_waenhancerx_verify_the_modul, "Root lets WAEnhancerX verify the module scope and supported runtime environment. Non-root injection methods such as LSPatch and Shizuku-based alternatives are not supported.")
+                    description = UiText.get(R.string.waex_ui_root_lets_waenhancerx_verify_the_modul, "Root lets Yamikaze verify the module scope and supported runtime environment. Non-root injection methods such as LSPatch and Shizuku-based alternatives are not supported.")
                 )
                 RequirementRow(
                     title = UiText.get(R.string.waex_ui_account_protection, "Account protection"),
@@ -177,7 +178,7 @@ fun RootAccessRequirementScreen(
             border = BorderStroke(1.dp, colors.outlineVariant)
         ) {
             Text(
-                text = UiText.get(R.string.waex_ui_exit_waenhancerx, "Exit WaEnhancerX"),
+                text = UiText.get(R.string.waex_ui_exit_waenhancerx, "Exit Yamikaze"),
                 style = typography.bodyMd,
                 color = colors.onSurface
             )

@@ -1,3 +1,4 @@
+ // Modified for Yamikaze
 package com.waenhancer.app
 
 import android.app.Application
@@ -9,7 +10,6 @@ import com.waenhancer.config.PreferenceRestartTracker
 import com.waenhancer.config.FeatureCatalog
 import dagger.hilt.android.HiltAndroidApp
 import android.content.Context
-import com.waenhancer.licensing.features.BootloaderSpooferFeature
 import com.waenhancer.utils.LocaleHelper
 import com.waenhancer.utils.WhatsAppPackageDetector
 import com.waenhancer.utils.UiText
@@ -46,7 +46,6 @@ class WaexApp : Application() {
         }
         DiagnosticsRecorder.installManagerCrashCapture(this)
         DiagnosticsRecorder.recordManagerStarted(this)
-        BootloaderSpooferFeature.syncDefaultKeyboxAsync(this)
         Thread({
             getExternalFilesDir(null)?.let { base ->
                 CallRecordingStore.get(this).importSidecars(File(base, "CallRecordings"))
@@ -78,7 +77,7 @@ class WaexApp : Application() {
         lateinit var instance: WaexApp
             private set
 
-        private val PREFERENCES_URI: Uri = Uri.parse("content://com.waenhancer.hookprovider/preferences")
-        private const val PREFERENCES_CHANGED_ACTION = "com.waenhancer.action.PREFERENCES_CHANGED"
+        private val PREFERENCES_URI: Uri = Uri.parse("content://com.yamikaze.hookprovider/preferences")
+        private const val PREFERENCES_CHANGED_ACTION = "com.yamikaze.action.PREFERENCES_CHANGED"
     }
 }

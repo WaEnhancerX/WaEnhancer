@@ -1,3 +1,4 @@
+ // Modified for Yamikaze
 package com.waenhancer.utils
 
 import android.content.BroadcastReceiver
@@ -53,7 +54,7 @@ internal data class RootProbeResult(val scope: LsposedScopeSnapshot, val runtime
 internal object RootProbe {
     private const val PS_BEGIN = "WAEX_PS_BEGIN"
     private const val PS_END = "WAEX_PS_END"
-    private const val MODULE_PACKAGE_NAME = "com.waenhancer"
+    private const val MODULE_PACKAGE_NAME = "com.yamikaze"
 
     /**
      * Only the target packages and the manager itself are kept. A full process list is 15 KB or more
@@ -106,8 +107,8 @@ internal object RootProbe {
  */
 object TargetAppManager {
 
-    private const val ACTION_TARGET_ACTIVE = "com.waenhancer.ACTION_TARGET_APP_ACTIVE"
-    private const val ACTION_REPORT_HOOKS = "com.waenhancer.action.REPORT_HOOKS"
+    private const val ACTION_TARGET_ACTIVE = "com.yamikaze.ACTION_TARGET_APP_ACTIVE"
+    private const val ACTION_REPORT_HOOKS = "com.yamikaze.action.REPORT_HOOKS"
     private const val REPORT_WAIT_MS = 2_500L
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)

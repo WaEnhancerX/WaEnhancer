@@ -236,7 +236,7 @@ fun TranscriptionLogSection() {
                         IconButton(
                             onClick = {
                                 val clipboard = context.getSystemService(ClipboardManager::class.java)
-                                clipboard?.setPrimaryClip(ClipData.newPlainText("WAEX Transcription Log", logText))
+                                clipboard?.setPrimaryClip(ClipData.newPlainText("Yamikaze Transcription Log", logText))
                                 Toast.makeText(context, UiText.get(R.string.waex_ui_log_copied, "Log copied"), Toast.LENGTH_SHORT).show()
                             },
                             enabled = logText.isNotBlank(),
@@ -280,8 +280,8 @@ fun TranscriptionLogSection() {
                 // Scrollable log terminal area
                 Surface(
                     shape = RoundedCornerShape(14.dp),
-                    color = colors.surfaceDim,
-                    border = androidx.compose.foundation.BorderStroke(1.dp, colors.outlineVariant.copy(alpha = 0.5f)),
+                    color = colors.surfaceContainer,
+                    border = androidx.compose.foundation.BorderStroke(0.85.dp, colors.outlineVariant.copy(alpha = 0.55f)),
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(380.dp)

@@ -347,14 +347,14 @@ private fun TargetOptionRow(app: HookedAppInfo, onClick: () -> Unit) {
     val typography = WaexTheme.typography
     Surface(
         shape = WaexTheme.radius.mdShape,
-        color = colors.surfaceDim,
-        border = BorderStroke(1.dp, colors.outlineVariant),
+        color = colors.surfaceContainerLow,
+        border = BorderStroke(0.85.dp, colors.outlineVariant.copy(alpha = 0.7f)),
         modifier = Modifier.fillMaxWidth().clickable(onClick = onClick)
     ) {
         Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(text = app.appName, style = typography.bodyMd, fontWeight = FontWeight.Bold, color = colors.onSurface)
             Text(
-                text = app.packageName + if (app.versionName.isNotBlank()) "  ·  v${app.versionName.removePrefix("v")}" else "",
+                text = app.packageName + if (app.versionName.isNotBlank()) " | v${app.versionName.removePrefix("v")}" else "",
                 style = typography.labelSm,
                 color = colors.onSurfaceVariant
             )
@@ -369,8 +369,8 @@ private fun InfoCard(
 ) {
     Surface(
         shape = WaexTheme.radius.mdShape,
-        color = WaexTheme.colors.surfaceDim,
-        border = BorderStroke(1.dp, borderColor),
+        color = WaexTheme.colors.surfaceContainerLow,
+        border = BorderStroke(0.85.dp, borderColor.copy(alpha = 0.7f)),
         modifier = Modifier.fillMaxWidth()
     ) {
         Column(modifier = Modifier.padding(16.dp)) { content() }

@@ -224,13 +224,13 @@ final class VoiceTranscriptionBridge {
             extras.putString(TranscriptionRequestHandler.EXTRA_FILE_NAME, name);
             Bundle result = HookProviderIpc.call(context,
                     TranscriptionRequestHandler.METHOD, null, extras);
-            if (result == null) return new Result(null, "WAEX did not answer");
+            if (result == null) return new Result(null, "Yamikaze did not answer");
             String text = result.getString(TranscriptionRequestHandler.RESULT_TEXT);
             if (text != null) return new Result(text, null);
             String error = result.getString(TranscriptionRequestHandler.RESULT_ERROR);
             return new Result(null, error == null ? "Unknown error" : error);
         } catch (Throwable t) {
-            return new Result(null, "WAEX unavailable (" + t.getClass().getSimpleName() + ")");
+            return new Result(null, "Yamikaze unavailable (" + t.getClass().getSimpleName() + ")");
         }
     }
 

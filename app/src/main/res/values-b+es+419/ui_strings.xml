@@ -106,7 +106,7 @@
     <string name="waex_ui_base_translation_dictionary_42_mb" formatted="false">"Diccionario base de traducción: 42 MB"</string>
     <string name="waex_ui_basic" formatted="false">"Básico"</string>
     <string name="waex_ui_basic_integrity_supported" formatted="false">"Compatible con integridad básica"</string>
-    <string name="waex_ui_be_the_first_supporter_featured_here_b" formatted="false">"Sé la primera persona en aparecer aquí: marca WaEnhancerX con una estrella en GitHub."</string>
+    <string name="waex_ui_be_the_first_supporter_featured_here_b" formatted="false">"Sé la primera persona en aparecer aquí: marca Yamikaze con una estrella en GitHub."</string>
     <string name="waex_ui_become_a_supporter" formatted="false">"Apoyar el proyecto"</string>
     <string name="waex_ui_behavior_change_color" formatted="false">"Acción: cambiar el color"</string>
     <string name="waex_ui_behavior" formatted="false">"Acción"</string>
@@ -155,7 +155,7 @@
     <string name="waex_ui_check_when_whatsapp_opens" formatted="false">"Buscar al abrir WhatsApp"</string>
     <string name="waex_ui_checking_root_access" formatted="false">"Comprobando el acceso de superusuario"</string>
     <string name="waex_ui_choose_color" formatted="false">"Elegir color"</string>
-    <string name="waex_ui_choose_where_to_show_the_waex_settings" formatted="false">"Elige dónde mostrar el acceso a los ajustes de WAEX"</string>
+    <string name="waex_ui_choose_where_to_show_the_waex_settings" formatted="false">"Elige dónde mostrar el acceso a los ajustes de Yamikaze"</string>
     <string name="waex_ui_classic_regular" formatted="false">"Clásico (normal)"</string>
     <string name="waex_ui_clear_all_custom_rules" formatted="false">"¿Borrar todas las reglas personalizadas?"</string>
     <string name="waex_ui_clear_all" formatted="false">"Borrar todo"</string>
@@ -187,7 +187,7 @@
     <string name="waex_ui_contact_rules" formatted="false">"Reglas por contacto"</string>
     <string name="waex_ui_contacts_access" formatted="false">"Acceso a los contactos"</string>
     <string name="waex_ui_contacts_with_custom_privacy_rules_wil" formatted="false">"Aquí aparecerán los contactos con reglas de privacidad personalizadas. Puedes configurarlas desde una conversación de WhatsApp."</string>
-    <string name="waex_ui_continue_to_waenhancerx" formatted="false">"Continuar a WaEnhancerX"</string>
+    <string name="waex_ui_continue_to_waenhancerx" formatted="false">"Continuar a Yamikaze"</string>
     <string name="waex_ui_convert_received_voice_notes_to_readab" formatted="false">"Convierte las notas de voz recibidas en texto dentro de las conversaciones."</string>
     <string name="waex_ui_copied_1_s_to_clipboard">"Se copió %1$s al portapapeles"</string>
     <string name="waex_ui_copied_status_text_to_clipboard" formatted="false">"Se copió el texto del estado al portapapeles"</string>
@@ -251,7 +251,7 @@
     <string name="waex_ui_dismiss" formatted="false">"Cerrar"</string>
     <string name="waex_ui_display_over_other_apps" formatted="false">"Mostrar sobre otras aplicaciones"</string>
     <string name="waex_ui_displays_the_custom_privacy_shortcut_i" formatted="false">"Muestra el acceso a la privacidad personalizada en ambas ubicaciones"</string>
-    <string name="waex_ui_dissociating_your_current_phone_will_r" formatted="false">"Si desvinculas este teléfono, WAEX volverá al plan gratuito y se reiniciará."</string>
+    <string name="waex_ui_dissociating_your_current_phone_will_r" formatted="false">"Si desvinculas este teléfono, Yamikaze volverá al plan gratuito y se reiniciará."</string>
     <string name="waex_ui_dnd_off" formatted="false">"No molestar: desactivado"</string>
     <string name="waex_ui_dnd_on" formatted="false">"No molestar: activado"</string>
     <string name="waex_ui_do_you_want_to_send_this_sticker_to_th" formatted="false">"¿Quieres enviar este sticker al chat?"</string>
@@ -294,7 +294,7 @@
     <string name="waex_ui_event_message_received" formatted="false">"Evento: mensaje recibido"</string>
     <string name="waex_ui_every_eligible_app_open" formatted="false">"Cada vez que se abre una aplicación habilitada"</string>
     <string name="waex_ui_everyone_no_block" formatted="false">"Todos (sin bloqueo)"</string>
-    <string name="waex_ui_exit_waenhancerx" formatted="false">"Salir de WaEnhancerX"</string>
+    <string name="waex_ui_exit_waenhancerx" formatted="false">"Salir de Yamikaze"</string>
     <string name="waex_ui_expand" formatted="false">"Expandir"</string>
     <string name="waex_ui_expand_1_s">"Expandir %1$s"</string>
     <string name="waex_ui_expires" formatted="false">"Vencimiento"</string>
@@ -330,7 +330,7 @@
     <string name="waex_ui_general" formatted="false">"General"</string>
     <string name="waex_ui_general_stability_improvements_and_bug" formatted="false">"Mejoras generales de estabilidad y correcciones de errores."</string>
     <string name="waex_ui_geometry_spacing" formatted="false">"Forma y espaciado"</string>
-    <string name="waex_ui_get_or_manage_license_via_waenhancerx" formatted="false">"Obtén o administra tu licencia mediante @waenhancerx_bot"</string>
+    <string name="waex_ui_get_or_manage_license_via_waenhancerx" formatted="false">"Obtén o administra tu licencia mediante @Yamikaze_bot"</string>
     <string name="waex_ui_get_whisper_models_over_wi_fi_automati" formatted="false">"Descarga modelos de Whisper automáticamente mediante Wi-Fi."</string>
     <string name="waex_ui_ghost_mode" formatted="false">"Modo fantasma"</string>
     <string name="waex_ui_ghost_mode_activated" formatted="false">"Modo fantasma activado"</string>
@@ -345,7 +345,7 @@
     <string name="waex_ui_groq_api_key" formatted="false">"Clave de API de Groq"</string>
     <string name="waex_ui_group_1_s_preserved">"Grupo • Conservados: %1$s"</string>
     <string name="waex_ui_grouped" formatted="false">"Agrupados"</string>
-    <string name="waex_ui_grouped_under_waex" formatted="false">"Agrupar en WAEX"</string>
+    <string name="waex_ui_grouped_under_waex" formatted="false">"Agrupar en Yamikaze"</string>
     <string name="waex_ui_groups" formatted="false">"Grupos"</string>
     <string name="waex_ui_hardware_locked_feature_activation" formatted="false">"Activación de funciones vinculada al dispositivo"</string>
     <string name="waex_ui_hd_upload" formatted="false">"Envío en HD"</string>
@@ -374,7 +374,7 @@
     <string name="waex_ui_hooks" formatted="false">"Interceptores"</string>
     <string name="waex_ui_horizontal_margin" formatted="false">"Margen horizontal"</string>
     <string name="waex_ui_how_to_configure_rules" formatted="false">"Cómo configurar las reglas"</string>
-    <string name="waex_ui_how_waex_items_appear_in_whatsapp_s_ho" formatted="false">"Cómo aparecen los elementos de WAEX en el menú de inicio de WhatsApp"</string>
+    <string name="waex_ui_how_waex_items_appear_in_whatsapp_s_ho" formatted="false">"Cómo aparecen los elementos de Yamikaze en el menú de inicio de WhatsApp"</string>
     <string name="waex_ui_hue" formatted="false">"Tono"</string>
     <string name="waex_ui_icon_label_spacing" formatted="false">"Espacio entre icono y texto"</string>
     <string name="waex_ui_icon_size" formatted="false">"Tamaño de los iconos"</string>
@@ -410,7 +410,7 @@
     <string name="waex_ui_instant_automated_delivery_via_telegra" formatted="false">"Entrega automática inmediata mediante el bot de Telegram"</string>
     <string name="waex_ui_instantly_rejects_and_shows_call_decli" formatted="false">"Rechaza de inmediato la llamada y muestra que fue rechazada"</string>
     <string name="waex_ui_integrity_estimate" formatted="false">"Estimación de integridad"</string>
-    <string name="waex_ui_invalid_key_format_expected_waex_xxxx" formatted="false">"El formato de la clave no es válido. Debe ser WAEX-XXXX-XXXX-XXXX."</string>
+    <string name="waex_ui_invalid_key_format_expected_waex_xxxx" formatted="false">"El formato de la clave no es válido. Debe ser Yamikaze-XXXX-XXXX-XXXX."</string>
     <string name="waex_ui_invalid_keybox_1_s">"Archivo de claves no válido: %1$s"</string>
     <string name="waex_ui_invalid_value" formatted="false">"Valor no válido"</string>
     <string name="waex_ui_ios_frosted_glass" formatted="false">"Cristal esmerilado de iOS"</string>
@@ -449,7 +449,7 @@
     <string name="waex_ui_manage_1_s">"Administrar %1$s"</string>
     <string name="waex_ui_manage_automation" formatted="false">"Administrar automatización"</string>
     <string name="waex_ui_manage_connected_devices" formatted="false">"Administrar dispositivos conectados"</string>
-    <string name="waex_ui_manage_license_via_telegram_waenhancer" formatted="false">"Administra tu licencia en Telegram con @waenhancerx_bot"</string>
+    <string name="waex_ui_manage_license_via_telegram_waenhancer" formatted="false">"Administra tu licencia en Telegram con @Yamikaze_bot"</string>
     <string name="waex_ui_manage_privacy_settings" formatted="false">"Administrar ajustes de privacidad"</string>
     <string name="waex_ui_managed_keybox_ready" formatted="false">"Archivo de claves administrado listo"</string>
     <string name="waex_ui_managed_keybox_unavailable" formatted="false">"Archivo de claves administrado no disponible"</string>
@@ -520,7 +520,7 @@
     <string name="waex_ui_open_locked_chats_uppercase" formatted="false">"ABRIR CHATS BLOQUEADOS"</string>
     <string name="waex_ui_open_locked_chats_label" formatted="false">"Abrir chats bloqueados"</string>
     <string name="waex_ui_open_to_hire" formatted="false">"Disponible para contratar"</string>
-    <string name="waex_ui_open_waex_settings" formatted="false">"Abrir ajustes de WAEX"</string>
+    <string name="waex_ui_open_waex_settings" formatted="false">"Abrir ajustes de Yamikaze"</string>
     <string name="waex_ui_open_your_github_profile" formatted="false">"Abrir tu perfil de GitHub"</string>
     <string name="waex_ui_optional_permissions" formatted="false">"Permisos opcionales"</string>
     <string name="waex_ui_opus_opus" formatted="false">"Opus (.opus)"</string>
@@ -532,7 +532,7 @@
     <string name="waex_ui_pending" formatted="false">"Pendiente"</string>
     <string name="waex_ui_per_contact_privacy" formatted="false">"Privacidad por contacto"</string>
     <string name="waex_ui_per_contact_privacy_is_currently_disab" formatted="false">"La privacidad por contacto está desactivada en Configuración."</string>
-    <string name="waex_ui_periodically_check_the_waenhancerx_rel" formatted="false">"Consulta periódicamente el servicio de actualizaciones de WaEnhancerX"</string>
+    <string name="waex_ui_periodically_check_the_waenhancerx_rel" formatted="false">"Consulta periódicamente el servicio de actualizaciones de Yamikaze"</string>
     <string name="waex_ui_permissive" formatted="false">"Permisivo"</string>
     <string name="waex_ui_photos_media_storage" formatted="false">"Fotos y archivos multimedia"</string>
     <string name="waex_ui_pill_design" formatted="false">"Diseño en forma de cápsula"</string>
@@ -540,7 +540,7 @@
     <string name="waex_ui_plan" formatted="false">"Plan"</string>
     <string name="waex_ui_play" formatted="false">"Reproducir"</string>
     <string name="waex_ui_playback_error_1_s">"Error de reproducción: %1$s"</string>
-    <string name="waex_ui_please_allow_waenhancer_x_to_install_a" formatted="false">"Permite que Wa Enhancer X instale aplicaciones"</string>
+    <string name="waex_ui_please_allow_waenhancer_x_to_install_a" formatted="false">"Permite que Yamikaze instale aplicaciones"</string>
     <string name="waex_ui_please_enter_your_license_key" formatted="false">"Ingresa tu clave de licencia."</string>
     <string name="waex_ui_please_wait_until_the_status_finishes" formatted="false">"Espera a que se termine de descargar el estado y vuelve a intentarlo"</string>
     <string name="waex_ui_popular_reactions" formatted="false">"Reacciones frecuentes"</string>
@@ -562,7 +562,7 @@
     <string name="waex_ui_pro_yearly" formatted="false">"Pro anual"</string>
     <string name="waex_ui_profile_photo_download" formatted="false">"Descargar foto de perfil"</string>
     <string name="waex_ui_profile_photo_is_not_ready_yet" formatted="false">"La foto de perfil aún no está disponible"</string>
-    <string name="waex_ui_profile_photo_saved_to_pictures_waex_p" formatted="false">"La foto de perfil se guardó en Pictures/WAEX/Profile Photos"</string>
+    <string name="waex_ui_profile_photo_saved_to_pictures_waex_p" formatted="false">"La foto de perfil se guardó en Pictures/Yamikaze/Profile Photos"</string>
     <string name="waex_ui_purchase_license_key" formatted="false">"Comprar clave de licencia"</string>
     <string name="waex_ui_ready" formatted="false">"Listo"</string>
     <string name="waex_ui_real_time_preview_of_how_whatsapp_bott" formatted="false">"Previsualiza cómo se verá la barra inferior de WhatsApp"</string>
@@ -619,7 +619,7 @@
     <string name="waex_ui_rsa_attestation_chain" formatted="false">"Cadena de atestación RSA"</string>
     <string name="waex_ui_rule_scope" formatted="false">"VIGENCIA DE LAS REGLAS"</string>
     <string name="waex_ui_rules_apply_at_all_times" formatted="false">"Las reglas se aplican en todo momento"</string>
-    <string name="waex_ui_run_an_eligible_update_check_when_waen" formatted="false">"Busca actualizaciones al abrir WaEnhancerX, según la frecuencia configurada"</string>
+    <string name="waex_ui_run_an_eligible_update_check_when_waen" formatted="false">"Busca actualizaciones al abrir Yamikaze, según la frecuencia configurada"</string>
     <string name="waex_ui_runtime_api_captured" formatted="false">"API de ejecución detectada"</string>
     <string name="waex_ui_saturation" formatted="false">"Saturación"</string>
     <string name="waex_ui_save_33_with_full_pro_access_for_365_d" formatted="false">"Ahorra un 33 %: acceso Pro completo durante 365 días"</string>
@@ -656,7 +656,7 @@
     <string name="waex_ui_share_selected" formatted="false">"Compartir selección"</string>
     <string name="waex_ui_shield_heart" formatted="false">"Escudo con corazón"</string>
     <string name="waex_ui_show_hook_injection_toast" formatted="false">"Mostrar aviso al cargar los interceptores"</string>
-    <string name="waex_ui_show_in_3_dots_waex_menu" formatted="false">"Mostrar en el menú de tres puntos o de WAEX"</string>
+    <string name="waex_ui_show_in_3_dots_waex_menu" formatted="false">"Mostrar en el menú de tres puntos o de Yamikaze"</string>
     <string name="waex_ui_show_it_again_on_the_next_check" formatted="false">"Volver a mostrarla en la próxima búsqueda"</string>
     <string name="waex_ui_show_restart_sheet_after_changes" formatted="false">"Mostrar aviso de reinicio después de hacer cambios"</string>
     <string name="waex_ui_show_the_injecting_hooks_notification" formatted="false">"Muestra un aviso cuando se cargan los interceptores al abrir WhatsApp"</string>
@@ -669,12 +669,12 @@
     <string name="waex_ui_spoofer_runtime" formatted="false">"Estado de ejecución de la simulación"</string>
     <string name="waex_ui_stable" formatted="false">"Estable"</string>
     <string name="waex_ui_standard_mic" formatted="false">"Micrófono estándar"</string>
-    <string name="waex_ui_star_waenhancerx_on_github_and_your_pr" formatted="false">"Dale una estrella a WaEnhancerX en GitHub para que tu perfil pueda aparecer en la lista. Es gratis, toma un momento y ayuda a que más personas descubran el proyecto. Las nuevas estrellas pueden tardar en aparecer."</string>
+    <string name="waex_ui_star_waenhancerx_on_github_and_your_pr" formatted="false">"Dale una estrella a Yamikaze en GitHub para que tu perfil pueda aparecer en la lista. Es gratis, toma un momento y ayuda a que más personas descubran el proyecto. Las nuevas estrellas pueden tardar en aparecer."</string>
     <string name="waex_ui_start_hour" formatted="false">"Hora de inicio"</string>
     <string name="waex_ui_status" formatted="false">"Estado"</string>
     <string name="waex_ui_status_download" formatted="false">"Descargar estados"</string>
     <string name="waex_ui_status_forward" formatted="false">"Reenvío de estados"</string>
-    <string name="waex_ui_status_saved_to_gallery_waex" formatted="false">"El estado se guardó en la galería (WAEX)"</string>
+    <string name="waex_ui_status_saved_to_gallery_waex" formatted="false">"El estado se guardó en la galería (Yamikaze)"</string>
     <string name="waex_ui_status_splitter" formatted="false">"Divisor de videos de estados"</string>
     <string name="waex_ui_status_text" formatted="false">"Texto del estado"</string>
     <string name="waex_ui_stickers" formatted="false">"Stickers"</string>
@@ -702,7 +702,7 @@
     <string name="waex_ui_test" formatted="false">"Probar"</string>
     <string name="waex_ui_text_deleted" formatted="false">"Texto «Eliminado»"</string>
     <string name="waex_ui_text_size" formatted="false">"Tamaño del texto"</string>
-    <string name="waex_ui_thank_you_for_being_a_pro_subscriber_a" formatted="false">"¡Gracias por suscribirte a Pro y darle una estrella a WaEnhancerX en GitHub!"</string>
+    <string name="waex_ui_thank_you_for_being_a_pro_subscriber_a" formatted="false">"¡Gracias por suscribirte a Pro y darle una estrella a Yamikaze en GitHub!"</string>
     <string name="waex_ui_the_full_quality_image_could_not_be_de" formatted="false">"No se pudo decodificar la imagen en calidad original"</string>
     <string name="waex_ui_theme_custom_styles" formatted="false">"Temas y estilos personalizados"</string>
     <string name="waex_ui_this_behavior_requires_pro_license" formatted="false">"Esta acción requiere una licencia Pro."</string>
@@ -711,7 +711,7 @@
     <string name="waex_ui_this_is_a_local_configuration_audit_no" formatted="false">"Esta es una revisión local de la configuración, no un resultado en tiempo real de Google Play Integrity."</string>
     <string name="waex_ui_this_message_was_sent_via_a_linked_dev" formatted="false">"Este mensaje se envió desde un dispositivo vinculado (computadora o teléfono)"</string>
     <string name="waex_ui_this_will_disconnect_1_s_from_your_lic">"Se desvinculará «%1$s» de tu licencia y se liberará un cupo de dispositivo."</string>
-    <string name="waex_ui_this_will_unlink_this_device_remove_th" formatted="false">"Se desvinculará este dispositivo, se quitará la licencia guardada y WAEX volverá al plan gratuito."</string>
+    <string name="waex_ui_this_will_unlink_this_device_remove_th" formatted="false">"Se desvinculará este dispositivo, se quitará la licencia guardada y Yamikaze volverá al plan gratuito."</string>
     <string name="waex_ui_today_1_40_pm" formatted="false">"Hoy, 1:40 p. m."</string>
     <string name="waex_ui_today_2_15_pm" formatted="false">"Hoy, 2:15 p. m."</string>
     <string name="waex_ui_today_9_00_am" formatted="false">"Hoy, 9:00 a. m."</string>
@@ -787,17 +787,17 @@
     <string name="waex_ui_visit_website" formatted="false">"Visitar sitio web"</string>
     <string name="waex_ui_voice_note_ai_rules" formatted="false">"Reglas de IA para notas de voz"</string>
     <string name="waex_ui_voice_transcription" formatted="false">"Transcripción de voz"</string>
-    <string name="waex_ui_wa_enhancer_settings" formatted="false">"Ajustes de WA Enhancer"</string>
-    <string name="waex_ui_waenhancer_x_could_not_finish_loading" formatted="false">"WaEnhancer X no pudo terminar de cargar sus interceptores.\n\n"</string>
-    <string name="waex_ui_waenhancer_x_injection_error" formatted="false">"Error de carga de interceptores de WaEnhancer X"</string>
-    <string name="waex_ui_waenhancer_x_injection_failed" formatted="false">"No se pudieron cargar los interceptores de WaEnhancer X"</string>
-    <string name="waex_ui_waenhancerx_settings_placement" formatted="false">"UBICACIÓN DE LOS AJUSTES DE WAENHANCERX"</string>
-    <string name="waex_ui_waenhancerx_supports_rooted_devices_wi" formatted="false">"WaEnhancerX solo es compatible con dispositivos con acceso de superusuario y un entorno Xposed admitido. La aplicación no puede continuar hasta que ese acceso esté disponible."</string>
-    <string name="waex_ui_waex_1_s_is_available">"WAEX %1$s está disponible"</string>
-    <string name="waex_ui_waex_compatibility_notice" formatted="false">"Aviso de compatibilidad de WAEX"</string>
-    <string name="waex_ui_waex_features_are_temporarily_paused_f" formatted="false">"Las funciones de WAEX están en pausa por seguridad para evitar que la aplicación se vuelva inestable.\n\n"</string>
-    <string name="waex_ui_waex_hooks_injected" formatted="false">"Se cargaron los interceptores de WAEX"</string>
-    <string name="waex_ui_waex_managed_keybox" formatted="false">"Archivo de claves administrado por WAEX"</string>
+    <string name="waex_ui_wa_enhancer_settings" formatted="false">"Ajustes de Yamikaze"</string>
+    <string name="waex_ui_waenhancer_x_could_not_finish_loading" formatted="false">"Yamikaze no pudo terminar de cargar sus interceptores.\n\n"</string>
+    <string name="waex_ui_waenhancer_x_injection_error" formatted="false">"Error de carga de interceptores de Yamikaze"</string>
+    <string name="waex_ui_waenhancer_x_injection_failed" formatted="false">"No se pudieron cargar los interceptores de Yamikaze"</string>
+    <string name="waex_ui_waenhancerx_settings_placement" formatted="false">"UBICACIÓN DE LOS AJUSTES DE Yamikaze"</string>
+    <string name="waex_ui_waenhancerx_supports_rooted_devices_wi" formatted="false">"Yamikaze solo es compatible con dispositivos con acceso de superusuario y un entorno Xposed admitido. La aplicación no puede continuar hasta que ese acceso esté disponible."</string>
+    <string name="waex_ui_waex_1_s_is_available">"Yamikaze %1$s está disponible"</string>
+    <string name="waex_ui_waex_compatibility_notice" formatted="false">"Aviso de compatibilidad de Yamikaze"</string>
+    <string name="waex_ui_waex_features_are_temporarily_paused_f" formatted="false">"Las funciones de Yamikaze están en pausa por seguridad para evitar que la aplicación se vuelva inestable.\n\n"</string>
+    <string name="waex_ui_waex_hooks_injected" formatted="false">"Se cargaron los interceptores de Yamikaze"</string>
+    <string name="waex_ui_waex_managed_keybox" formatted="false">"Archivo de claves administrado por Yamikaze"</string>
     <string name="waex_ui_wait_until_a_newer_release_is_availabl" formatted="false">"Esperar a que haya una versión más reciente"</string>
     <string name="waex_ui_want_to_see_yourself_here" formatted="false">"¿Quieres aparecer aquí?"</string>
     <string name="waex_ui_we_couldn_t_load_the_supporters_right" formatted="false">"No pudimos cargar la lista de personas que apoyan el proyecto."</string>
@@ -816,7 +816,7 @@
     <string name="waex_ui_year" formatted="false">"/ año"</string>
     <string name="waex_ui_yes" formatted="false">"Sí"</string>
     <string name="waex_ui_you" formatted="false">"Tú: "</string>
-    <string name="waex_ui_you_can_manage_supported_versions_in_w" formatted="false">"Puedes administrar las versiones compatibles en los ajustes de WAEX."</string>
+    <string name="waex_ui_you_can_manage_supported_versions_in_w" formatted="false">"Puedes administrar las versiones compatibles en los ajustes de Yamikaze."</string>
     <string name="waex_ui_you_can_unlink_inactive_devices_here_t" formatted="false">"Desvincula los dispositivos que ya no uses para liberar cupos. Si desvinculas este dispositivo, se desactivará Pro en este teléfono."</string>
     <string name="waex_ui_your_license_period_has_ended_pro_feat" formatted="false">"El período de tu licencia terminó. Las funciones Pro están bloqueadas."</string>
     <string name="waex_ui_your_previous_license_has_expired_ente" formatted="false">"Tu licencia anterior venció. Ingresa una clave nueva para renovarla."</string>
@@ -899,7 +899,7 @@
     <string name="waex_ui_mute_all_incoming_notifications" formatted="false">"Silencia todas las notificaciones entrantes"</string>
     <string name="waex_ui_hide_online_status_typing_read_receipt" formatted="false">"Oculta tu estado en línea y no envía indicadores de escritura ni confirmaciones de lectura"</string>
     <string name="waex_ui_force_close_and_relaunch_whatsapp" formatted="false">"Fuerza el cierre de WhatsApp y vuelve a abrirlo"</string>
-    <string name="waex_ui_open_waex_settings_and_preferences" formatted="false">"Abre los ajustes y preferencias de WAEX"</string>
+    <string name="waex_ui_open_waex_settings_and_preferences" formatted="false">"Abre los ajustes y preferencias de Yamikaze"</string>
     <string name="waex_ui_deleted" formatted="false">"Eliminado • "</string>
     <string name="waex_ui_contact" formatted="false">"Contacto: "</string>
     <string name="waex_ui_number" formatted="false">"Número: "</string>
@@ -924,13 +924,13 @@
     <string name="waex_ui_could_not_reopen_whatsapp" formatted="false">"No se pudo volver a abrir WhatsApp"</string>
     <string name="waex_ui_unable_to_restart_whatsapp" formatted="false">"No se pudo reiniciar WhatsApp"</string>
     <string name="waex_ui_restart_operation_unavailable" formatted="false">"La operación de reinicio no está disponible"</string>
-    <string name="waex_ui_restarting_whatsapp_and_waex" formatted="false">"Reiniciando WhatsApp y WAEX…"</string>
+    <string name="waex_ui_restarting_whatsapp_and_waex" formatted="false">"Reiniciando WhatsApp y Yamikaze…"</string>
     <string name="waex_ui_unable_to_restart_apps" formatted="false">"No se pudieron reiniciar las aplicaciones"</string>
-    <string name="waex_ui_unable_to_relaunch_waex" formatted="false">"No se pudo volver a abrir WAEX"</string>
+    <string name="waex_ui_unable_to_relaunch_waex" formatted="false">"No se pudo volver a abrir Yamikaze"</string>
     <string name="waex_ui_a_contact" formatted="false">"Un contacto"</string>
     <string name="waex_ui_no_internet" formatted="false">"Sin conexión a internet"</string>
     <string name="waex_ui_ended" formatted="false">"Finalizada"</string>
-    <string name="waex_ui_your_wa_enhancer_preferences_changed_r" formatted="false">"Cambiaste tus preferencias de WA Enhancer. Reinicia WhatsApp para aplicarlas."</string>
+    <string name="waex_ui_your_wa_enhancer_preferences_changed_r" formatted="false">"Cambiaste tus preferencias de Yamikaze. Reinicia WhatsApp para aplicarlas."</string>
     <string name="waex_ui_restart_whatsapp_to_apply" formatted="false">"Reinicia WhatsApp para aplicar estos cambios:\n\n"</string>
     <string name="waex_ui_more" formatted="false">" más\n"</string>
     <string name="waex_ui_setting_1_s">"Ajuste: %1$s"</string>
@@ -938,10 +938,10 @@
     <string name="waex_ui_channel_recommendations_filter" formatted="false">"Filtro de recomendaciones de canales"</string>
     <string name="waex_ui_anti_edit" formatted="false">"Historial de ediciones"</string>
     <string name="waex_ui_media_status" formatted="false">"Estados multimedia"</string>
-    <string name="waex_ui_media_saved_v30" formatted="false">"Contenido multimedia guardado (WAEX)"</string>
+    <string name="waex_ui_media_saved_v30" formatted="false">"Contenido multimedia guardado (Yamikaze)"</string>
     <string name="waex_ui_media_save_failed_v30" formatted="false">"No se pudo guardar este archivo multimedia"</string>
     <string name="waex_ui_media_export_in_progress_v36" formatted="false">"Ya se está guardando un archivo multimedia"</string>
-    <string name="waex_ui_audio_saved_v36" formatted="false">"Audio guardado (WAEX)"</string>
+    <string name="waex_ui_audio_saved_v36" formatted="false">"Audio guardado (Yamikaze)"</string>
     <string name="waex_ui_audio_save_failed_v36" formatted="false">"No se pudo guardar este archivo de audio"</string>
     <string name="waex_ui_call_audio_v36" formatted="false">"Audio de llamada"</string>
     <string name="waex_ui_call_audio_if_supported_v36" formatted="false">"Si es compatible"</string>
@@ -958,11 +958,11 @@
     <string name="waex_l10n_version_check_unavailable">"Comprobación de versión no disponible"</string>
     <string name="waex_l10n_recipient_unconfirmed">"No se pudo verificar el destinatario del chat"</string>
     <string name="waex_l10n_guard_unsupported">"Tu versión de WhatsApp (%1$s) no cumple las reglas de versión configuradas."</string>
-    <string name="waex_l10n_guard_rules_unavailable">"WAEX no pudo leer sus reglas de versión desde este proceso de WhatsApp. Comprueba que WhatsApp pueda acceder al paquete y a los recursos de WAEX."</string>
-    <string name="waex_l10n_guard_prefs_unavailable">"WAEX no pudo leer los ajustes de compatibilidad. Revisa la conexión de preferencias y reinicia WhatsApp."</string>
-    <string name="waex_l10n_guard_version_unknown">"WAEX no pudo determinar la versión de WhatsApp instalada."</string>
-    <string name="waex_l10n_guard_paused">"Las funciones de WAEX están en pausa por seguridad. Esto no confirma que sean compatibles."</string>
-    <string name="waex_l10n_guard_review">"Abre los ajustes de WAEX para revisar el problema. No omitas la comprobación de versión solo para ocultar un error de acceso."</string>
+    <string name="waex_l10n_guard_rules_unavailable">"Yamikaze no pudo leer sus reglas de versión desde este proceso de WhatsApp. Comprueba que WhatsApp pueda acceder al paquete y a los recursos de Yamikaze."</string>
+    <string name="waex_l10n_guard_prefs_unavailable">"Yamikaze no pudo leer los ajustes de compatibilidad. Revisa la conexión de preferencias y reinicia WhatsApp."</string>
+    <string name="waex_l10n_guard_version_unknown">"Yamikaze no pudo determinar la versión de WhatsApp instalada."</string>
+    <string name="waex_l10n_guard_paused">"Las funciones de Yamikaze están en pausa por seguridad. Esto no confirma que sean compatibles."</string>
+    <string name="waex_l10n_guard_review">"Abre los ajustes de Yamikaze para revisar el problema. No omitas la comprobación de versión solo para ocultar un error de acceso."</string>
     <string name="waex_l10n_last_report">"Último informe (no actual): %1$s"</string>
     <string name="waex_l10n_detail_active">"Inyección activa (%1$d de %2$d interceptores activos)"</string>
     <string name="waex_l10n_detail_init">"Inyección • Inicialización: %1$s"</string>
@@ -1065,7 +1065,7 @@
     <string name="waex_ui_uses_the_openai_audio_transcriptions_r" formatted="false">"Utiliza el formato de solicitud OpenAI /audio/transcripciones."</string>
     <string name="waex_ui_voice_note_is_too_long_to_transcribe" formatted="false">"La nota de voz es demasiado larga para transcribirla."</string>
     <string name="waex_ui_voice_note_transcript" formatted="false">"Transcripción de notas de voz"</string>
-    <string name="waex_ui_waex_voice_transcripts" formatted="false">"WAEX transcripciones de voz"</string>
+    <string name="waex_ui_waex_voice_transcripts" formatted="false">"Yamikaze transcripciones de voz"</string>
     <string name="waex_ui_whatsapp_needs_microphone_access_to_di" formatted="false">"WhatsApp necesita acceso al micrófono para dictar."</string>
     <string name="waex_ui_balanced_speed_and_accuracy" formatted="false">"Velocidad y precisión equilibradas"</string>
     <string name="waex_ui_cancel" formatted="false">"Cancelar"</string>
@@ -1089,17 +1089,17 @@
     <string name="waex_ui_last_supported_version" formatted="false">"Última versión compatible"</string>
     <string name="waex_ui_get_this_version" formatted="false">"Instalar versión compatible"</string>
     <string name="waex_ui_get_supported_version_title" formatted="false">"Obtener WhatsApp %1$s"</string>
-    <string name="waex_ui_get_supported_version_notice" formatted="false">"WAEX descarga versiones oficiales de WhatsApp o usa un archivo que ya tengas y realiza la instalación con root. Comprueba estrictamente el certificado de firma y solo instala archivos oficiales de WhatsApp; se rechaza cualquier APK modificado o reempaquetado. Funciona cualquier versión dentro de un intervalo compatible, como %1$s. Instalar fuera de Google Play puede poner tu número de teléfono en riesgo de suspensión, así que prefiere las actualizaciones oficiales cuando puedas."</string>
+    <string name="waex_ui_get_supported_version_notice" formatted="false">"Yamikaze descarga versiones oficiales de WhatsApp o usa un archivo que ya tengas y realiza la instalación con root. Comprueba estrictamente el certificado de firma y solo instala archivos oficiales de WhatsApp; se rechaza cualquier APK modificado o reempaquetado. Funciona cualquier versión dentro de un intervalo compatible, como %1$s. Instalar fuera de Google Play puede poner tu número de teléfono en riesgo de suspensión, así que prefiere las actualizaciones oficiales cuando puedas."</string>
     <string name="waex_ui_continue_to_browser" formatted="false">"Continuar en el navegador"</string>
     <string name="waex_ui_install_storage_title" formatted="false">"Instalar desde el almacenamiento"</string>
     <string name="waex_ui_install_storage_official_title" formatted="false">"Solo archivos oficiales de WhatsApp"</string>
-    <string name="waex_ui_install_storage_official_body" formatted="false">"WAEX comprueba estrictamente la firma de cada archivo antes de instalarlo. Solo se instala un archivo oficial de WhatsApp, sin modificaciones y firmado por WhatsApp. Se rechaza cualquier APK modificado, parcheado, clonado o reempaquetado."</string>
+    <string name="waex_ui_install_storage_official_body" formatted="false">"Yamikaze comprueba estrictamente la firma de cada archivo antes de instalarlo. Solo se instala un archivo oficial de WhatsApp, sin modificaciones y firmado por WhatsApp. Se rechaza cualquier APK modificado, parcheado, clonado o reempaquetado."</string>
     <string name="waex_ui_install_storage_target" formatted="false">"APLICACIÓN DE DESTINO"</string>
     <string name="waex_ui_install_storage_ranges" formatted="false">"INTERVALOS DE VERSIONES ACEPTADOS"</string>
     <string name="waex_ui_install_storage_steps_title" formatted="false">"CÓMO FUNCIONA"</string>
     <string name="waex_ui_install_storage_step1" formatted="false">"Descarga el APK, APKM o XAPK en tu navegador desde una fuente de confianza."</string>
     <string name="waex_ui_install_storage_step2" formatted="false">"Elige el archivo aquí."</string>
-    <string name="waex_ui_install_storage_step3" formatted="false">"WAEX verifica el paquete, el intervalo de versiones y la firma de WhatsApp."</string>
+    <string name="waex_ui_install_storage_step3" formatted="false">"Yamikaze verifica el paquete, el intervalo de versiones y la firma de WhatsApp."</string>
     <string name="waex_ui_install_storage_step4" formatted="false">"Si todo coincide, lo instala con root. Permite tanto actualizar como volver a versiones anteriores."</string>
     <string name="waex_ui_install_storage_choose" formatted="false">"Elegir APK, APKM o XAPK"</string>
     <string name="waex_ui_install_storage_choose_another" formatted="false">"Elegir otro archivo"</string>
@@ -1118,8 +1118,8 @@
     <string name="waex_ui_verify_check_signature" formatted="false">"Firma"</string>
     <string name="waex_ui_verify_check_signature_ok" formatted="false">"Firmado por WhatsApp"</string>
     <string name="waex_ui_verify_check_signature_bad" formatted="false">"Este archivo no está firmado por WhatsApp. Puede haber sido modificado o reempaquetado."</string>
-    <string name="waex_ui_verify_passed_hint" formatted="false">"Todas las comprobaciones se superaron. WAEX instalará este archivo con root."</string>
-    <string name="waex_ui_verify_failed_hint" formatted="false">"Rechazado: este archivo no superó la verificación y no se instalará. WAEX solo instala archivos oficiales de WhatsApp."</string>
+    <string name="waex_ui_verify_passed_hint" formatted="false">"Todas las comprobaciones se superaron. Yamikaze instalará este archivo con root."</string>
+    <string name="waex_ui_verify_failed_hint" formatted="false">"Rechazado: este archivo no superó la verificación y no se instalará. Yamikaze solo instala archivos oficiales de WhatsApp."</string>
     <string name="waex_ui_verify_read_failed" formatted="false">"No se pudo leer este archivo. Elige un archivo .apk, .apkm o .xapk de WhatsApp."</string>
     <string name="waex_ui_verify_install_root" formatted="false">"Instalar con root"</string>
     <string name="waex_ui_verify_installing" formatted="false">"Instalando…"</string>
@@ -1128,7 +1128,7 @@
     <string name="waex_ui_verify_install_failed" formatted="false">"No se pudo instalar: %1$s"</string>
     <string name="waex_ui_choose_version" formatted="false">"Elegir una versión"</string>
     <string name="waex_ui_pick_version_title" formatted="false">"Elegir una versión"</string>
-    <string name="waex_ui_pick_version_message">"Todas las versiones de %1$s que se muestran abajo son compatibles. Toca una para descargarla en WAEX."</string>
+    <string name="waex_ui_pick_version_message">"Todas las versiones de %1$s que se muestran abajo son compatibles. Toca una para descargarla en Yamikaze."</string>
     <string name="waex_ui_fetching_versions" formatted="false">"Buscando versiones disponibles…"</string>
     <string name="waex_ui_verify_human_title" formatted="false">"Verifica que eres una persona"</string>
     <string name="waex_ui_verify_human_message" formatted="false">"APKMirror solicita una comprobación rápida. Complétala y las versiones se cargarán automáticamente."</string>
@@ -1143,8 +1143,8 @@
     <string name="waex_ui_step_download" formatted="false">"Descargar"</string>
     <string name="waex_ui_step_install" formatted="false">"Instalar"</string>
     <string name="waex_ui_source_choose_title" formatted="false">"Elegir una versión"</string>
-    <string name="waex_ui_source_choose_desc" formatted="false">"Consulta todas las versiones compatibles, descárgalas en WAEX e instálalas después."</string>
-    <string name="waex_ui_source_storage_desc" formatted="false">"¿Ya tienes el archivo? WAEX lo verifica y lo instala con root."</string>
+    <string name="waex_ui_source_choose_desc" formatted="false">"Consulta todas las versiones compatibles, descárgalas en Yamikaze e instálalas después."</string>
+    <string name="waex_ui_source_storage_desc" formatted="false">"¿Ya tienes el archivo? Yamikaze lo verifica y lo instala con root."</string>
     <string name="waex_ui_download_started" formatted="false">"Descarga iniciada"</string>
     <string name="waex_ui_download_unsupported" formatted="false">"Este archivo no se puede instalar"</string>
     <string name="waex_ui_downloading_progress">"Descargando… %1$s"</string>
@@ -1161,7 +1161,7 @@
     <string name="waex_ui_validate_step_inspect" formatted="false">"Leyendo los datos del paquete"</string>
     <string name="waex_ui_validate_step_verify" formatted="false">"Comprobando el paquete, la versión y la firma de WhatsApp"</string>
     <string name="waex_ui_remove_download_title" formatted="false">"¿Eliminar esta descarga?"</string>
-    <string name="waex_ui_remove_download_message">"Se eliminará %1$s %2$s del almacenamiento de WAEX. Podrás descargarlo de nuevo más tarde."</string>
+    <string name="waex_ui_remove_download_message">"Se eliminará %1$s %2$s del almacenamiento de Yamikaze. Podrás descargarlo de nuevo más tarde."</string>
     <string name="waex_ui_cancel_download_title" formatted="false">"¿Cancelar esta descarga?"</string>
     <string name="waex_ui_cancel_download_message">"Se detendrá la descarga de %1$s %2$s y se eliminará el archivo parcial."</string>
     <string name="waex_ui_cancel_download_confirm" formatted="false">"Detener descarga"</string>
@@ -1182,7 +1182,7 @@
 
     <!-- Theme library and custom CSS -->
     <string name="waex_ui_theme_library" formatted="false">"Biblioteca de temas"</string>
-    <string name="waex_ui_theme_library_desc" formatted="false">"Importa un tema de WAEX (un archivo .zip con style.css e imágenes opcionales) y selecciónalo abajo. Reinicia WhatsApp después de cambiar de tema."</string>
+    <string name="waex_ui_theme_library_desc" formatted="false">"Importa un tema de Yamikaze (un archivo .zip con style.css e imágenes opcionales) y selecciónalo abajo. Reinicia WhatsApp después de cambiar de tema."</string>
     <string name="waex_ui_import_theme_zip" formatted="false">"Importar tema (.zip)"</string>
     <string name="waex_ui_no_theme_default" formatted="false">"Predeterminado (sin tema)"</string>
     <string name="waex_ui_theme_imported" formatted="false">"Tema importado"</string>
@@ -1203,8 +1203,8 @@
     <string name="waex_ui_native_floating_navigation_selection_color" formatted="false">"Color de selección"</string>
 
     <!-- Feature-loading notifications -->
-    <string name="waex_ui_feature_loading_channel" formatted="false">"Carga de funciones de WAEX"</string>
-    <string name="waex_ui_feature_loading_title" translatable="false">"WaEnhancer X"</string>
+    <string name="waex_ui_feature_loading_channel" formatted="false">"Carga de funciones de Yamikaze"</string>
+    <string name="waex_ui_feature_loading_title" translatable="false">"Yamikaze"</string>
     <string name="waex_ui_feature_loading_progress">"Preparando las funciones después de una actualización… %1$d/%2$d"</string>
 
     <string name="waex_ui_update_channel" formatted="false">Canal de actualizaciones</string>

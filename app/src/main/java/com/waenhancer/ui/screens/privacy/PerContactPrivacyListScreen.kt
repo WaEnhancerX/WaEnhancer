@@ -68,6 +68,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.RadioButtonChecked
 import androidx.compose.material.icons.rounded.RadioButtonUnchecked
 import com.waenhancer.ui.components.WaexTopBar
+import com.waenhancer.ui.components.YamikazeSegmentedTabs
 import com.waenhancer.ui.designsystem.WaexIcons
 import com.waenhancer.ui.designsystem.WaexTheme
 import com.waenhancer.ui.navigation.ContactPrivacy
@@ -121,7 +122,7 @@ fun PerContactPrivacyListScreen(
                     if (selectedTab == "rules" && contacts.isNotEmpty()) {
                         TextButton(
                             onClick = { showClearAllModal = true },
-                            colors = ButtonDefaults.textButtonColors(contentColor = Color(0xFFE53935))
+                            colors = ButtonDefaults.textButtonColors(contentColor = colors.error)
                         ) {
                             Text(
                                 text = UiText.get(R.string.waex_ui_clear_all, "Clear All"),
@@ -142,75 +143,15 @@ fun PerContactPrivacyListScreen(
             Column(
                 modifier = Modifier.fillMaxSize()
             ) {
-                // ── Segmented Tab Bar ──────────────────────────────────────────
-                BoxWithConstraints(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 16.dp, vertical = 12.dp)
-                        .height(48.dp)
-                        .clip(radius.defaultShape)
-                        .background(colors.surfaceDim)
-                        .border(1.dp, colors.outlineVariant.copy(alpha = 0.5f), radius.defaultShape)
-                        .padding(4.dp)
-                ) {
-                    val tabWidth = maxWidth / 2
-                    val tabOffset = if (selectedTab == "config") 0.dp else tabWidth
-
-                    val animatedOffset by animateDpAsState(
-                        targetValue = tabOffset,
-                        animationSpec = spring(
-                            dampingRatio = Spring.DampingRatioLowBouncy,
-                            stiffness = Spring.StiffnessLow
-                        ),
-                        label = "tab_offset"
-                    )
-
-                    // Sliding highlight box
-                    Box(
-                        modifier = Modifier
-                            .offset(x = animatedOffset)
-                            .width(tabWidth)
-                            .fillMaxHeight()
-                            .clip(radius.defaultShape)
-                            .background(colors.surface)
-                            .border(1.dp, colors.outlineVariant, radius.defaultShape)
-                    )
-
-                    Row(
-                        modifier = Modifier.fillMaxSize(),
-                        horizontalArrangement = Arrangement.SpaceAround
-                    ) {
-                        listOf(
-                            "config" to UiText.get(R.string.waex_ui_configuration, "Configuration"),
-                            "rules" to if (contacts.isNotEmpty()) UiText.get(R.string.waex_ui_contact_rules_1_s, "Contact Rules (%1\$s)", contacts.size) else UiText.get(R.string.waex_ui_contact_rules, "Contact Rules")
-                        ).forEach { (tabId, label) ->
-                            val isSelected = selectedTab == tabId
-                            val textColor by animateColorAsState(
-                                targetValue = if (isSelected) colors.primary else colors.onSurfaceVariant,
-                                animationSpec = tween(150),
-                                label = "tab_text_color"
-                            )
-
-                            Box(
-                                modifier = Modifier
-                                    .fillMaxHeight()
-                                    .weight(1f)
-                                    .clickable(
-                                        interactionSource = remember { MutableInteractionSource() },
-                                        indication = null
-                                    ) { selectedTab = tabId },
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Text(
-                                    text = label,
-                                    style = typography.bodyMd,
-                                    fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-                                    color = textColor
-                                )
-                            }
-                        }
-                    }
-                }
+                YamikazeSegmentedTabs(
+                    options = listOf(
+                        "config" to UiText.get(R.string.waex_ui_configuration, "Configuration"),
+                        "rules" to if (contacts.isNotEmpty()) UiText.get(R.string.waex_ui_contact_rules_1_s, "Contact Rules (%1\$s)", contacts.size) else UiText.get(R.string.waex_ui_contact_rules, "Contact Rules")
+                    ),
+                    selectedId = selectedTab,
+                    onSelect = { selectedTab = it },
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp)
+                )
 
                 // ── Tab Content ────────────────────────────────────────────────
                 AnimatedContent(
@@ -230,11 +171,10 @@ fun PerContactPrivacyListScreen(
                                 .padding(horizontal = 16.dp, vertical = 8.dp),
                             verticalArrangement = Arrangement.spacedBy(16.dp)
                         ) {
-                            // Master Toggle Card
                             Surface(
                                 shape = radius.bentoCardShape,
-                                color = colors.surfaceDim,
-                                border = BorderStroke(1.dp, colors.outlineVariant),
+                                color = colors.surfaceContainerLow,
+                                border = BorderStroke(0.85.dp, colors.outlineVariant.copy(alpha = 0.7f)),
                                 modifier = Modifier.fillMaxWidth()
                             ) {
                                 Row(
@@ -286,8 +226,8 @@ fun PerContactPrivacyListScreen(
 
                                     Surface(
                                         shape = radius.bentoCardShape,
-                                        color = colors.surfaceDim,
-                                        border = BorderStroke(1.dp, colors.outlineVariant),
+                                        color = colors.surfaceContainerLow,
+                                        border = BorderStroke(0.85.dp, colors.outlineVariant.copy(alpha = 0.7f)),
                                         modifier = Modifier.fillMaxWidth()
                                     ) {
                                         Column(modifier = Modifier.fillMaxWidth()) {
@@ -363,11 +303,10 @@ fun PerContactPrivacyListScreen(
                                 }
                             }
 
-                            // How It Works Guide Card
                             Surface(
                                 shape = radius.bentoCardShape,
-                                color = colors.surfaceDim.copy(alpha = 0.6f),
-                                border = BorderStroke(1.dp, colors.outlineVariant.copy(alpha = 0.4f)),
+                                color = colors.surfaceContainer,
+                                border = BorderStroke(0.85.dp, colors.outlineVariant.copy(alpha = 0.55f)),
                                 modifier = Modifier.fillMaxWidth()
                             ) {
                                 Column(
@@ -421,9 +360,9 @@ fun PerContactPrivacyListScreen(
                         ) {
                             if (!isCustomPrivacyEnabled) {
                                 Surface(
-                                    shape = radius.bentoCardShape,
-                                    color = Color(0xFFFFF3E0),
-                                    border = BorderStroke(1.dp, Color(0xFFFFB74D)),
+                                    shape = radius.cardShape,
+                                    color = colors.warningContainer,
+                                    border = BorderStroke(1.dp, colors.warning.copy(alpha = 0.4f)),
                                     modifier = Modifier
                                         .fillMaxWidth()
                                         .padding(horizontal = 16.dp)
@@ -435,14 +374,14 @@ fun PerContactPrivacyListScreen(
                                         Icon(
                                             imageVector = WaexIcons.Warning,
                                             contentDescription = null,
-                                            tint = Color(0xFFE65100),
+                                            tint = colors.onWarningContainer,
                                             modifier = Modifier.size(20.dp)
                                         )
                                         Spacer(modifier = Modifier.width(10.dp))
                                         Text(
                                             text = UiText.get(R.string.waex_ui_per_contact_privacy_is_currently_disab, "Per-Contact Privacy is currently disabled in Configuration."),
                                             style = typography.bodyMd,
-                                            color = Color(0xFFE65100),
+                                            color = colors.onWarningContainer,
                                             fontWeight = FontWeight.Medium,
                                             modifier = Modifier.weight(1f)
                                         )
@@ -455,7 +394,7 @@ fun PerContactPrivacyListScreen(
                                             Text(
                                                 text = UiText.get(R.string.waex_ui_enable, "Enable"),
                                                 fontWeight = FontWeight.Bold,
-                                                color = Color(0xFFE65100)
+                                                color = colors.onWarningContainer
                                             )
                                         }
                                     }
@@ -631,14 +570,13 @@ private fun ContactPrivacyRow(
 
     val phoneDisplay = contact.jid.substringBefore("@")
 
-    // Define color codes for each active rule to show beautiful chips
-    val activeRulesList = remember(contact) {
+    val activeRulesList = remember(contact, colors) {
         val list = mutableListOf<Pair<String, Color>>()
-        if (contact.hideSeen) list.add(UiText.get(R.string.waex_ui_seen, "Seen") to Color(0xFF1E88E5)) // Blue
-        if (contact.hideTyping) list.add(UiText.get(R.string.waex_ui_typing, "Typing") to Color(0xFF43A047)) // Green
-        if (contact.hideRecording) list.add(UiText.get(R.string.waex_ui_rec, "Rec") to Color(0xFFFB8C00)) // Orange
-        if (contact.antiRevoke) list.add(UiText.get(R.string.waex_ui_anti_revoke_feature, "Anti-Revoke") to Color(0xFFE53935)) // Red
-        if (contact.freezeLastSeen) list.add(UiText.get(R.string.waex_ui_freeze, "Freeze") to Color(0xFF00ACC1)) // Teal
+        if (contact.hideSeen) list.add(UiText.get(R.string.waex_ui_seen, "Seen") to colors.primary)
+        if (contact.hideTyping) list.add(UiText.get(R.string.waex_ui_typing, "Typing") to colors.success)
+        if (contact.hideRecording) list.add(UiText.get(R.string.waex_ui_rec, "Rec") to colors.warning)
+        if (contact.antiRevoke) list.add(UiText.get(R.string.waex_ui_anti_revoke_feature, "Anti-Revoke") to colors.error)
+        if (contact.freezeLastSeen) list.add(UiText.get(R.string.waex_ui_freeze, "Freeze") to colors.secondary)
         list
     }
 
@@ -649,25 +587,18 @@ private fun ContactPrivacyRow(
             .padding(horizontal = 12.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        // Avatar – beautiful gradient circle with bold initial
-        val avatarGradient = Brush.linearGradient(
-            colors = listOf(
-                colors.primary,
-                colors.secondary
-            )
-        )
         Box(
             modifier = Modifier
                 .size(42.dp)
                 .clip(CircleShape)
-                .background(avatarGradient),
+                .background(colors.primaryContainer),
             contentAlignment = Alignment.Center
         ) {
             Text(
                 text = contact.name.firstOrNull()?.uppercase() ?: "?",
                 style = typography.bodyLg,
                 fontWeight = FontWeight.Bold,
-                color = Color.White,
+                color = colors.onPrimaryContainer,
                 fontSize = 18.sp
             )
         }
@@ -697,7 +628,7 @@ private fun ContactPrivacyRow(
                     fontSize = 12.sp
                 )
                 Text(
-                    text = "•",
+                    text = "|",
                     style = typography.bodyMd,
                     color = colors.onSurfaceVariant.copy(alpha = 0.5f),
                     fontSize = 12.sp
@@ -886,7 +817,7 @@ fun ClearAllConfirmationModal(
                 onClick = onDismiss,
                 shape = radius.lgShape,
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = colors.surfaceDim,
+                    containerColor = colors.surfaceContainer,
                     contentColor = colors.onSurfaceVariant
                 ),
                 modifier = Modifier

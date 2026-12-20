@@ -17,6 +17,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 import com.waenhancer.ui.designsystem.WaexTheme
@@ -57,14 +58,15 @@ fun WaexPreferenceItem(
                 Box(
                     modifier = Modifier
                         .size(40.dp)
-                        .background(colors.secondaryContainer, radius.mdShape),
+                        .clip(radius.mdShape)
+                        .background(colors.primaryContainer.copy(alpha = 0.72f)),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
                         imageVector = icon,
                         contentDescription = null,
-                        tint = colors.onSecondaryContainer,
-                        modifier = Modifier.size(21.dp)
+                        tint = colors.primary,
+                        modifier = Modifier.size(19.dp)
                     )
                 }
                 Spacer(modifier = Modifier.width(spacing.gutter))

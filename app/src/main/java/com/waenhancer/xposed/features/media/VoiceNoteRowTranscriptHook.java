@@ -1,3 +1,4 @@
+ // Modified for Yamikaze
 package com.waenhancer.xposed.features.media;
 
 import com.waenhancer.app.R;
@@ -623,7 +624,7 @@ public final class VoiceNoteRowTranscriptHook extends BaseFeature {
             Boolean ready = VoiceTranscriptionBridge.ready(context);
             if (ready == null || !ready) {
                 String message = ready == null
-                        ? "Could not reach WAEX — is the module active?"
+                        ? "Could not reach Yamikaze — is the module active?"
                         : "No transcription provider configured.";
                 VoiceTranscriptionBridge.main().post(safe(() -> showErrorSheet(message)));
                 return;
@@ -783,13 +784,13 @@ public final class VoiceNoteRowTranscriptHook extends BaseFeature {
                 .setPositiveButton(UiText.get(R.string.waex_ui_fix, "Fix"), (dialog, which) -> {
                     try {
                         Intent intent = new Intent();
-                        intent.setClassName("com.waenhancer", "com.waenhancer.app.MainActivity");
+                        intent.setClassName("com.yamikaze", "com.waenhancer.app.MainActivity");
                         intent.putExtra("target_screen", "audio_transcription");
                         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK
                                 | Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
                         activity.startActivity(intent);
                     } catch (Throwable t) {
-                        VoiceTranscriptionBridge.log("Could not open WAEX: " + VoiceTranscriptionBridge.describe(t));
+                        VoiceTranscriptionBridge.log("Could not open Yamikaze: " + VoiceTranscriptionBridge.describe(t));
                     }
                     dialog.dismiss();
                 })

@@ -1,3 +1,4 @@
+ // Modified for Yamikaze
 package com.waenhancer.update
 
 import org.junit.Assert.assertEquals
@@ -18,10 +19,10 @@ class ReleaseRepositoryTest {
     @Test
     fun `only official repository APK assets are accepted`() {
         assertTrue(ReleaseRepository.isAllowedAssetUrl(
-            "https://github.com/Xposed-Modules-Repo/com.waenhancer/releases/download/20300-2.0.3/WaEnhancerX-v2.0.3_release.apk"
+            "https://github.com/yadavnikhil03/Yamikaze/releases/download/2.0.3/Yamikaze-v2.0.3_release.apk"
         ))
         assertFalse(ReleaseRepository.isAllowedAssetUrl(
-            "https://github.com/another-owner/another-repo/releases/download/2.0.3/WaEnhancerX-v2.0.3_release.apk"
+            "https://github.com/another-owner/another-repo/releases/download/2.0.3/Yamikaze-v2.0.3_release.apk"
         ))
         assertFalse(ReleaseRepository.isAllowedAssetUrl("https://waex.mubashar.dev/update.apk"))
     }
@@ -29,15 +30,15 @@ class ReleaseRepositoryTest {
     @Test
     fun `asset version must match its release`() {
         assertTrue(ReleaseRepository.assetMatchesRelease(
-            "WaEnhancerX-v2.0.2_release.apk",
+            "Yamikaze-v2.0.2_release.apk",
             "2.0.2"
         ))
         assertTrue(ReleaseRepository.assetMatchesRelease(
-            "WaEnhancerX-v2.0.0-beta-3_debug.apk",
+            "Yamikaze-v2.0.0-beta-3_debug.apk",
             "2.0.0-beta-3"
         ))
         assertFalse(ReleaseRepository.assetMatchesRelease(
-            "WaEnhancerX-v2.0.1_release.apk",
+            "Yamikaze-v2.0.1_release.apk",
             "2.0.2"
         ))
     }
@@ -70,10 +71,10 @@ class ReleaseRepositoryTest {
 
     @Test
     fun assetMatchingToleratesBuildMetadataButNotWrongVersions() {
-        assertTrue(ReleaseRepository.assetMatchesRelease("WaEnhancerX-v2.0.9-nightly.12_release.apk", "2.0.9-nightly.12"))
-        assertTrue(ReleaseRepository.assetMatchesRelease("WaEnhancerX-v2.0.9-nightly.12+0123456_release.apk", "2.0.9-nightly.12"))
-        assertFalse(ReleaseRepository.assetMatchesRelease("WaEnhancerX-v2.0.9-nightly.1_release.apk", "2.0.9-nightly.12"))
-        assertFalse(ReleaseRepository.assetMatchesRelease("WaEnhancerX-v2.0.9-nightly.12+0123456_release.apk", "2.0.9-beta-3"))
-        assertFalse(ReleaseRepository.assetMatchesRelease("WaEnhancerX-v2.0.9-beta-3_release.apk", "2.0.9"))
+        assertTrue(ReleaseRepository.assetMatchesRelease("Yamikaze-v2.0.9-nightly.12_release.apk", "2.0.9-nightly.12"))
+        assertTrue(ReleaseRepository.assetMatchesRelease("Yamikaze-v2.0.9-nightly.12+0123456_release.apk", "2.0.9-nightly.12"))
+        assertFalse(ReleaseRepository.assetMatchesRelease("Yamikaze-v2.0.9-nightly.1_release.apk", "2.0.9-nightly.12"))
+        assertFalse(ReleaseRepository.assetMatchesRelease("Yamikaze-v2.0.9-nightly.12+0123456_release.apk", "2.0.9-beta-3"))
+        assertFalse(ReleaseRepository.assetMatchesRelease("Yamikaze-v2.0.9-beta-3_release.apk", "2.0.9"))
     }
 }

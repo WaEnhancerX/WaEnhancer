@@ -20,9 +20,8 @@ fun WaexStatusChip(
 ) {
     val radius = WaexTheme.radius
     val typography = WaexTheme.typography
-    // WhatsApp "New" badge: sent-green fill with deep green (light) / pale green (dark) text.
     val isBadge = color == WaexTheme.colors.primaryContainer
-    val badgeText = if (WaexTheme.colors.isLight) Color(0xFF15603E) else Color(0xFFD9FDD3)
+    val badgeText = WaexTheme.colors.onPrimaryContainer
 
     Box(
         modifier = modifier

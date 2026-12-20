@@ -1,6 +1,7 @@
 package com.waenhancer.ui.components
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -65,11 +66,14 @@ fun WaexInfoBanner(
         )
     }
 
-    Surface(
-        modifier = modifier.fillMaxWidth(),
-        shape = radius.defaultShape,
-        color = bannerTheme.bgColor,
-        border = BorderStroke(1.dp, bannerTheme.borderColor)
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+            .neumorphicInset(
+                cornerRadius = 18.dp,
+                depth = 4.dp,
+                containerColor = bannerTheme.bgColor
+            )
     ) {
         Row(
             modifier = Modifier.padding(16.dp),

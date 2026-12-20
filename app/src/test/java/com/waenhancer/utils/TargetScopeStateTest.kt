@@ -1,3 +1,4 @@
+ // Modified for Yamikaze
 package com.waenhancer.utils
 
 import org.junit.Assert.assertEquals
@@ -7,7 +8,7 @@ import org.junit.Test
 
 class TargetScopeStateTest {
     private fun snap(live: Boolean, vararg pkgs: String, cache: Boolean = false) = LsposedScopeSnapshot(
-        "com.waenhancer", pkgs.toSet(), live,
+        "com.yamikaze", pkgs.toSet(), live,
         when { live -> LsposedScopeSnapshot.Source.DATABASE; cache -> LsposedScopeSnapshot.Source.CACHE
             else -> LsposedScopeSnapshot.Source.UNAVAILABLE }
     )
@@ -63,12 +64,12 @@ class TargetScopeStateTest {
     @Test fun `process probe filters on the shell side and always includes the manager`() {
         val command = RootProbe.processListCommand()
         assertTrue(command.contains("com\\.whatsapp\\.w4b"))
-        assertTrue(command.contains("com\\.waenhancer"))
+        assertTrue(command.contains("com\\.yamikaze"))
         assertTrue(command.contains("grep -E"))
     }
 
     @Test fun `filtered process output with a target and the manager parses`() {
-        val snap = RootProbe.parseRuntime("WAEX_PS_BEGIN\n 4242 com.whatsapp\n 99 com.waenhancer\nWAEX_PS_END\n", 0L)
+        val snap = RootProbe.parseRuntime("WAEX_PS_BEGIN\n 4242 com.whatsapp\n 99 com.yamikaze\nWAEX_PS_END\n", 0L)
         assertEquals(setOf(4242), snap?.pidsFor("com.whatsapp"))
         assertEquals(emptySet<Int>(), snap?.pidsFor("com.whatsapp.w4b"))
     }
@@ -79,7 +80,7 @@ class TargetScopeStateTest {
     }
 
     @Test fun `scoped app outside the supported list is never a target`() {
-        val out = WhatsAppPackageDetector.selectCandidates(setOf("com.whatsapp", "com.google.chrome", "com.waenhancer"), emptySet())
+        val out = WhatsAppPackageDetector.selectCandidates(setOf("com.whatsapp", "com.google.chrome", "com.yamikaze"), emptySet())
         assertEquals(listOf("com.whatsapp"), out)
     }
 

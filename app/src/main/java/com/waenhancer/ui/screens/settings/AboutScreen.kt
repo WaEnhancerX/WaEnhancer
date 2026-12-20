@@ -1,3 +1,4 @@
+ // Modified for Yamikaze
 package com.waenhancer.ui.screens.settings
 
 import com.waenhancer.utils.UiText
@@ -41,6 +42,12 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import com.waenhancer.ui.components.ReleaseKindChip
 import com.waenhancer.ui.components.WaexCircularProgressIndicator
+import com.waenhancer.ui.components.YamikazeRippleBackdrop
+import com.waenhancer.ui.components.YamikazeSurfaceCard
+import com.waenhancer.ui.components.neumorphicInset
+import com.waenhancer.ui.components.neumorphicRaised
+import com.waenhancer.ui.components.yamikazePressable
+import com.waenhancer.ui.components.YamikazeSurfaceCard
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -91,7 +98,11 @@ import java.security.MessageDigest
 import java.text.NumberFormat
 import java.util.concurrent.ConcurrentHashMap
 import androidx.collection.LruCache
+import android.content.SharedPreferences
 import com.waenhancer.config.PreferenceStores
+
+private val aboutHttpClient by lazy { OkHttpClient() }
+private const val ABOUT_CACHE_TTL_MS = 3_600_000L
 
 data class GitHubContributor(
     val login: String,
@@ -168,7 +179,7 @@ object AvatarCache {
     private fun downloadAvatar(url: String): Pair<ByteArray, Bitmap>? {
         val connection = URL(url).openConnection() as HttpURLConnection
         return try {
-            connection.setRequestProperty("User-Agent", "WaEnhancerX-App")
+            connection.setRequestProperty("User-Agent", "Yamikaze-App")
             connection.connectTimeout = 8000
             connection.readTimeout = 8000
             connection.doInput = true
@@ -248,45 +259,40 @@ fun AboutScreen() {
     val coroutineScope = rememberCoroutineScope()
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 
-    // Fetch Contributors
     LaunchedEffect(Unit) {
         withContext(Dispatchers.IO) {
             val prefs = PreferenceStores.cacheStore(context, PreferenceStores.GITHUB_API_CACHE)
-            val lastFetch = prefs.getLong("last_fetch", 0)
-            val cachedJson = prefs.getString("contributors_json", null)
-
-            if (cachedJson != null && (System.currentTimeMillis() - lastFetch < 3600000)) {
-                parseContributors(cachedJson, contributors)
-                withContext(Dispatchers.Main) { isLoadingContributors = false }
-                return@withContext
+            val json = fetchCachedGitHubJson(
+                prefs = prefs,
+                timeKey = "last_fetch",
+                jsonKey = "contributors_json",
+                url = "https://api.github.com/repos/yadavnikhil03/Yamikaze/contributors"
+            )
+            if (json != null) {
+                parseContributors(json, contributors)
             }
-
-            val client = OkHttpClient()
-            val request = Request.Builder()
-                .url("https://api.github.com/repos/WaEnhancerX/WaEnhancerX/contributors")
-                .header("User-Agent", "WaEnhancerX-App")
-                .header(UiText.get(R.string.waex_ui_accept, "Accept"), "application/vnd.github.v3+json")
-                .build()
-
-            try {
-                val response = client.newCall(request).execute()
-                if (response.isSuccessful && response.body != null) {
-                    val json = response.body!!.string()
-                    prefs.edit()
-                        .putLong("last_fetch", System.currentTimeMillis())
-                        .putString("contributors_json", json)
-                        .apply()
-                    parseContributors(json, contributors)
-                } else if (cachedJson != null) {
-                    parseContributors(cachedJson, contributors)
-                }
-            } catch (e: Exception) {
-                if (cachedJson != null) {
-                    parseContributors(cachedJson, contributors)
-                }
-            } finally {
-                withContext(Dispatchers.Main) { isLoadingContributors = false }
+            val maintainerLogin = "yadavnikhil03"
+            val existingMaintainer = contributors.firstOrNull { it.login.equals(maintainerLogin, ignoreCase = true) }
+            if (existingMaintainer != null) {
+                contributors.remove(existingMaintainer)
+                contributors.add(
+                    0,
+                    existingMaintainer.copy(
+                        avatarUrl = existingMaintainer.avatarUrl.ifBlank { "https://github.com/yadavnikhil03.png?size=240" }
+                    )
+                )
+            } else {
+                contributors.add(
+                    0,
+                    GitHubContributor(
+                        login = maintainerLogin,
+                        avatarUrl = "https://github.com/yadavnikhil03.png?size=240",
+                        htmlUrl = "https://github.com/yadavnikhil03",
+                        contributions = 0
+                    )
+                )
             }
+            withContext(Dispatchers.Main) { isLoadingContributors = false }
         }
     }
 
@@ -300,54 +306,18 @@ fun AboutScreen() {
 
         coroutineScope.launch(Dispatchers.IO) {
             val prefs = PreferenceStores.cacheStore(context, PreferenceStores.GITHUB_USER_CACHE)
-            val lastFetch = prefs.getLong("${contributor.login}_time", 0)
-            val cachedJson = prefs.getString("${contributor.login}_json", null)
-
-            if (cachedJson != null && (System.currentTimeMillis() - lastFetch < 3600000)) {
-                val profile = parseUserProfile(cachedJson, contributor.htmlUrl, contributor.avatarUrl, contributor.contributions)
-                withContext(Dispatchers.Main) {
-                    userProfileData = profile
-                    isLoadingProfile = false
-                }
-                return@launch
+            val json = fetchCachedGitHubJson(
+                prefs = prefs,
+                timeKey = "${contributor.login}_time",
+                jsonKey = "${contributor.login}_json",
+                url = "https://api.github.com/users/${contributor.login}"
+            )
+            val profile = json?.let {
+                parseUserProfile(it, contributor.htmlUrl, contributor.avatarUrl, contributor.contributions)
             }
-
-            val client = OkHttpClient()
-            val request = Request.Builder()
-                .url("https://api.github.com/users/${contributor.login}")
-                .header("User-Agent", "WaEnhancerX-App")
-                .header(UiText.get(R.string.waex_ui_accept, "Accept"), "application/vnd.github.v3+json")
-                .build()
-
-            try {
-                val response = client.newCall(request).execute()
-                if (response.isSuccessful && response.body != null) {
-                    val json = response.body!!.string()
-                    prefs.edit()
-                        .putLong("${contributor.login}_time", System.currentTimeMillis())
-                        .putString("${contributor.login}_json", json)
-                        .apply()
-                    val profile = parseUserProfile(json, contributor.htmlUrl, contributor.avatarUrl, contributor.contributions)
-                    withContext(Dispatchers.Main) {
-                        userProfileData = profile
-                    }
-                } else if (cachedJson != null) {
-                    val profile = parseUserProfile(cachedJson, contributor.htmlUrl, contributor.avatarUrl, contributor.contributions)
-                    withContext(Dispatchers.Main) {
-                        userProfileData = profile
-                    }
-                }
-            } catch (e: Exception) {
-                if (cachedJson != null) {
-                    val profile = parseUserProfile(cachedJson, contributor.htmlUrl, contributor.avatarUrl, contributor.contributions)
-                    withContext(Dispatchers.Main) {
-                        userProfileData = profile
-                    }
-                }
-            } finally {
-                withContext(Dispatchers.Main) {
-                    isLoadingProfile = false
-                }
+            withContext(Dispatchers.Main) {
+                if (profile != null) userProfileData = profile
+                isLoadingProfile = false
             }
         }
     }
@@ -359,54 +329,17 @@ fun AboutScreen() {
 
         coroutineScope.launch(Dispatchers.IO) {
             val prefs = PreferenceStores.cacheStore(context, PreferenceStores.GITHUB_USER_CACHE)
-            val lastFetch = prefs.getLong("repo_stats_time", 0)
-            val cachedJson = prefs.getString("repo_stats_json", null)
-
-            if (cachedJson != null && (System.currentTimeMillis() - lastFetch < 3600000)) {
-                val stats = parseStats(cachedJson, login)
-                withContext(Dispatchers.Main) {
-                    contributionsStats = stats
-                    isLoadingStats = false
-                }
-                return@launch
-            }
-
-            val client = OkHttpClient()
-            val request = Request.Builder()
-                .url("https://api.github.com/repos/Xposed-Modules-Repo/com.waenhancer/releases/stats/contributors")
-                .header("User-Agent", "WaEnhancerX-App")
-                .header(UiText.get(R.string.waex_ui_accept, "Accept"), "application/vnd.github.v3+json")
-                .build()
-
-            try {
-                val response = client.newCall(request).execute()
-                if (response.isSuccessful && response.body != null && response.code != 202) {
-                    val json = response.body!!.string()
-                    prefs.edit()
-                        .putLong("repo_stats_time", System.currentTimeMillis())
-                        .putString("repo_stats_json", json)
-                        .apply()
-                    val stats = parseStats(json, login)
-                    withContext(Dispatchers.Main) {
-                        contributionsStats = stats
-                    }
-                } else if (cachedJson != null) {
-                    val stats = parseStats(cachedJson, login)
-                    withContext(Dispatchers.Main) {
-                        contributionsStats = stats
-                    }
-                }
-            } catch (e: Exception) {
-                if (cachedJson != null) {
-                    val stats = parseStats(cachedJson, login)
-                    withContext(Dispatchers.Main) {
-                        contributionsStats = stats
-                    }
-                }
-            } finally {
-                withContext(Dispatchers.Main) {
-                    isLoadingStats = false
-                }
+            val json = fetchCachedGitHubJson(
+                prefs = prefs,
+                timeKey = "repo_stats_time",
+                jsonKey = "repo_stats_json",
+                url = "https://api.github.com/repos/yadavnikhil03/Yamikaze/stats/contributors",
+                rejectHttp202 = true
+            )
+            val stats = json?.let { parseStats(it, login) }
+            withContext(Dispatchers.Main) {
+                if (stats != null) contributionsStats = stats
+                isLoadingStats = false
             }
         }
     }
@@ -438,125 +371,81 @@ fun AboutScreen() {
             verticalArrangement = Arrangement.spacedBy(16.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            // Hallmark · redesign: full · scope: app · genre: editorial · theme: WAEX brand
-            // Critique: replace the repeated card stack with an identity masthead and a credits-led reading rhythm.
-            Surface(
-                shape = RoundedCornerShape(28.dp),
-                color = colors.primaryContainer,
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Row(
-                    modifier = Modifier.padding(24.dp),
-                    horizontalArrangement = Arrangement.spacedBy(18.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    AndroidView(
-                        factory = { imageContext ->
-                            ImageView(imageContext).apply {
-                                setImageResource(R.mipmap.ic_launcher_round)
-                                scaleType = ImageView.ScaleType.CENTER_CROP
-                                contentDescription = UiText.get(R.string.waex_ui_app_logo, "App Logo")
-                            }
-                        },
-                        modifier = Modifier
-                            .size(76.dp)
-                            .clip(CircleShape)
-                    )
-                    Column(
-                        modifier = Modifier.weight(1f),
-                        verticalArrangement = Arrangement.spacedBy(4.dp)
+            YamikazeSurfaceCard {
+                Box(modifier = Modifier.fillMaxWidth()) {
+                    YamikazeRippleBackdrop(modifier = Modifier.matchParentSize())
+                    Row(
+                        modifier = Modifier.padding(22.dp),
+                        horizontalArrangement = Arrangement.spacedBy(18.dp),
+                        verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Text(
-                            text = stringResource(R.string.app_name),
-                            style = typography.displayLgMobile,
-                            fontWeight = FontWeight.Bold,
-                            color = colors.onSurface
+                        AndroidView(
+                            factory = { imageContext ->
+                                ImageView(imageContext).apply {
+                                    setImageResource(R.mipmap.ic_launcher_round)
+                                    scaleType = ImageView.ScaleType.CENTER_CROP
+                                    contentDescription = UiText.get(R.string.waex_ui_app_logo, "App Logo")
+                                }
+                            },
+                            modifier = Modifier
+                                .size(72.dp)
+                                .clip(CircleShape)
+                                .border(1.5.dp, colors.primary.copy(alpha = 0.45f), CircleShape)
                         )
-                        Text(
-                            text = stringResource(R.string.maintainer),
-                            style = typography.bodyMd,
-                            color = colors.onSurfaceVariant,
-                            lineHeight = 20.sp
-                        )
-                        Text(
-                            text = "v${BuildConfig.VERSION_NAME}",
-                            style = typography.labelSm,
-                            fontWeight = FontWeight.Medium,
-                            color = colors.onSurfaceVariant,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        Column(
+                            modifier = Modifier.weight(1f),
+                            verticalArrangement = Arrangement.spacedBy(4.dp)
                         ) {
-                            ReleaseKindChip(versionName = BuildConfig.VERSION_NAME)
                             Text(
-                                text = if (BuildConfig.IS_DEBUG_VARIANT) stringResource(R.string.build_variant_debug) else stringResource(R.string.build_variant_release),
-                                style = typography.labelSm,
-                                color = colors.onSurfaceVariant,
-                                maxLines = 1
+                                text = stringResource(R.string.app_name),
+                                style = typography.displayLgMobile,
+                                fontWeight = FontWeight.Bold,
+                                color = colors.onSurface
                             )
+                            Text(
+                                text = stringResource(R.string.developer),
+                                style = typography.bodyMd,
+                                color = colors.onSurfaceVariant,
+                                lineHeight = 20.sp
+                            )
+                            Text(
+                                text = "v${BuildConfig.VERSION_NAME}",
+                                style = typography.labelSm,
+                                fontWeight = FontWeight.Medium,
+                                color = colors.onSurfaceVariant,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                ReleaseKindChip(versionName = BuildConfig.VERSION_NAME)
+                                Text(
+                                    text = if (BuildConfig.IS_DEBUG_VARIANT) stringResource(R.string.build_variant_debug) else stringResource(R.string.build_variant_release),
+                                    style = typography.labelSm,
+                                    color = colors.onSurfaceVariant,
+                                    maxLines = 1
+                                )
+                            }
                         }
                     }
                 }
             }
 
-            // Card 1: About Description
-            Surface(
-                color = colors.background,
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Column(modifier = Modifier.padding(vertical = 4.dp)) {
-                    Text(
-                        text = stringResource(R.string.about_section_title),
-                        style = typography.headlineMd,
-                        fontWeight = FontWeight.Bold,
-                        color = colors.onSurface
-                    )
-                    Spacer(modifier = Modifier.height(8.dp))
-                    Text(
-                        text = stringResource(R.string.about_info),
-                        style = typography.bodyMd,
-                        color = colors.onSurfaceVariant,
-                        lineHeight = 22.sp
-                    )
-                    Spacer(modifier = Modifier.height(20.dp))
-                    HorizontalDivider(color = colors.outlineVariant)
-                }
-            }
+            EditorialTextSection(
+                title = stringResource(R.string.about_section_title),
+                body = stringResource(R.string.about_info),
+                showDivider = true
+            )
 
-            // Card 2: Installation Instructions
-            Surface(
-                color = colors.background,
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Column(modifier = Modifier.padding(vertical = 4.dp)) {
-                    Text(
-                        text = stringResource(R.string.installation),
-                        style = typography.headlineMd,
-                        fontWeight = FontWeight.Bold,
-                        color = colors.onSurface
-                    )
-                    Spacer(modifier = Modifier.height(8.dp))
-                    Text(
-                        text = stringResource(R.string.installation_desc),
-                        style = typography.bodyMd,
-                        color = colors.onSurfaceVariant,
-                        lineHeight = 22.sp
-                    )
-                    Spacer(modifier = Modifier.height(20.dp))
-                    HorizontalDivider(color = colors.outlineVariant)
-                }
-            }
+            EditorialTextSection(
+                title = stringResource(R.string.installation),
+                body = stringResource(R.string.installation_desc),
+                showDivider = true
+            )
 
-            // Card 3: Community
-            Surface(
-                shape = radius.bentoCardShape,
-                color = colors.surfaceContainerLow,
-                border = BorderStroke(1.dp, colors.outlineVariant),
-                modifier = Modifier.fillMaxWidth()
-            ) {
+            YamikazeSurfaceCard {
                 Column(
                     modifier = Modifier.padding(20.dp),
                     verticalArrangement = Arrangement.spacedBy(10.dp)
@@ -570,64 +459,97 @@ fun AboutScreen() {
 
                     Spacer(modifier = Modifier.height(2.dp))
 
-                    // Telegram button
-                    Button(
-                        onClick = { openUrl("https://t.me/WaEnhancerX") },
+                    Box(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(48.dp),
-                        shape = radius.buttonShape,
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = colors.primary,
-                            contentColor = colors.onPrimary
-                        )
+                            .height(48.dp)
+                            .neumorphicRaised(cornerRadius = 16.dp, elevation = 5.dp, containerColor = colors.primary)
+                            .clip(RoundedCornerShape(16.dp))
+                            .yamikazePressable { openUrl("https://github.com/yadavnikhil03/Yamikaze") },
+                        contentAlignment = Alignment.Center
                     ) {
-                        Icon(
-                            painter = painterResource(id = R.drawable.ic_telegram),
-                            contentDescription = null,
-                            modifier = Modifier.size(20.dp),
-                            tint = colors.onPrimary
-                        )
-                        Spacer(modifier = Modifier.width(10.dp))
-                        Text(
-                            text = stringResource(R.string.go_to_telegram),
-                            fontWeight = FontWeight.Bold
-                        )
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(10.dp)
+                        ) {
+                            Icon(
+                                painter = painterResource(id = R.drawable.ic_github),
+                                contentDescription = null,
+                                modifier = Modifier.size(20.dp),
+                                tint = colors.onPrimary
+                            )
+                            Text(
+                                text = "View on GitHub",
+                                color = colors.onPrimary,
+                                fontWeight = FontWeight.Bold
+                            )
+                        }
                     }
 
-                    // GitHub Issues button
-                    OutlinedButton(
-                        onClick = { openUrl("https://github.com/WaEnhancerX/WaEnhancerX/issues") },
+                    Box(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(48.dp),
-                        shape = radius.buttonShape,
-                        border = BorderStroke(1.dp, colors.outlineVariant),
-                        colors = ButtonDefaults.outlinedButtonColors(
-                            contentColor = colors.onSurface
-                        )
+                            .height(48.dp)
+                            .neumorphicRaised(cornerRadius = 16.dp, elevation = 4.dp)
+                            .clip(RoundedCornerShape(16.dp))
+                            .yamikazePressable { openUrl("https://github.com/yadavnikhil03/Yamikaze/issues") },
+                        contentAlignment = Alignment.Center
                     ) {
-                        Icon(
-                            painter = painterResource(id = R.drawable.ic_github),
-                            contentDescription = null,
-                            modifier = Modifier.size(20.dp),
-                            tint = colors.onSurface
-                        )
-                        Spacer(modifier = Modifier.width(10.dp))
-                        Text(
-                            text = stringResource(R.string.go_to_github),
-                            fontWeight = FontWeight.SemiBold
-                        )
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(10.dp)
+                        ) {
+                            Icon(
+                                painter = painterResource(id = R.drawable.ic_github),
+                                contentDescription = null,
+                                modifier = Modifier.size(20.dp),
+                                tint = colors.onSurface
+                            )
+                            Text(
+                                text = stringResource(R.string.go_to_github),
+                                color = colors.onSurface,
+                                fontWeight = FontWeight.SemiBold
+                            )
+                        }
                     }
                 }
             }
 
-            // Card 4: Contributors Grid (with BottomSheet interaction)
-            Surface(
-                shape = radius.bentoCardShape,
-                color = colors.surfaceContainerLow,
-                modifier = Modifier.fillMaxWidth()
-            ) {
+            YamikazeSurfaceCard {
+                Column(
+                    modifier = Modifier.padding(20.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    Text(
+                        text = "Credits & Maintainers",
+                        style = typography.headlineMd,
+                        fontWeight = FontWeight.Bold,
+                        color = colors.onSurface
+                    )
+
+                    CreditPersonCard(
+                        initials = "NY",
+                        avatarUrl = "https://github.com/yadavnikhil03.png?size=240",
+                        name = "Nikhil Yadav (@yadavnikhil03)",
+                        role = "Yamikaze Maintainer | UI Redesign & Fork Development",
+                        badgeBackground = colors.primaryContainer,
+                        badgeContent = colors.onPrimaryContainer,
+                        onClick = { openUrl("https://github.com/yadavnikhil03") }
+                    )
+
+                    CreditPersonCard(
+                        initials = "MD",
+                        avatarUrl = "https://github.com/mubashardev.png?size=240",
+                        name = "Mubashar Dev (@mubashardev)",
+                        role = "Original Creator of WaEnhancerX (Apache 2.0 Upstream)",
+                        badgeBackground = colors.secondaryContainer,
+                        badgeContent = colors.onSecondaryContainer,
+                        onClick = { openUrl("https://github.com/mubashardev") }
+                    )
+                }
+            }
+
+            YamikazeSurfaceCard {
                 Column(modifier = Modifier.padding(20.dp)) {
                     Text(
                         text = stringResource(R.string.contributors),
@@ -669,33 +591,36 @@ fun AboutScreen() {
                             verticalArrangement = Arrangement.spacedBy(14.dp)
                         ) {
                             contributors.forEach { contributor ->
+                                val isMaintainer = contributor.login.equals("yadavnikhil03", ignoreCase = true) ||
+                                    contributor.login.equals(BuildConfig.GH_DEV, ignoreCase = true)
                                 Box(
                                     modifier = Modifier
-                                        .size(58.dp)
-                                        .clip(CircleShape)
-                                        .clickable { loadUserProfile(contributor) },
+                                        .size(64.dp)
+                                        .neumorphicRaised(cornerRadius = 18.dp, elevation = 4.dp)
+                                        .clip(RoundedCornerShape(18.dp))
+                                        .yamikazePressable { loadUserProfile(contributor) },
                                     contentAlignment = Alignment.Center
                                 ) {
-                                    Box {
+                                    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                                         AsyncAvatarImage(
                                             url = contributor.avatarUrl,
                                             contentDescription = contributor.login,
                                             modifier = Modifier
-                                                .size(48.dp)
-                                                .clip(CircleShape)
-                                                .border(1.dp, colors.outlineVariant, CircleShape)
+                                                .size(52.dp)
+                                                .clip(RoundedCornerShape(15.dp))
                                         )
-                                        if (contributor.login.equals(BuildConfig.GH_DEV, ignoreCase = true)) {
-                                            Surface(
-                                                modifier = Modifier.align(Alignment.BottomCenter),
-                                                shape = CircleShape,
-                                                color = colors.primary,
-                                                contentColor = colors.onPrimary
+                                        if (isMaintainer) {
+                                            Box(
+                                                modifier = Modifier
+                                                    .align(Alignment.BottomCenter)
+                                                    .background(colors.primary, RoundedCornerShape(6.dp))
                                             ) {
                                                 Text(
-                                                    text = "Dev",
+                                                    text = if (contributor.login.equals("yadavnikhil03", ignoreCase = true)) "Maintainer" else "Dev",
                                                     style = typography.labelSm,
-                                                    fontWeight = FontWeight.SemiBold,
+                                                    fontSize = 9.sp,
+                                                    fontWeight = FontWeight.Bold,
+                                                    color = colors.onPrimary,
                                                     modifier = Modifier.padding(horizontal = 6.dp, vertical = 1.dp)
                                                 )
                                             }
@@ -708,51 +633,17 @@ fun AboutScreen() {
                 }
             }
 
-            // Card 5: Support
-            Surface(
-                color = colors.background,
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Column(modifier = Modifier.padding(vertical = 4.dp)) {
-                    Text(
-                        text = stringResource(R.string.support),
-                        style = typography.headlineMd,
-                        fontWeight = FontWeight.Bold,
-                        color = colors.onSurface
-                    )
-                    Spacer(modifier = Modifier.height(8.dp))
-                    Text(
-                        text = stringResource(R.string.support_desc),
-                        style = typography.bodyMd,
-                        color = colors.onSurfaceVariant,
-                        lineHeight = 22.sp
-                    )
-                    Spacer(modifier = Modifier.height(20.dp))
-                    HorizontalDivider(color = colors.outlineVariant)
-                }
-            }
+            EditorialTextSection(
+                title = stringResource(R.string.support),
+                body = stringResource(R.string.support_desc),
+                showDivider = true
+            )
 
-            // Card 6: License & Disclaimer
-            Surface(
-                color = colors.background,
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Column(modifier = Modifier.padding(vertical = 4.dp)) {
-                    Text(
-                        text = stringResource(R.string.license),
-                        style = typography.headlineMd,
-                        fontWeight = FontWeight.Bold,
-                        color = colors.onSurface
-                    )
-                    Spacer(modifier = Modifier.height(8.dp))
-                    Text(
-                        text = stringResource(R.string.license_desc),
-                        style = typography.bodyMd,
-                        color = colors.onSurfaceVariant,
-                        lineHeight = 22.sp
-                    )
-                }
-            }
+            EditorialTextSection(
+                title = stringResource(R.string.license),
+                body = stringResource(R.string.license_desc),
+                showDivider = false
+            )
 
             Spacer(modifier = Modifier.height(24.dp))
         }
@@ -841,14 +732,14 @@ fun AboutScreen() {
                                 }
                                 if (profile.followers > 0) {
                                     Text(
-                                        text = if (profile.location.isNotEmpty()) UiText.get(R.string.waex_ui_followers_count_compact, " • %1\$s followers", profile.followers) else UiText.get(R.string.waex_ui_followers_count, "%1\$s followers", profile.followers),
+                                        text = if (profile.location.isNotEmpty()) " | ${profile.followers} followers" else "${profile.followers} followers",
                                         style = typography.labelSm,
                                         color = colors.onSurfaceVariant
                                     )
                                 }
                                 if (user.contributions > 0) {
                                     Text(
-                                        text = UiText.get(R.string.waex_ui_1_s_commits, " • %1\$s commits", user.contributions),
+                                        text = " | ${user.contributions} commits",
                                         style = typography.labelSm,
                                         color = colors.onSurfaceVariant
                                     )
@@ -1190,4 +1081,147 @@ private fun parseStats(json: String, login: String): RepoStats {
         linesAdded = linesAdded,
         linesDeleted = linesDeleted
     )
+}
+
+@Composable
+private fun EditorialTextSection(
+    title: String,
+    body: String,
+    showDivider: Boolean
+) {
+    val colors = WaexTheme.colors
+    val typography = WaexTheme.typography
+
+    Surface(
+        color = colors.background,
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Column(modifier = Modifier.padding(vertical = 4.dp)) {
+            Text(
+                text = title,
+                style = typography.headlineMd,
+                fontWeight = FontWeight.Bold,
+                color = colors.onSurface
+            )
+            Spacer(modifier = Modifier.height(8.dp))
+            Text(
+                text = body,
+                style = typography.bodyMd,
+                color = colors.onSurfaceVariant,
+                lineHeight = 22.sp
+            )
+            if (showDivider) {
+                Spacer(modifier = Modifier.height(20.dp))
+                HorizontalDivider(color = colors.outlineVariant)
+            }
+        }
+    }
+}
+
+@Composable
+private fun CreditPersonCard(
+    initials: String,
+    name: String,
+    role: String,
+    badgeBackground: Color,
+    badgeContent: Color,
+    avatarUrl: String? = null,
+    onClick: () -> Unit
+) {
+    val colors = WaexTheme.colors
+    val typography = WaexTheme.typography
+    val radius = WaexTheme.radius
+
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .neumorphicInset(cornerRadius = 18.dp, depth = 3.5.dp)
+            .clip(RoundedCornerShape(18.dp))
+            .yamikazePressable(onClick = onClick)
+    ) {
+        Row(
+            modifier = Modifier.padding(14.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(48.dp)
+                    .neumorphicRaised(cornerRadius = 15.dp, elevation = 3.5.dp, containerColor = badgeBackground)
+                    .clip(RoundedCornerShape(15.dp)),
+                contentAlignment = Alignment.Center
+            ) {
+                if (avatarUrl != null) {
+                    AsyncAvatarImage(
+                        url = avatarUrl,
+                        contentDescription = name,
+                        modifier = Modifier
+                            .size(44.dp)
+                            .clip(RoundedCornerShape(13.dp))
+                    )
+                } else {
+                    Text(
+                        text = initials,
+                        style = typography.titleMd,
+                        fontWeight = FontWeight.Bold,
+                        color = badgeContent
+                    )
+                }
+            }
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = name,
+                    style = typography.titleMd,
+                    fontWeight = FontWeight.SemiBold,
+                    color = colors.onSurface
+                )
+                Text(
+                    text = role,
+                    style = typography.bodySm,
+                    color = colors.onSurfaceVariant
+                )
+            }
+        }
+    }
+}
+
+private fun fetchCachedGitHubJson(
+    prefs: SharedPreferences,
+    timeKey: String,
+    jsonKey: String,
+    url: String,
+    rejectHttp202: Boolean = false
+): String? {
+    val lastFetch = prefs.getLong(timeKey, 0L)
+    val cachedJson = prefs.getString(jsonKey, null)
+    if (cachedJson != null && (System.currentTimeMillis() - lastFetch < ABOUT_CACHE_TTL_MS)) {
+        return cachedJson
+    }
+
+    val request = Request.Builder()
+        .url(url)
+        .header("User-Agent", "Yamikaze-App")
+        .header("Accept", "application/vnd.github.v3+json")
+        .build()
+
+    return try {
+        aboutHttpClient.newCall(request).execute().use { response ->
+            val body = if (response.isSuccessful && (!rejectHttp202 || response.code != 202)) {
+                response.body?.string()
+            } else {
+                null
+            }
+            if (body != null) {
+                prefs.edit()
+                    .putLong(timeKey, System.currentTimeMillis())
+                    .putString(jsonKey, body)
+                    .apply()
+                body
+            } else {
+                cachedJson
+            }
+        }
+    } catch (_: Exception) {
+        cachedJson
+    }
 }

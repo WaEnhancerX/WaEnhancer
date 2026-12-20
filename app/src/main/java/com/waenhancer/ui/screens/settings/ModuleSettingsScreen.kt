@@ -1,7 +1,15 @@
-package com.waenhancer.ui.screens.settings
+ package com.waenhancer.ui.screens.settings
 
 import com.waenhancer.ui.components.ReleaseKindChip
 import com.waenhancer.ui.components.WaexSheetTitle
+import com.waenhancer.ui.components.YamikazeActionRow
+import com.waenhancer.ui.components.YamikazeRippleBackdrop
+import com.waenhancer.ui.components.YamikazeSectionLabel
+import com.waenhancer.ui.components.YamikazeSegmentedCardRow
+import com.waenhancer.ui.components.YamikazeSurfaceCard
+import com.waenhancer.ui.components.neumorphicInset
+import com.waenhancer.ui.components.neumorphicRaised
+import com.waenhancer.ui.components.yamikazePressable
 
 import android.app.Activity
 import android.os.Build
@@ -15,6 +23,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
@@ -74,7 +83,6 @@ import com.waenhancer.ui.components.BannerType
 import com.waenhancer.ui.components.StitchSwitch
 import com.waenhancer.ui.components.WaexInfoBanner
 import com.waenhancer.ui.components.WaexModalBottomSheet
-import com.waenhancer.ui.components.WaexProChip
 import com.waenhancer.ui.components.WaexTopBar
 import com.waenhancer.ui.designsystem.InterfaceSize
 import com.waenhancer.ui.designsystem.LocalInterfaceSize
@@ -83,8 +91,6 @@ import com.waenhancer.ui.designsystem.LocalThemeMode
 import com.waenhancer.ui.designsystem.LocalThemeModeUpdater
 import com.waenhancer.ui.designsystem.WaexIcons
 import com.waenhancer.ui.designsystem.WaexTheme
-import com.waenhancer.ui.navigation.LocalIsPro
-import com.waenhancer.ui.navigation.LocalOnActivatePro
 import com.waenhancer.ui.navigation.LocalWaexNavController
 import com.waenhancer.ui.navigation.LocalWaexPreferenceManager
 import com.waenhancer.ui.navigation.Screen
@@ -105,8 +111,6 @@ fun ModuleSettingsScreen() {
     val colors = WaexTheme.colors
     val spacing = WaexTheme.spacing
     val typography = WaexTheme.typography
-    val isPro = LocalIsPro.current
-    val onActivatePro = LocalOnActivatePro.current
 
     var showThemeSheet by remember { mutableStateOf(false) }
     var showLanguageSheet by remember { mutableStateOf(false) }
@@ -120,7 +124,7 @@ fun ModuleSettingsScreen() {
         mutableStateOf(
             HookingModePolicy.normalize(
                 preferences.getString(HookingModePolicy.KEY, HookingModePolicy.BALANCED),
-                isPro
+                true
             )
         )
     }
@@ -146,108 +150,116 @@ fun ModuleSettingsScreen() {
                 .padding(horizontal = spacing.pageMargin, vertical = 16.dp),
             verticalArrangement = Arrangement.spacedBy(20.dp)
         ) {
-            // ─── HERO HEADER BANNER ──────────────────────────────────────────
             HeroEngineCard(
                 version = BuildConfig.VERSION_NAME
             )
 
-            // ─── SECTION 1: HOOKING & CORE ENGINE ────────────────────────────
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                SettingsSectionHeader(title = "Hooking and engine")
+                YamikazeSectionLabel(title = "Hooking and engine", eyebrowTag = "01")
 
-                SettingsGroupCard {
-                    SettingsRowItem(
-                        icon = WaexIcons.AutoMode,
-                        iconTint = colors.onSurfaceVariant,
-                        title = "Hooking mode",
-                        subtitle = "Controls when safe visual hooks are loaded into WhatsApp",
-                        badge = hookingModeLabel(hookingMode),
-                        trailingHelpAction = {
-                            navController.navigateTo(Screen.HookingModeHelp)
-                        },
-                        showDivider = true,
-                        onClick = { showHookingModeSheet = true }
-                    )
-
-                    SettingsRowItem(
-                        icon = WaexIcons.Layers,
-                        iconTint = colors.onSurfaceVariant,
-                        title = stringResource(R.string.config_mode_title),
-                        subtitle = stringResource(R.string.config_mode_desc),
-                        badge = configMode,
-                        showDivider = false,
-                        onClick = { showConfigModeSheet = true }
-                    )
+                Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                    YamikazeSegmentedCardRow(index = 0, count = 2) {
+                        YamikazeActionRow(
+                            icon = WaexIcons.AutoMode,
+                            title = "Hooking mode",
+                            subtitle = "Controls when safe visual hooks are loaded into WhatsApp",
+                            badge = hookingModeLabel(hookingMode),
+                            onHelpClick = {
+                                navController.navigateTo(Screen.HookingModeHelp)
+                            },
+                            showDivider = false,
+                            onClick = { showHookingModeSheet = true }
+                        )
+                    }
+                    YamikazeSegmentedCardRow(index = 1, count = 2) {
+                        YamikazeActionRow(
+                            icon = WaexIcons.Layers,
+                            title = stringResource(R.string.config_mode_title),
+                            subtitle = stringResource(R.string.config_mode_desc),
+                            badge = configMode,
+                            showDivider = false,
+                            onClick = { showConfigModeSheet = true }
+                        )
+                    }
                 }
             }
 
-            // ─── SECTION 2: APPEARANCE & DISPLAY ─────────────────────────────
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                SettingsSectionHeader(title = "Appearance and display")
+                YamikazeSectionLabel(title = "Appearance and display", eyebrowTag = "02")
 
-                SettingsGroupCard {
-                    SettingsRowItem(
-                        icon = themeIcon(themeMode),
-                        iconTint = colors.onSurfaceVariant,
-                        title = stringResource(R.string.app_theme_title),
-                        subtitle = stringResource(R.string.app_theme_desc),
-                        value = themeLabel(themeMode),
-                        showDivider = true,
-                        onClick = { showThemeSheet = true }
-                    )
-
-                    InlineInterfaceSizeRow(
-                        selectedSize = interfaceSize,
-                        onSizeSelected = updateInterfaceSize
-                    )
+                Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                    YamikazeSegmentedCardRow(index = 0, count = 2) {
+                        YamikazeActionRow(
+                            icon = themeIcon(themeMode),
+                            title = stringResource(R.string.app_theme_title),
+                            subtitle = stringResource(R.string.app_theme_desc),
+                            value = themeLabel(themeMode),
+                            showDivider = false,
+                            onClick = { showThemeSheet = true }
+                        )
+                    }
+                    YamikazeSegmentedCardRow(index = 1, count = 2) {
+                        InlineInterfaceSizeRow(
+                            selectedSize = interfaceSize,
+                            onSizeSelected = updateInterfaceSize
+                        )
+                    }
                 }
             }
 
-            // ─── SECTION 3: SYSTEM & UPDATES ─────────────────────────────────
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                SettingsSectionHeader(title = "System and updates")
+                YamikazeSectionLabel(title = "System and updates", eyebrowTag = "03")
 
-                SettingsGroupCard {
-                    SettingsRowItem(
-                        icon = WaexIcons.SystemUpdate,
-                        iconTint = colors.onSurfaceVariant,
-                        title = stringResource(R.string.update_settings_title),
-                        subtitle = stringResource(R.string.update_settings_desc),
-                        showDivider = true,
-                        onClick = { navController.navigateTo(Screen.UpdateSettings) }
-                    )
-
-                    SettingsRowItem(
-                        icon = Icons.Rounded.SettingsBackupRestore,
-                        iconTint = colors.onSurfaceVariant,
-                        title = "Backup app settings",
-                        subtitle = "Export one WhatsApp's settings and restore them into another",
-                        showDivider = true,
-                        onClick = { navController.navigateTo(Screen.TargetPrefsBackup) }
-                    )
-
-                    SettingsRowItem(
-                        icon = Icons.Rounded.Language,
-                        iconTint = colors.onSurfaceVariant,
-                        title = stringResource(R.string.app_language_title),
-                        subtitle = stringResource(R.string.app_language_desc),
-                        value = LocaleHelper.getLanguageDisplayName(currentLangCode),
-                        showDivider = false,
-                        onClick = { showLanguageSheet = true }
-                    )
+                Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                    YamikazeSegmentedCardRow(index = 0, count = 4) {
+                        YamikazeActionRow(
+                            icon = WaexIcons.SystemUpdate,
+                            title = stringResource(R.string.update_settings_title),
+                            subtitle = stringResource(R.string.update_settings_desc),
+                            showDivider = false,
+                            onClick = { navController.navigateTo(Screen.UpdateSettings) }
+                        )
+                    }
+                    YamikazeSegmentedCardRow(index = 1, count = 4) {
+                        YamikazeActionRow(
+                            icon = Icons.Rounded.SettingsBackupRestore,
+                            title = "Backup app settings",
+                            subtitle = "Export one WhatsApp's settings and restore them into another",
+                            showDivider = false,
+                            onClick = { navController.navigateTo(Screen.TargetPrefsBackup) }
+                        )
+                    }
+                    YamikazeSegmentedCardRow(index = 2, count = 4) {
+                        YamikazeActionRow(
+                            icon = Icons.Rounded.Language,
+                            title = stringResource(R.string.app_language_title),
+                            subtitle = stringResource(R.string.app_language_desc),
+                            value = LocaleHelper.getLanguageDisplayName(currentLangCode),
+                            showDivider = false,
+                            onClick = { showLanguageSheet = true }
+                        )
+                    }
+                    YamikazeSegmentedCardRow(index = 3, count = 4) {
+                        YamikazeActionRow(
+                            icon = WaexIcons.Info,
+                            title = stringResource(R.string.about_title),
+                            subtitle = "Credits, contributors, and Apache 2.0 license",
+                            showDivider = false,
+                            onClick = { navController.navigateTo(Screen.About) }
+                        )
+                    }
                 }
             }
 
-            // ─── SECTION 4: DEVELOPER OPTIONS (Debug only) ───────────────────
             if (BuildConfig.IS_DEBUG_VARIANT) {
                 var forceTargetDebuggable by remember {
                     mutableStateOf(preferences.getBoolean(PreferenceSchema.KEY_FORCE_TARGET_DEBUGGABLE, false))
                 }
 
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    SettingsSectionHeader(title = "Developer options")
+                    YamikazeSectionLabel(title = "Developer options", eyebrowTag = "04")
 
-                    SettingsGroupCard {
+                    YamikazeSegmentedCardRow(index = 0, count = 1) {
                         SettingsSwitchRow(
                             icon = Icons.Rounded.BugReport,
                             iconTint = colors.onSurfaceVariant,
@@ -268,7 +280,7 @@ fun ModuleSettingsScreen() {
                     ) {
                         WaexInfoBanner(
                             title = "Scope and restart required",
-                            message = "Ensure Wa Enhancer X has 'System Framework' (android) enabled under its scope in LSPosed. Force-stop and restart WhatsApp for debugging to take effect.",
+                            message = "Ensure Yamikaze has 'System Framework' (android) enabled under its scope in LSPosed. Force-stop and restart WhatsApp for debugging to take effect.",
                             bannerType = BannerType.INFO
                         )
                     }
@@ -285,7 +297,6 @@ fun ModuleSettingsScreen() {
         }
     }
 
-    // ─── THEME MODAL BOTTOM SHEET ────────────────────────────────────────────
     if (showThemeSheet) {
         val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
         val modes = listOf("System", "Light", "Dark") +
@@ -352,28 +363,18 @@ fun ModuleSettingsScreen() {
                     modifier = Modifier.padding(bottom = 6.dp)
                 )
                 hookingModeOptions().forEach { option ->
-                    val isProMode = option.first == HookingModePolicy.LIGHTWEIGHT ||
-                        option.first == HookingModePolicy.CUSTOMIZED
-                    val locked = isProMode && !isPro
                     val selected = option.first == hookingMode
 
                     DetailedOptionCard(
                         title = option.second,
                         description = option.third,
                         selected = selected,
-                        isProBadge = isProMode,
-                        isProUnlocked = isPro,
                         onClick = {
-                            if (locked) {
-                                showHookingModeSheet = false
-                                onActivatePro()
-                            } else {
-                                hookingMode = option.first
-                                preferences.putString(HookingModePolicy.KEY, option.first)
-                                showHookingModeSheet = false
-                                if (option.first == HookingModePolicy.CUSTOMIZED) {
-                                    navController.navigateTo(Screen.HookingModeHelp)
-                                }
+                            hookingMode = option.first
+                            preferences.putString(HookingModePolicy.KEY, option.first)
+                            showHookingModeSheet = false
+                            if (option.first == HookingModePolicy.CUSTOMIZED) {
+                                navController.navigateTo(Screen.HookingModeHelp)
                             }
                         }
                     )
@@ -510,8 +511,6 @@ fun ModuleSettingsScreen() {
     }
 }
 
-// ─── COMPONENT BUILDERS ──────────────────────────────────────────────────────
-
 @Composable
 private fun HeroEngineCard(
     version: String
@@ -519,199 +518,62 @@ private fun HeroEngineCard(
     val colors = WaexTheme.colors
     val typography = WaexTheme.typography
 
-    Surface(
-        shape = WaexTheme.radius.cardShape,
-        color = colors.surfaceContainerLow,
-        border = BorderStroke(1.dp, colors.outlineVariant),
-        modifier = Modifier.fillMaxWidth()
-    ) {
-        Column(modifier = Modifier.padding(18.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Image(
-                    painter = painterResource(R.drawable.ic_app_logo),
-                    contentDescription = "WA Enhancer X",
-                    modifier = Modifier
-                        .size(44.dp)
-                        .clip(RoundedCornerShape(10.dp))
-                )
-
-                Spacer(Modifier.width(14.dp))
-
-                Column(modifier = Modifier.weight(1f)) {
-                    WaexSheetTitle("WA Enhancer X")
-                    Text(
-                        text = "Styles, Hooking & Config Mode",
-                        style = typography.bodySm,
-                        color = colors.onSurfaceVariant
-                    )
-                }
-
-            }
-
-            Spacer(Modifier.height(12.dp))
-
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                Surface(
-                    shape = WaexTheme.radius.buttonShape,
-                    color = colors.primary.copy(alpha = 0.12f),
-                    border = BorderStroke(1.dp, colors.primary.copy(alpha = 0.35f)),
-                    modifier = Modifier.weight(1f, fill = false)
-                ) {
-                    Text(
-                        text = "v$version",
-                        style = typography.labelSm,
-                        fontWeight = FontWeight.Bold,
-                        color = colors.primary,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
-                    )
-                }
-                ReleaseKindChip(versionName = version)
-            }
-        }
-    }
-}
-
-@Composable
-private fun SettingsSectionHeader(title: String) {
-    val colors = WaexTheme.colors
-    val typography = WaexTheme.typography
-
-    Text(
-        text = title,
-        style = typography.labelSm,
-        fontWeight = FontWeight.Bold,
-        color = colors.primary,
-        letterSpacing = 0.8.sp,
-        modifier = Modifier.padding(start = 4.dp, top = 2.dp)
-    )
-}
-
-@Composable
-private fun SettingsGroupCard(
-    modifier: Modifier = Modifier,
-    content: @Composable ColumnScope.() -> Unit
-) {
-    val colors = WaexTheme.colors
-
-    Surface(
-        shape = WaexTheme.radius.cardShape,
-        color = colors.surfaceContainerLow,
-        border = BorderStroke(1.dp, colors.outlineVariant),
-        modifier = modifier.fillMaxWidth()
-    ) {
-        Column(modifier = Modifier.fillMaxWidth(), content = content)
-    }
-}
-
-@Composable
-private fun SettingsRowItem(
-    icon: ImageVector,
-    iconTint: Color,
-    title: String,
-    subtitle: String,
-    badge: String? = null,
-    value: String? = null,
-    trailingHelpAction: (() -> Unit)? = null,
-    showDivider: Boolean = true,
-    onClick: () -> Unit
-) {
-    val colors = WaexTheme.colors
-    val typography = WaexTheme.typography
-
-    Column(modifier = Modifier.fillMaxWidth()) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .clickable(onClick = onClick)
-                .padding(horizontal = 16.dp, vertical = 14.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Icon(
-                imageVector = icon,
-                contentDescription = null,
-                tint = iconTint,
-                modifier = Modifier.size(28.dp)
-            )
-
-            Spacer(Modifier.width(18.dp))
-
-            Column(modifier = Modifier.weight(1f)) {
+    YamikazeSurfaceCard {
+        Box(modifier = Modifier.fillMaxWidth()) {
+            YamikazeRippleBackdrop(modifier = Modifier.matchParentSize())
+            Column(modifier = Modifier.padding(18.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        text = title,
-                        style = typography.bodyMd,
-                        fontWeight = FontWeight.SemiBold,
-                        color = colors.onSurface
-                    )
-                    if (badge != null) {
-                        Surface(
-                            shape = WaexTheme.radius.smShape,
-                            color = colors.primary.copy(alpha = 0.12f),
-                            modifier = Modifier.padding(start = 8.dp)
-                        ) {
-                            Text(
-                                text = badge,
-                                style = typography.labelSm,
-                                fontWeight = FontWeight.SemiBold,
-                                color = colors.primary,
-                                modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp)
-                            )
-                        }
+                    Box(
+                        modifier = Modifier
+                            .size(52.dp)
+                            .neumorphicRaised(cornerRadius = 15.dp, elevation = 4.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Image(
+                            painter = painterResource(R.drawable.ic_app_logo),
+                            contentDescription = "Yamikaze",
+                            modifier = Modifier
+                                .size(44.dp)
+                                .clip(RoundedCornerShape(12.dp))
+                        )
+                    }
+
+                    Spacer(Modifier.width(14.dp))
+
+                    Column(modifier = Modifier.weight(1f)) {
+                        WaexSheetTitle("Yamikaze")
+                        Text(
+                            text = "Maintained by Nikhil Yadav (@yadavnikhil03)",
+                            style = typography.bodySm,
+                            color = colors.onSurfaceVariant
+                        )
                     }
                 }
-                Spacer(Modifier.height(2.dp))
-                Text(
-                    text = subtitle,
-                    style = typography.bodySm,
-                    color = colors.onSurfaceVariant
-                )
-            }
 
-            if (trailingHelpAction != null) {
-                IconButton(
-                    onClick = trailingHelpAction,
-                    modifier = Modifier.size(32.dp)
+                Spacer(Modifier.height(14.dp))
+
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    Icon(
-                        imageVector = WaexIcons.Help,
-                        contentDescription = "Help",
-                        tint = colors.primary,
-                        modifier = Modifier.size(18.dp)
-                    )
+                    Box(
+                        modifier = Modifier
+                            .weight(1f, fill = false)
+                            .neumorphicInset(cornerRadius = 10.dp, depth = 3.dp, containerColor = colors.primaryContainer)
+                            .padding(horizontal = 11.dp, vertical = 5.dp)
+                    ) {
+                        Text(
+                            text = "v$version",
+                            style = typography.labelSm,
+                            fontWeight = FontWeight.Bold,
+                            color = colors.onPrimaryContainer,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
+                    ReleaseKindChip(versionName = version)
                 }
             }
-
-            if (value != null) {
-                Text(
-                    text = value,
-                    style = typography.labelSm,
-                    fontWeight = FontWeight.SemiBold,
-                    color = colors.primary,
-                    modifier = Modifier.padding(start = 6.dp)
-                )
-            }
-
-            Icon(
-                imageVector = WaexIcons.ChevronRight,
-                contentDescription = null,
-                tint = colors.onSurfaceVariant.copy(alpha = 0.7f),
-                modifier = Modifier
-                    .padding(start = 6.dp)
-                    .size(16.dp)
-            )
-        }
-
-        if (showDivider) {
-            HorizontalDivider(
-                color = colors.outlineVariant.copy(alpha = 0.5f),
-                thickness = 0.7.dp,
-                modifier = Modifier.padding(start = 62.dp, end = 16.dp)
-            )
         }
     }
 }
@@ -735,14 +597,21 @@ private fun SettingsSwitchRow(
             .padding(horizontal = 16.dp, vertical = 14.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Icon(
-            imageVector = icon,
-            contentDescription = null,
-            tint = iconTint,
-            modifier = Modifier.size(28.dp)
-        )
+        Box(
+            modifier = Modifier
+                .size(42.dp)
+                .neumorphicInset(cornerRadius = 13.dp, depth = 3.dp),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(
+                imageVector = icon,
+                contentDescription = null,
+                tint = colors.primary,
+                modifier = Modifier.size(19.dp)
+            )
+        }
 
-        Spacer(Modifier.width(18.dp))
+        Spacer(Modifier.width(14.dp))
 
         Column(modifier = Modifier.weight(1f)) {
             Text(
@@ -784,14 +653,21 @@ private fun InlineInterfaceSizeRow(
             .padding(horizontal = 16.dp, vertical = 14.dp)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Icon(
-                imageVector = WaexIcons.Smartphone,
-                contentDescription = null,
-                tint = colors.onSurfaceVariant,
-                modifier = Modifier.size(28.dp)
-            )
+            Box(
+                modifier = Modifier
+                    .size(42.dp)
+                    .neumorphicInset(cornerRadius = 13.dp, depth = 3.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    imageVector = WaexIcons.Smartphone,
+                    contentDescription = null,
+                    tint = colors.primary,
+                    modifier = Modifier.size(19.dp)
+                )
+            }
 
-            Spacer(Modifier.width(18.dp))
+            Spacer(Modifier.width(14.dp))
 
             Column(Modifier.weight(1f)) {
                 Text(
@@ -808,17 +684,17 @@ private fun InlineInterfaceSizeRow(
                 )
             }
 
-            Surface(
-                shape = WaexTheme.radius.smShape,
-                color = colors.primary.copy(alpha = 0.12f),
-                modifier = Modifier.padding(start = 8.dp)
+            Box(
+                modifier = Modifier
+                    .padding(start = 8.dp)
+                    .neumorphicInset(cornerRadius = 10.dp, depth = 2.5.dp, containerColor = colors.primaryContainer)
+                    .padding(horizontal = 9.dp, vertical = 4.dp)
             ) {
                 Text(
                     text = interfaceSizeLabel(selectedSize),
                     style = typography.labelSm,
-                    fontWeight = FontWeight.SemiBold,
-                    color = colors.primary,
-                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
+                    fontWeight = FontWeight.Bold,
+                    color = colors.onPrimaryContainer
                 )
             }
         }
@@ -874,16 +750,18 @@ private fun SelectionOptionCard(
     val colors = WaexTheme.colors
     val typography = WaexTheme.typography
 
-    Surface(
-        shape = WaexTheme.radius.cardShape,
-        color = if (selected) colors.primary.copy(alpha = 0.12f) else colors.surfaceContainerLow,
-        border = BorderStroke(
-            1.dp,
-            if (selected) colors.primary else colors.outlineVariant
-        ),
+    Box(
         modifier = Modifier
             .fillMaxWidth()
-            .clickable(onClick = onClick)
+            .then(
+                if (selected) {
+                    Modifier.neumorphicInset(cornerRadius = 18.dp, depth = 4.dp, containerColor = colors.primaryContainer)
+                } else {
+                    Modifier.neumorphicRaised(cornerRadius = 18.dp, elevation = 4.dp)
+                }
+            )
+            .clip(RoundedCornerShape(18.dp))
+            .yamikazePressable(onClick = onClick)
     ) {
         Row(
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp),
@@ -900,17 +778,9 @@ private fun SelectionOptionCard(
                 text = title,
                 style = typography.bodyLg,
                 fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
-                color = if (selected) colors.primary else colors.onSurface,
+                color = if (selected) colors.onPrimaryContainer else colors.onSurface,
                 modifier = Modifier.weight(1f)
             )
-            if (selected) {
-                Icon(
-                    imageVector = WaexIcons.Check,
-                    contentDescription = UiText.get(R.string.waex_ui_selected, "Selected"),
-                    tint = colors.primary,
-                    modifier = Modifier.size(20.dp)
-                )
-            }
         }
     }
 }
@@ -927,16 +797,18 @@ private fun DetailedOptionCard(
     val colors = WaexTheme.colors
     val typography = WaexTheme.typography
 
-    Surface(
-        shape = WaexTheme.radius.cardShape,
-        color = if (selected) colors.primary.copy(alpha = 0.12f) else colors.surfaceContainerLow,
-        border = BorderStroke(
-            1.dp,
-            if (selected) colors.primary else colors.outlineVariant
-        ),
+    Box(
         modifier = Modifier
             .fillMaxWidth()
-            .clickable(onClick = onClick)
+            .then(
+                if (selected) {
+                    Modifier.neumorphicInset(cornerRadius = 18.dp, depth = 4.dp, containerColor = colors.primaryContainer)
+                } else {
+                    Modifier.neumorphicRaised(cornerRadius = 18.dp, elevation = 4.dp)
+                }
+            )
+            .clip(RoundedCornerShape(18.dp))
+            .yamikazePressable(onClick = onClick)
     ) {
         Column(
             Modifier.padding(16.dp),
@@ -950,20 +822,9 @@ private fun DetailedOptionCard(
                     text = title,
                     style = typography.bodyLg,
                     fontWeight = FontWeight.SemiBold,
-                    color = colors.onSurface,
+                    color = if (selected) colors.onPrimaryContainer else colors.onSurface,
                     modifier = Modifier.weight(1f)
                 )
-                if (isProBadge) {
-                    WaexProChip(isUnlocked = isProUnlocked)
-                }
-                if (selected) {
-                    Icon(
-                        imageVector = WaexIcons.Check,
-                        contentDescription = null,
-                        tint = colors.primary,
-                        modifier = Modifier.size(20.dp)
-                    )
-                }
             }
             Text(
                 text = description,
@@ -980,7 +841,7 @@ private fun hookingModeOptions(): List<Triple<String, String, String>> = listOf(
     Triple(
         HookingModePolicy.LIGHTWEIGHT,
         "Lightweight",
-        "Ultra-Low RAM Usage (<80 MB) · Pro only · Hooks load lazily per screen."
+        "Ultra-Low RAM Usage (<80 MB) · Hooks load lazily per screen."
     ),
     Triple(
         HookingModePolicy.BALANCED,
@@ -995,7 +856,7 @@ private fun hookingModeOptions(): List<Triple<String, String, String>> = listOf(
     Triple(
         HookingModePolicy.CUSTOMIZED,
         "Customized",
-        "Pro only · Choose Startup or Lazy loading for each feature. Defaults match Balanced."
+        "Choose Startup or Lazy loading for each feature. Defaults match Balanced."
     )
 )
 

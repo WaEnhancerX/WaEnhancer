@@ -118,7 +118,7 @@ public final class RestartPromptController {
 
     static String buildMessage(Set<String> changes) {
         if (changes == null || changes.isEmpty()) {
-            return UiText.get(R.string.waex_ui_your_wa_enhancer_preferences_changed_r, "Your WA Enhancer preferences changed. Restart WhatsApp to apply them.");
+            return UiText.get(R.string.waex_ui_your_wa_enhancer_preferences_changed_r, "Your Yamikaze preferences changed. Restart WhatsApp to apply them.");
         }
         Set<String> resolved = new LinkedHashSet<>();
         for (String change : changes) {

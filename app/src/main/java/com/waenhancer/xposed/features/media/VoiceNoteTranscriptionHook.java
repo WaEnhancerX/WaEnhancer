@@ -1,3 +1,4 @@
+ // Modified for Yamikaze
 package com.waenhancer.xposed.features.media;
 
 import com.waenhancer.app.R;
@@ -57,8 +58,8 @@ public final class VoiceNoteTranscriptionHook extends BaseFeature {
     static final String PREF_ENABLED = "voice_transcription";
     static final String PREF_AUTO = "voice_transcription_auto";
 
-    private static final String ACTION_TRANSCRIBE = "com.waenhancer.action.TRANSCRIBE_VOICE_NOTE";
-    private static final String ACTION_COPY = "com.waenhancer.action.COPY_VOICE_TRANSCRIPT";
+    private static final String ACTION_TRANSCRIBE = "com.yamikaze.action.TRANSCRIBE_VOICE_NOTE";
+    private static final String ACTION_COPY = "com.yamikaze.action.COPY_VOICE_TRANSCRIPT";
     private static final String EXTRA_PATH = "waex_voice_note_path";
     private static final String CHANNEL_ID = "waex_voice_transcripts";
 
@@ -337,7 +338,7 @@ public final class VoiceNoteTranscriptionHook extends BaseFeature {
         NotificationManager manager = context.getSystemService(NotificationManager.class);
         if (manager != null && manager.getNotificationChannel(CHANNEL_ID) == null) {
             manager.createNotificationChannel(new NotificationChannel(CHANNEL_ID,
-                    UiText.get(R.string.waex_ui_waex_voice_transcripts, "WAEX voice transcripts"),
+                    UiText.get(R.string.waex_ui_waex_voice_transcripts, "Yamikaze voice transcripts"),
                     NotificationManager.IMPORTANCE_LOW));
         }
         return CHANNEL_ID;

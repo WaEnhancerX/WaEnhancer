@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the per-channel release index files (schema 1) read by the WAEX app.
+"""Build the per-channel release index files (schema 1) read by the Yamikaze app.
 
 Channels are decided by version shape: `-nightly.N` is nightly, `-beta-N` is beta, no suffix is
 stable. Stable and beta come from the module repository, nightly from the project repository.
@@ -21,11 +21,11 @@ MAX_ENTRIES = 30
 MAX_NOTES = 6000
 MAX_FILE_BYTES = 900_000
 CHANNEL_REPOS = {
-    "stable": "Xposed-Modules-Repo/com.waenhancer",
-    "beta": "Xposed-Modules-Repo/com.waenhancer",
-    "nightly": "WaEnhancerX/WaEnhancerX",
+    "stable": "yadavnikhil03/Yamikaze",
+    "beta": "yadavnikhil03/Yamikaze",
+    "nightly": "yadavnikhil03/Yamikaze",
 }
-ALLOWED_REPOS = ("WaEnhancerX/WaEnhancerX", "Xposed-Modules-Repo/com.waenhancer")
+ALLOWED_REPOS = ("yadavnikhil03/Yamikaze",)
 VERSION = re.compile(r"^(\d+)\.(\d+)\.(\d+)(?:-(beta-(\d+)|nightly\.(\d+)))?$")
 DIGEST = re.compile(r"^sha256:([0-9a-f]{64})$")
 
@@ -136,7 +136,7 @@ def fetch_releases(repo, token=None, pages=5):
     for page in range(1, pages + 1):
         req = urllib.request.Request(
             f"https://api.github.com/repos/{repo}/releases?per_page=100&page={page}",
-            headers={"Accept": "application/vnd.github+json", "User-Agent": "waex-release-index",
+            headers={"Accept": "application/vnd.github+json", "User-Agent": "yamikaze-release-index",
                      **({"Authorization": f"Bearer {token}"} if token else {})},
         )
         with urllib.request.urlopen(req, timeout=30) as response:

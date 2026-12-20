@@ -31,11 +31,11 @@
     <string name="waex_ui_download_unsupported" formatted="false">"Te datoteke ni mogoče namestiti"</string>
     <string name="waex_ui_downloaded_section" formatted="false">"PRENESENO"</string>
     <string name="waex_ui_downloading_progress">"Prenašanje… %1$s"</string>
-    <string name="waex_ui_feature_loading_channel" formatted="false">"Nalaganje funkcij WAEX"</string>
+    <string name="waex_ui_feature_loading_channel" formatted="false">"Nalaganje funkcij Yamikaze"</string>
     <string name="waex_ui_feature_loading_progress">"Priprava funkcij po posodobitvi… %1$d/%2$d"</string>
     <string name="waex_ui_fetching_versions" formatted="false">"Pridobivanje razpoložljivih različic…"</string>
     <string name="waex_ui_fix" formatted="false">"Popravi"</string>
-    <string name="waex_ui_get_supported_version_notice" formatted="false">"WAEX zate prenese uradno različico WhatsAppa ali uporabi datoteko, ki jo že imaš. V obeh primerih jo namesti z dostopom root. Dosledno preveri podpisno potrdilo in namesti samo uradne datoteke WhatsAppa; vsak spremenjen ali ponovno zapakiran APK zavrne. Deluje vsaka različica, ki spada v katerega od podprtih razponov (na primer %1$s). Nameščanje zunaj trgovine Google Play lahko povzroči blokado tvoje telefonske številke, zato daj prednost uradnim posodobitvam, kadar je to mogoče."</string>
+    <string name="waex_ui_get_supported_version_notice" formatted="false">"Yamikaze zate prenese uradno različico WhatsAppa ali uporabi datoteko, ki jo že imaš. V obeh primerih jo namesti z dostopom root. Dosledno preveri podpisno potrdilo in namesti samo uradne datoteke WhatsAppa; vsak spremenjen ali ponovno zapakiran APK zavrne. Deluje vsaka različica, ki spada v katerega od podprtih razponov (na primer %1$s). Nameščanje zunaj trgovine Google Play lahko povzroči blokado tvoje telefonske številke, zato daj prednost uradnim posodobitvam, kadar je to mogoče."</string>
     <string name="waex_ui_get_supported_version_title" formatted="false">"Pridobi WhatsApp %1$s"</string>
     <string name="waex_ui_get_this_version" formatted="false">"Namesti podprto različico"</string>
     <string name="waex_ui_hma_reason_not_active">"HMA ni aktiven"</string>
@@ -57,12 +57,12 @@
     <string name="waex_ui_install_sheet_button">"%1$s z dostopom root"</string>
     <string name="waex_ui_install_storage_choose" formatted="false">"Izberi APK, APKM ali XAPK"</string>
     <string name="waex_ui_install_storage_choose_another" formatted="false">"Izberi drugo datoteko"</string>
-    <string name="waex_ui_install_storage_official_body" formatted="false">"WAEX pred namestitvijo dosledno preveri podpis vsake datoteke. Namesti le uradno, nespremenjeno datoteko WhatsAppa, ki jo je podpisal WhatsApp. Vsak spremenjen, popravljen, kloniran ali ponovno zapakiran APK zavrne."</string>
+    <string name="waex_ui_install_storage_official_body" formatted="false">"Yamikaze pred namestitvijo dosledno preveri podpis vsake datoteke. Namesti le uradno, nespremenjeno datoteko WhatsAppa, ki jo je podpisal WhatsApp. Vsak spremenjen, popravljen, kloniran ali ponovno zapakiran APK zavrne."</string>
     <string name="waex_ui_install_storage_official_title" formatted="false">"Samo uradne datoteke WhatsAppa"</string>
     <string name="waex_ui_install_storage_ranges" formatted="false">"SPREJETI RAZPONI RAZLIČIC"</string>
     <string name="waex_ui_install_storage_step1" formatted="false">"V brskalniku prenesi APK, APKM ali XAPK iz vira, ki mu zaupaš."</string>
     <string name="waex_ui_install_storage_step2" formatted="false">"Tukaj izberi datoteko."</string>
-    <string name="waex_ui_install_storage_step3" formatted="false">"WAEX preveri paket, razpon različic in podpis WhatsAppa."</string>
+    <string name="waex_ui_install_storage_step3" formatted="false">"Yamikaze preveri paket, razpon različic in podpis WhatsAppa."</string>
     <string name="waex_ui_install_storage_step4" formatted="false">"Če se vse ujema, datoteko namesti z dostopom root. Podprti sta tako nadgradnja kot vrnitev na starejšo različico."</string>
     <string name="waex_ui_install_storage_steps_title" formatted="false">"KAKO DELUJE"</string>
     <string name="waex_ui_install_storage_target" formatted="false">"CILJNA APLIKACIJA"</string>
@@ -78,14 +78,14 @@
     <string name="waex_ui_no_theme_default" formatted="false">"Privzeto (brez teme)"</string>
     <string name="waex_ui_open_apkmirror" formatted="false">"Odpri APKMirror"</string>
     <string name="waex_ui_or_divider" formatted="false">"ALI"</string>
-    <string name="waex_ui_pick_version_message">"Vse spodnje različice %1$s so podprte. Tapni eno, da jo preneseš v WAEX."</string>
+    <string name="waex_ui_pick_version_message">"Vse spodnje različice %1$s so podprte. Tapni eno, da jo preneseš v Yamikaze."</string>
     <string name="waex_ui_pick_version_title" formatted="false">"Izberi različico"</string>
     <string name="waex_ui_remove_download" formatted="false">"Odstrani"</string>
-    <string name="waex_ui_remove_download_message">"Datoteka %1$s %2$s bo izbrisana iz shrambe aplikacije WAEX. Pozneje jo lahko znova preneseš."</string>
+    <string name="waex_ui_remove_download_message">"Datoteka %1$s %2$s bo izbrisana iz shrambe aplikacije Yamikaze. Pozneje jo lahko znova preneseš."</string>
     <string name="waex_ui_remove_download_title" formatted="false">"Odstraniš ta prenos?"</string>
-    <string name="waex_ui_source_choose_desc" formatted="false">"Prebrskaj vse podprte različice, izbrano prenesi v WAEX in jo nato namesti."</string>
+    <string name="waex_ui_source_choose_desc" formatted="false">"Prebrskaj vse podprte različice, izbrano prenesi v Yamikaze in jo nato namesti."</string>
     <string name="waex_ui_source_choose_title" formatted="false">"Izberi različico"</string>
-    <string name="waex_ui_source_storage_desc" formatted="false">"Datoteko že imaš? WAEX jo preveri in namesti z dostopom root."</string>
+    <string name="waex_ui_source_storage_desc" formatted="false">"Datoteko že imaš? Yamikaze jo preveri in namesti z dostopom root."</string>
     <string name="waex_ui_step_install" formatted="false">"Namestitev"</string>
     <string name="waex_ui_step_source" formatted="false">"Vir"</string>
     <string name="waex_ui_step_version" formatted="false">"Različica"</string>
@@ -96,7 +96,7 @@
     <string name="waex_ui_theme_import_failed" formatted="false">"Uvoz teme ni uspel: %1$s"</string>
     <string name="waex_ui_theme_imported" formatted="false">"Tema je uvožena"</string>
     <string name="waex_ui_theme_library" formatted="false">"Knjižnica tem"</string>
-    <string name="waex_ui_theme_library_desc" formatted="false">"Uvozi temo WAEX (datoteko .zip s style.css in neobveznimi slikami) in jo nato izberi spodaj. Po spremembi teme ponovno zaženi WhatsApp."</string>
+    <string name="waex_ui_theme_library_desc" formatted="false">"Uvozi temo Yamikaze (datoteko .zip s style.css in neobveznimi slikami) in jo nato izberi spodaj. Po spremembi teme ponovno zaženi WhatsApp."</string>
     <string name="waex_ui_update_channel" formatted="false">"Kanal posodobitev"</string>
     <string name="waex_ui_validate_step_copy" formatted="false">"Branje datoteke"</string>
     <string name="waex_ui_validate_step_inspect" formatted="false">"Branje podatkov o paketu"</string>
@@ -114,7 +114,7 @@
     <string name="waex_ui_verify_check_version" formatted="false">"Različica"</string>
     <string name="waex_ui_verify_check_version_bad" formatted="false">"%1$s je zunaj vseh podprtih razponov"</string>
     <string name="waex_ui_verify_check_version_ok" formatted="false">"%1$s je znotraj podprtega razpona %2$s"</string>
-    <string name="waex_ui_verify_failed_hint" formatted="false">"Zavrnjeno: datoteka ni prestala preverjanja in ne bo nameščena. WAEX namesti samo uradne datoteke WhatsAppa."</string>
+    <string name="waex_ui_verify_failed_hint" formatted="false">"Zavrnjeno: datoteka ni prestala preverjanja in ne bo nameščena. Yamikaze namesti samo uradne datoteke WhatsAppa."</string>
     <string name="waex_ui_verify_human_message" formatted="false">"APKMirror zahteva hitro preverjanje. Dokončaj ga in različice se bodo samodejno naložile."</string>
     <string name="waex_ui_verify_human_title" formatted="false">"Potrdi, da si človek"</string>
     <string name="waex_ui_verify_install_failed" formatted="false">"Namestitev ni uspela: %1$s"</string>
@@ -122,7 +122,7 @@
     <string name="waex_ui_verify_install_root" formatted="false">"Namesti z dostopom root"</string>
     <string name="waex_ui_verify_installing" formatted="false">"Nameščanje…"</string>
     <string name="waex_ui_verify_now" formatted="false">"Preveri zdaj"</string>
-    <string name="waex_ui_verify_passed_hint" formatted="false">"Vsa preverjanja so uspešna. WAEX bo to datoteko namestil z dostopom root."</string>
+    <string name="waex_ui_verify_passed_hint" formatted="false">"Vsa preverjanja so uspešna. Yamikaze bo to datoteko namestil z dostopom root."</string>
     <string name="waex_ui_verify_read_failed" formatted="false">"Datoteke ni bilo mogoče prebrati. Izberi datoteko WhatsAppa s končnico .apk, .apkm ali .xapk."</string>
     <string name="waex_ui_verifying_apk" formatted="false">"Preverjanje APK-ja…"</string>
     <string name="waex_ui_versions_unavailable_message" formatted="false">"Seznama različic ni bilo mogoče naložiti. Preveri povezavo in poskusi znova ali neposredno prebrskaj APKMirror."</string>

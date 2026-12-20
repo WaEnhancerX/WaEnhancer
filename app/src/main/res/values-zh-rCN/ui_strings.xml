@@ -108,7 +108,7 @@
     <string name="waex_ui_base_translation_dictionary_42_mb" formatted="false">"基础翻译词典：42 MB"</string>
     <string name="waex_ui_basic" formatted="false">"基础"</string>
     <string name="waex_ui_basic_integrity_supported" formatted="false">"支持基本完整性"</string>
-    <string name="waex_ui_be_the_first_supporter_featured_here_b" formatted="false">"成为第一位支持者，在 GitHub 上为 WaEnhancerX 点星。"</string>
+    <string name="waex_ui_be_the_first_supporter_featured_here_b" formatted="false">"成为第一位支持者，在 GitHub 上为 Yamikaze 点星。"</string>
     <string name="waex_ui_become_a_supporter" formatted="false">"成为支持者"</string>
     <string name="waex_ui_behavior_change_color" formatted="false">"行为：更改颜色"</string>
     <string name="waex_ui_behavior" formatted="false">"行为"</string>
@@ -157,7 +157,7 @@
     <string name="waex_ui_check_when_whatsapp_opens" formatted="false">"检查 WhatsApp 打开时"</string>
     <string name="waex_ui_checking_root_access" formatted="false">"检查根访问权限"</string>
     <string name="waex_ui_choose_color" formatted="false">"选择颜色"</string>
-    <string name="waex_ui_choose_where_to_show_the_waex_settings" formatted="false">"选择显示 WAEX 设置入口的位置"</string>
+    <string name="waex_ui_choose_where_to_show_the_waex_settings" formatted="false">"选择显示 Yamikaze 设置入口的位置"</string>
     <string name="waex_ui_classic_regular" formatted="false">"经典（常规）"</string>
     <string name="waex_ui_clear_all_custom_rules" formatted="false">"清除所有自定义规则？"</string>
     <string name="waex_ui_clear_all" formatted="false">"全部清除"</string>
@@ -189,7 +189,7 @@
     <string name="waex_ui_contact_rules" formatted="false">"联系规则"</string>
     <string name="waex_ui_contacts_access" formatted="false">"联系人访问"</string>
     <string name="waex_ui_contacts_with_custom_privacy_rules_wil" formatted="false">"自定义隐私规则的联系人将显示在此处。规则可以从 WhatsApp 会话内设置。"</string>
-    <string name="waex_ui_continue_to_waenhancerx" formatted="false">"继续前往 WaEnhancerX"</string>
+    <string name="waex_ui_continue_to_waenhancerx" formatted="false">"继续前往 Yamikaze"</string>
     <string name="waex_ui_convert_received_voice_notes_to_readab" formatted="false">"将收到的语音备注转换为可读的聊天文本气泡。"</string>
     <string name="waex_ui_copied_1_s_to_clipboard">"已将 %1$s 复制到剪贴板"</string>
     <string name="waex_ui_copied_status_text_to_clipboard" formatted="false">"已将状态文本复制到剪贴板"</string>
@@ -255,7 +255,7 @@
     <string name="waex_ui_dismiss" formatted="false">"关闭"</string>
     <string name="waex_ui_display_over_other_apps" formatted="false">"在其他应用上显示"</string>
     <string name="waex_ui_displays_the_custom_privacy_shortcut_i" formatted="false">"在两个位置显示自定义隐私快捷方式"</string>
-    <string name="waex_ui_dissociating_your_current_phone_will_r" formatted="false">"解除关联当前电话将把 WAEX 恢复到免费版并重新启动应用。"</string>
+    <string name="waex_ui_dissociating_your_current_phone_will_r" formatted="false">"解除关联当前电话将把 Yamikaze 恢复到免费版并重新启动应用。"</string>
     <string name="waex_ui_dnd_off" formatted="false">"免打扰：关闭"</string>
     <string name="waex_ui_dnd_on" formatted="false">"免打扰：开启"</string>
     <string name="waex_ui_do_you_want_to_send_this_sticker_to_th" formatted="false">"你想要将这个贴纸发送到聊天吗？"</string>
@@ -298,7 +298,7 @@
     <string name="waex_ui_event_message_received" formatted="false">"事件: 消息已接收"</string>
     <string name="waex_ui_every_eligible_app_open" formatted="false">"每次符合条件的应用打开"</string>
     <string name="waex_ui_everyone_no_block" formatted="false">"每个人（无阻止）"</string>
-    <string name="waex_ui_exit_waenhancerx" formatted="false">"退出 WaEnhancerX"</string>
+    <string name="waex_ui_exit_waenhancerx" formatted="false">"退出 Yamikaze"</string>
     <string name="waex_ui_expand" formatted="false">"展开"</string>
     <string name="waex_ui_expand_1_s">"展开 %1$s"</string>
     <string name="waex_ui_expires" formatted="false">"过期"</string>
@@ -317,7 +317,7 @@
     <string name="waex_ui_features" formatted="false">"功能"</string>
     <string name="waex_ui_filter_items" formatted="false">"筛选项目"</string>
     <string name="waex_ui_filter_view_id" formatted="false">"筛选视图ID"</string>
-    <string name="waex_ui_force_waex_hooks_to_run_on_any_version" formatted="false">"强制 WAEX 钩子在任何版本上运行而不检查（高级）"</string>
+    <string name="waex_ui_force_waex_hooks_to_run_on_any_version" formatted="false">"强制 Yamikaze 钩子在任何版本上运行而不检查（高级）"</string>
     <string name="waex_ui_framework_package" formatted="false">"框架包"</string>
     <string name="waex_ui_framework_version" formatted="false">"框架版本"</string>
     <string name="waex_ui_free" formatted="false">"免费"</string>
@@ -335,7 +335,7 @@
     <string name="waex_ui_general" formatted="false">"通用"</string>
     <string name="waex_ui_general_stability_improvements_and_bug" formatted="false">"通用稳定性改进和错误修复。"</string>
     <string name="waex_ui_geometry_spacing" formatted="false">"几何与间距"</string>
-    <string name="waex_ui_get_or_manage_license_via_waenhancerx" formatted="false">"通过 @waenhancerx_bot 获取或管理许可"</string>
+    <string name="waex_ui_get_or_manage_license_via_waenhancerx" formatted="false">"通过 @Yamikaze_bot 获取或管理许可"</string>
     <string name="waex_ui_get_whisper_models_over_wi_fi_automati" formatted="false">"自动通过 Wi-Fi 获取 Whisper 模型。"</string>
     <string name="waex_ui_ghost_mode" formatted="false">"幽灵模式"</string>
     <string name="waex_ui_ghost_mode_activated" formatted="false">"幽灵模式已激活"</string>
@@ -352,7 +352,7 @@
     <string name="waex_ui_groq_api_key" formatted="false">"Groq API 密钥"</string>
     <string name="waex_ui_group_1_s_preserved">"群组 • %1$s 已保留"</string>
     <string name="waex_ui_grouped" formatted="false">"已分组"</string>
-    <string name="waex_ui_grouped_under_waex" formatted="false">"已分组于 WAEX"</string>
+    <string name="waex_ui_grouped_under_waex" formatted="false">"已分组于 Yamikaze"</string>
     <string name="waex_ui_groups" formatted="false">"团体"</string>
     <string name="waex_ui_hardware_locked_feature_activation" formatted="false">"硬件锁定功能激活"</string>
     <string name="waex_ui_hd_upload" formatted="false">"高清上传"</string>
@@ -384,7 +384,7 @@
     <string name="waex_ui_horizontal_margin" formatted="false">"水平边距"</string>
     <string name="waex_ui_horizontal_inner_padding" formatted="false">"水平内边距"</string>
     <string name="waex_ui_how_to_configure_rules" formatted="false">"如何配置规则"</string>
-    <string name="waex_ui_how_waex_items_appear_in_whatsapp_s_ho" formatted="false">"WhatsApp 的首页菜单中 WAEX 项目的显示方式"</string>
+    <string name="waex_ui_how_waex_items_appear_in_whatsapp_s_ho" formatted="false">"WhatsApp 的首页菜单中 Yamikaze 项目的显示方式"</string>
     <string name="waex_ui_hue" formatted="false">"色相"</string>
     <string name="waex_ui_icon_label_spacing" formatted="false">"图标与标签间距"</string>
     <string name="waex_ui_icon_size" formatted="false">"图标大小"</string>
@@ -427,7 +427,7 @@
     <string name="waex_ui_instant_automated_delivery_via_telegra" formatted="false">"通过 Telegram 机器人即时自动交付"</string>
     <string name="waex_ui_instantly_rejects_and_shows_call_decli" formatted="false">"即时拒接并显示通话已拒绝"</string>
     <string name="waex_ui_integrity_estimate" formatted="false">"完整性估算"</string>
-    <string name="waex_ui_invalid_key_format_expected_waex_xxxx" formatted="false">"无效的密钥格式。预期格式：WAEX-XXXX-XXXX-XXXX"</string>
+    <string name="waex_ui_invalid_key_format_expected_waex_xxxx" formatted="false">"无效的密钥格式。预期格式：Yamikaze-XXXX-XXXX-XXXX"</string>
     <string name="waex_ui_invalid_keybox_1_s">"无效的密钥箱：%1$s"</string>
     <string name="waex_ui_invalid_value" formatted="false">"无效的值"</string>
     <string name="waex_ui_ios_frosted_glass" formatted="false">"iOS 磨砂玻璃"</string>
@@ -468,7 +468,7 @@
     <string name="waex_ui_manage_1_s">"管理 %1$s"</string>
     <string name="waex_ui_manage_automation" formatted="false">"管理自动化"</string>
     <string name="waex_ui_manage_connected_devices" formatted="false">"管理已连接设备"</string>
-    <string name="waex_ui_manage_license_via_telegram_waenhancer" formatted="false">"通过 Telegram @waenhancerx_bot 管理许可证"</string>
+    <string name="waex_ui_manage_license_via_telegram_waenhancer" formatted="false">"通过 Telegram @Yamikaze_bot 管理许可证"</string>
     <string name="waex_ui_manage_privacy_settings" formatted="false">"管理隐私设置"</string>
     <string name="waex_ui_managed_keybox_ready" formatted="false">"托管密钥箱已准备好"</string>
     <string name="waex_ui_managed_keybox_unavailable" formatted="false">"托管密钥箱不可用"</string>
@@ -543,7 +543,7 @@
     <string name="waex_ui_open_locked_chats_uppercase" formatted="false">"打开锁定的聊天"</string>
     <string name="waex_ui_open_locked_chats_label" formatted="false">"打开锁定的聊天"</string>
     <string name="waex_ui_open_to_hire" formatted="false">"可雇佣"</string>
-    <string name="waex_ui_open_waex_settings" formatted="false">"打开 WAEX 设置"</string>
+    <string name="waex_ui_open_waex_settings" formatted="false">"打开 Yamikaze 设置"</string>
     <string name="waex_ui_open_your_github_profile" formatted="false">"打开你的 GitHub 个人资料"</string>
     <string name="waex_ui_optional_permissions" formatted="false">"可选权限"</string>
     <string name="waex_ui_opus_opus" formatted="false">"Opus (.opus)"</string>
@@ -555,7 +555,7 @@
     <string name="waex_ui_pending" formatted="false">"待定"</string>
     <string name="waex_ui_per_contact_privacy" formatted="false">"按联系人隐私"</string>
     <string name="waex_ui_per_contact_privacy_is_currently_disab" formatted="false">"按联系人隐私当前在配置中已禁用。"</string>
-    <string name="waex_ui_periodically_check_the_waenhancerx_rel" formatted="false">"定期检查 WaEnhancerX 发布服务"</string>
+    <string name="waex_ui_periodically_check_the_waenhancerx_rel" formatted="false">"定期检查 Yamikaze 发布服务"</string>
     <string name="waex_ui_permissive" formatted="false">"宽松的"</string>
     <string name="waex_ui_photos_media_storage" formatted="false">"照片和媒体存储"</string>
     <string name="waex_ui_pill_design" formatted="false">"药丸设计"</string>
@@ -563,7 +563,7 @@
     <string name="waex_ui_plan" formatted="false">"计划"</string>
     <string name="waex_ui_play" formatted="false">"播放"</string>
     <string name="waex_ui_playback_error_1_s">"播放错误：%1$s"</string>
-    <string name="waex_ui_please_allow_waenhancer_x_to_install_a" formatted="false">"请允许 WaEnhancer X 安装应用程序"</string>
+    <string name="waex_ui_please_allow_waenhancer_x_to_install_a" formatted="false">"请允许 Yamikaze 安装应用程序"</string>
     <string name="waex_ui_please_enter_your_license_key" formatted="false">"请输入您的许可密钥。"</string>
     <string name="waex_ui_please_wait_until_the_status_finishes" formatted="false">"请等待状态下载完成，然后重试"</string>
     <string name="waex_ui_popular_reactions" formatted="false">"热门反应"</string>
@@ -585,7 +585,7 @@
     <string name="waex_ui_pro_yearly" formatted="false">"专业年度版"</string>
     <string name="waex_ui_profile_photo_download" formatted="false">"下载个人资料照片"</string>
     <string name="waex_ui_profile_photo_is_not_ready_yet" formatted="false">"个人资料照片尚未准备好"</string>
-    <string name="waex_ui_profile_photo_saved_to_pictures_waex_p" formatted="false">"个人资料照片已保存到 Pictures/WAEX/Profile Photos"</string>
+    <string name="waex_ui_profile_photo_saved_to_pictures_waex_p" formatted="false">"个人资料照片已保存到 Pictures/Yamikaze/Profile Photos"</string>
     <string name="waex_ui_purchase_license_key" formatted="false">"购买许可证密钥"</string>
     <string name="waex_ui_ready" formatted="false">"就绪"</string>
     <string name="waex_ui_real_time_preview_of_how_whatsapp_bott" formatted="false">"实时预览 WhatsApp 底部导航标签的显示效果"</string>
@@ -638,13 +638,13 @@
     <string name="waex_ui_root_allowed" formatted="false">"允许root"</string>
     <string name="waex_ui_root_direct" formatted="false">"Root / 直接"</string>
     <string name="waex_ui_root_installation_failed_1_s">"Root安装失败：%1$s"</string>
-    <string name="waex_ui_root_lets_waenhancerx_verify_the_modul" formatted="false">"Root允许WAEnhancerX验证模块范围和支持的运行环境。不支持LSPatch和基于Shizuku的非root注入方法。"</string>
+    <string name="waex_ui_root_lets_waenhancerx_verify_the_modul" formatted="false">"Root允许Yamikaze验证模块范围和支持的运行环境。不支持LSPatch和基于Shizuku的非root注入方法。"</string>
     <string name="waex_ui_rsa_attestation_chain" formatted="false">"RSA 认证链"</string>
     <string name="waex_ui_ec_only_keybox" formatted="false">"仅EC keybox"</string>
     <string name="waex_ui_rsa_not_applicable" formatted="false">"RSA 不适用"</string>
     <string name="waex_ui_rule_scope" formatted="false">"规则范围"</string>
     <string name="waex_ui_rules_apply_at_all_times" formatted="false">"规则始终适用"</string>
-    <string name="waex_ui_run_an_eligible_update_check_when_waen" formatted="false">"当WaEnhancerX打开时运行合格的更新检查"</string>
+    <string name="waex_ui_run_an_eligible_update_check_when_waen" formatted="false">"当Yamikaze打开时运行合格的更新检查"</string>
     <string name="waex_ui_runtime_api_captured" formatted="false">"捕获运行时 API"</string>
     <string name="waex_ui_saturation" formatted="false">"饱和度"</string>
     <string name="waex_ui_save_33_with_full_pro_access_for_365_d" formatted="false">"享受365天全Pro访问权限，立省33%"</string>
@@ -681,7 +681,7 @@
     <string name="waex_ui_share_selected" formatted="false">"分享已选择"</string>
     <string name="waex_ui_shield_heart" formatted="false">"护心"</string>
     <string name="waex_ui_show_hook_injection_toast" formatted="false">"显示钩子注入提示"</string>
-    <string name="waex_ui_show_in_3_dots_waex_menu" formatted="false">"在三点 / WAEX 菜单中显示"</string>
+    <string name="waex_ui_show_in_3_dots_waex_menu" formatted="false">"在三点 / Yamikaze 菜单中显示"</string>
     <string name="waex_ui_show_it_again_on_the_next_check" formatted="false">"在下次检查时再次显示"</string>
     <string name="waex_ui_show_restart_sheet_after_changes" formatted="false">"更改后显示重启表单"</string>
     <string name="waex_ui_show_the_injecting_hooks_notification" formatted="false">"当 WhatsApp 打开时显示注入钩子通知"</string>
@@ -694,12 +694,12 @@
     <string name="waex_ui_spoofer_runtime" formatted="false">"模拟器运行时"</string>
     <string name="waex_ui_stable" formatted="false">"稳定"</string>
     <string name="waex_ui_standard_mic" formatted="false">"标准麦克风"</string>
-    <string name="waex_ui_star_waenhancerx_on_github_and_your_pr" formatted="false">"在 GitHub 上给 WaEnhancerX 点星，您的个人资料可以加入这个支持者列表。它是免费的，只需片刻，并有助于更多人发现该项目。新星标可能需要一些时间才能显示。"</string>
+    <string name="waex_ui_star_waenhancerx_on_github_and_your_pr" formatted="false">"在 GitHub 上给 Yamikaze 点星，您的个人资料可以加入这个支持者列表。它是免费的，只需片刻，并有助于更多人发现该项目。新星标可能需要一些时间才能显示。"</string>
     <string name="waex_ui_start_hour" formatted="false">"开始时间"</string>
     <string name="waex_ui_status" formatted="false">"状态"</string>
     <string name="waex_ui_status_download" formatted="false">"状态下载"</string>
     <string name="waex_ui_status_forward" formatted="false">"状态转发"</string>
-    <string name="waex_ui_status_saved_to_gallery_waex" formatted="false">"状态已保存到图库 (WAEX)"</string>
+    <string name="waex_ui_status_saved_to_gallery_waex" formatted="false">"状态已保存到图库 (Yamikaze)"</string>
     <string name="waex_ui_status_splitter" formatted="false">"状态拆分器"</string>
     <string name="waex_ui_status_text" formatted="false">"状态文本"</string>
     <string name="waex_ui_stickers" formatted="false">"贴纸"</string>
@@ -727,7 +727,7 @@
     <string name="waex_ui_test" formatted="false">"测试"</string>
     <string name="waex_ui_text_deleted" formatted="false">"文本“已删除”"</string>
     <string name="waex_ui_text_size" formatted="false">"文本大小"</string>
-    <string name="waex_ui_thank_you_for_being_a_pro_subscriber_a" formatted="false">"感谢您成为专业订阅用户和 WaEnhancerX 的关注者！"</string>
+    <string name="waex_ui_thank_you_for_being_a_pro_subscriber_a" formatted="false">"感谢您成为专业订阅用户和 Yamikaze 的关注者！"</string>
     <string name="waex_ui_the_full_quality_image_could_not_be_de" formatted="false">"无法解码完整质量图像"</string>
     <string name="waex_ui_theme_custom_styles" formatted="false">"主题与自定义样式"</string>
     <string name="waex_ui_this_behavior_requires_pro_license" formatted="false">"此操作需要专业版许可。"</string>
@@ -736,7 +736,7 @@
     <string name="waex_ui_this_is_a_local_configuration_audit_no" formatted="false">"这是本地配置审核，而不是实时的 Google Play 完整性裁定。"</string>
     <string name="waex_ui_this_message_was_sent_via_a_linked_dev" formatted="false">"此消息通过已连接的设备（桌面/手机）发送"</string>
     <string name="waex_ui_this_will_disconnect_1_s_from_your_lic">"这将从您的许可密钥中断开 '%1$s' 并释放一个设备槽位。"</string>
-    <string name="waex_ui_this_will_unlink_this_device_remove_th" formatted="false">"这将取消链接此设备，移除已保存的许可，并将 WAEX 返回到免费层。"</string>
+    <string name="waex_ui_this_will_unlink_this_device_remove_th" formatted="false">"这将取消链接此设备，移除已保存的许可，并将 Yamikaze 返回到免费层。"</string>
     <string name="waex_ui_today_1_40_pm" formatted="false">"今天，下午 1:40"</string>
     <string name="waex_ui_today_2_15_pm" formatted="false">"今天，下午 2:15"</string>
     <string name="waex_ui_today_9_00_am" formatted="false">"今天，上午 9:00"</string>
@@ -814,16 +814,16 @@
     <string name="waex_ui_voice_note_ai_rules" formatted="false">"语音笔记 AI 规则"</string>
     <string name="waex_ui_voice_transcription" formatted="false">"语音转录"</string>
     <string name="waex_ui_wa_enhancer_settings" formatted="false">"WA 增强器设置"</string>
-    <string name="waex_ui_waenhancer_x_could_not_finish_loading" formatted="false">"WaEnhancer X 无法完成挂钩加载。"</string>
-    <string name="waex_ui_waenhancer_x_injection_error" formatted="false">"WaEnhancer X 注入错误"</string>
-    <string name="waex_ui_waenhancer_x_injection_failed" formatted="false">"WaEnhancer X 注入失败"</string>
-    <string name="waex_ui_waenhancerx_settings_placement" formatted="false">"WAENHANCERX 设置位置"</string>
-    <string name="waex_ui_waenhancerx_supports_rooted_devices_wi" formatted="false">"WaEnhancerX 仅支持具有已批准的 Xposed 框架的已root设备。在获取root权限之前，应用无法继续。"</string>
-    <string name="waex_ui_waex_1_s_is_available">"WAEX %1$s 可用"</string>
-    <string name="waex_ui_waex_compatibility_notice" formatted="false">"WAEX 兼容性通知"</string>
-    <string name="waex_ui_waex_features_are_temporarily_paused_f" formatted="false">"为防止应用不稳定，WAEX 功能已暂时暂停。"</string>
-    <string name="waex_ui_waex_hooks_injected" formatted="false">"WAEX 挂钩已注入"</string>
-    <string name="waex_ui_waex_managed_keybox" formatted="false">"WAEX 管理的密钥盒"</string>
+    <string name="waex_ui_waenhancer_x_could_not_finish_loading" formatted="false">"Yamikaze 无法完成挂钩加载。"</string>
+    <string name="waex_ui_waenhancer_x_injection_error" formatted="false">"Yamikaze 注入错误"</string>
+    <string name="waex_ui_waenhancer_x_injection_failed" formatted="false">"Yamikaze 注入失败"</string>
+    <string name="waex_ui_waenhancerx_settings_placement" formatted="false">"Yamikaze 设置位置"</string>
+    <string name="waex_ui_waenhancerx_supports_rooted_devices_wi" formatted="false">"Yamikaze 仅支持具有已批准的 Xposed 框架的已root设备。在获取root权限之前，应用无法继续。"</string>
+    <string name="waex_ui_waex_1_s_is_available">"Yamikaze %1$s 可用"</string>
+    <string name="waex_ui_waex_compatibility_notice" formatted="false">"Yamikaze 兼容性通知"</string>
+    <string name="waex_ui_waex_features_are_temporarily_paused_f" formatted="false">"为防止应用不稳定，Yamikaze 功能已暂时暂停。"</string>
+    <string name="waex_ui_waex_hooks_injected" formatted="false">"Yamikaze 挂钩已注入"</string>
+    <string name="waex_ui_waex_managed_keybox" formatted="false">"Yamikaze 管理的密钥盒"</string>
     <string name="waex_ui_wait_until_a_newer_release_is_availabl" formatted="false">"请等待新版本发布"</string>
     <string name="waex_ui_want_to_see_yourself_here" formatted="false">"想在这里看到自己吗？"</string>
     <string name="waex_ui_we_couldn_t_load_the_supporters_right" formatted="false">"我们目前无法加载支持者。"</string>
@@ -844,7 +844,7 @@
     <string name="waex_ui_year" formatted="false">"/ 年"</string>
     <string name="waex_ui_yes" formatted="false">"是"</string>
     <string name="waex_ui_you" formatted="false">"你："</string>
-    <string name="waex_ui_you_can_manage_supported_versions_in_w" formatted="false">"你可以在 WAEX 设置中管理支持的版本。"</string>
+    <string name="waex_ui_you_can_manage_supported_versions_in_w" formatted="false">"你可以在 Yamikaze 设置中管理支持的版本。"</string>
     <string name="waex_ui_you_can_unlink_inactive_devices_here_t" formatted="false">"你可以在此处取消链接不活跃的设备，以释放新安装的插槽。取消链接你当前的设备将使此手机上的专业版停用。"</string>
     <string name="waex_ui_your_license_period_has_ended_pro_feat" formatted="false">"你的许可期限已结束。专业功能当前被锁定。"</string>
     <string name="waex_ui_your_previous_license_has_expired_ente" formatted="false">"你之前的许可已过期。输入新密钥以续订。"</string>
@@ -928,7 +928,7 @@
     <string name="waex_ui_mute_all_incoming_notifications" formatted="false">"静音所有来通知"</string>
     <string name="waex_ui_hide_online_status_typing_read_receipt" formatted="false">"隐藏在线状态、输入状态和已读回执"</string>
     <string name="waex_ui_force_close_and_relaunch_whatsapp" formatted="false">"强制关闭并重新启动 WhatsApp"</string>
-    <string name="waex_ui_open_waex_settings_and_preferences" formatted="false">"打开 WAEX 设置和首选项"</string>
+    <string name="waex_ui_open_waex_settings_and_preferences" formatted="false">"打开 Yamikaze 设置和首选项"</string>
     <string name="waex_ui_deleted" formatted="false">"已删除 •"</string>
     <string name="waex_ui_contact" formatted="false">"联系人："</string>
     <string name="waex_ui_number" formatted="false">"号码："</string>
@@ -953,9 +953,9 @@
     <string name="waex_ui_could_not_reopen_whatsapp" formatted="false">"无法重新打开 WhatsApp"</string>
     <string name="waex_ui_unable_to_restart_whatsapp" formatted="false">"无法重启 WhatsApp"</string>
     <string name="waex_ui_restart_operation_unavailable" formatted="false">"重启操作不可用"</string>
-    <string name="waex_ui_restarting_whatsapp_and_waex" formatted="false">"正在重启 WhatsApp 和 WAEX..."</string>
+    <string name="waex_ui_restarting_whatsapp_and_waex" formatted="false">"正在重启 WhatsApp 和 Yamikaze..."</string>
     <string name="waex_ui_unable_to_restart_apps" formatted="false">"无法重启应用"</string>
-    <string name="waex_ui_unable_to_relaunch_waex" formatted="false">"无法重新启动 WAEX"</string>
+    <string name="waex_ui_unable_to_relaunch_waex" formatted="false">"无法重新启动 Yamikaze"</string>
     <string name="waex_ui_a_contact" formatted="false">"一个联系人"</string>
     <string name="waex_ui_no_internet" formatted="false">"没有互联网"</string>
     <string name="waex_ui_ended" formatted="false">"已结束"</string>
@@ -967,10 +967,10 @@
     <string name="waex_ui_channel_recommendations_filter" formatted="false">"频道推荐过滤"</string>
     <string name="waex_ui_anti_edit" formatted="false">"防编辑"</string>
     <string name="waex_ui_media_status" formatted="false">"媒体状态"</string>
-    <string name="waex_ui_media_saved_v30" formatted="false">"已保存媒体 (WAEX)"</string>
+    <string name="waex_ui_media_saved_v30" formatted="false">"已保存媒体 (Yamikaze)"</string>
     <string name="waex_ui_media_save_failed_v30" formatted="false">"无法保存此媒体文件"</string>
     <string name="waex_ui_media_export_in_progress_v36" formatted="false">"媒体导出已经在进行中"</string>
-    <string name="waex_ui_audio_saved_v36" formatted="false">"音频已保存 (WAEX)"</string>
+    <string name="waex_ui_audio_saved_v36" formatted="false">"音频已保存 (Yamikaze)"</string>
     <string name="waex_ui_audio_save_failed_v36" formatted="false">"无法保存此音频文件"</string>
     <string name="waex_ui_call_audio_v36" formatted="false">"通话音频"</string>
     <string name="waex_ui_call_audio_if_supported_v36" formatted="false">"如果支持"</string>
@@ -986,11 +986,11 @@
     <string name="waex_l10n_version_check_unavailable">"版本检查不可用"</string>
     <string name="waex_l10n_recipient_unconfirmed">"无法验证聊天接收者"</string>
     <string name="waex_l10n_guard_unsupported">"您的 WhatsApp 版本 (%1$s) 与配置的版本规则不匹配。"</string>
-    <string name="waex_l10n_guard_rules_unavailable">"WAEX 无法从此 WhatsApp 进程读取其版本规则。请检查 WhatsApp 是否可以访问 WAEX 包及其资源。"</string>
-    <string name="waex_l10n_guard_prefs_unavailable">"WAEX 无法读取兼容性设置。请检查首选项桥并重启 WhatsApp。"</string>
-    <string name="waex_l10n_guard_version_unknown">"WAEX 无法确定已安装的 WhatsApp 版本。"</string>
-    <string name="waex_l10n_guard_paused">"为安全起见，WAEX 功能已暂停。这并不表示功能兼容性已确认。"</string>
-    <string name="waex_l10n_guard_review">"打开 WAEX 设置以查看问题。不要仅为隐藏访问错误而启用版本绕过。"</string>
+    <string name="waex_l10n_guard_rules_unavailable">"Yamikaze 无法从此 WhatsApp 进程读取其版本规则。请检查 WhatsApp 是否可以访问 Yamikaze 包及其资源。"</string>
+    <string name="waex_l10n_guard_prefs_unavailable">"Yamikaze 无法读取兼容性设置。请检查首选项桥并重启 WhatsApp。"</string>
+    <string name="waex_l10n_guard_version_unknown">"Yamikaze 无法确定已安装的 WhatsApp 版本。"</string>
+    <string name="waex_l10n_guard_paused">"为安全起见，Yamikaze 功能已暂停。这并不表示功能兼容性已确认。"</string>
+    <string name="waex_l10n_guard_review">"打开 Yamikaze 设置以查看问题。不要仅为隐藏访问错误而启用版本绕过。"</string>
     <string name="waex_l10n_last_report">"上次报告（非当前）：%1$s"</string>
     <string name="waex_l10n_detail_active">"已注入并激活（%1$d/%2$d 钩子激活）"</string>
     <string name="waex_l10n_detail_init">"已注入 • 初始化：%1$s"</string>
@@ -1081,7 +1081,7 @@
     <string name="waex_ui_uses_the_openai_audio_transcriptions_r" formatted="false">"使用 OpenAI /audio/transcriptions 请求格式。"</string>
     <string name="waex_ui_voice_note_is_too_long_to_transcribe" formatted="false">"语音注释太长，无法转录。"</string>
     <string name="waex_ui_voice_note_transcript" formatted="false">"语音笔记转录"</string>
-    <string name="waex_ui_waex_voice_transcripts" formatted="false">"WAEX 语音记录"</string>
+    <string name="waex_ui_waex_voice_transcripts" formatted="false">"Yamikaze 语音记录"</string>
     <string name="waex_ui_whatsapp_needs_microphone_access_to_di" formatted="false">"WhatsApp 需要麦克风访问权限才能听写。"</string>
     <string name="waex_ui_balanced_speed_and_accuracy" formatted="false">"平衡速度和准确性"</string>
     <string name="waex_ui_cancel" formatted="false">"取消"</string>

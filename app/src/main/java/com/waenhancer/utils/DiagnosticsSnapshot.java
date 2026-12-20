@@ -72,7 +72,7 @@ public final class DiagnosticsSnapshot {
 
     public String render() {
         StringBuilder text = new StringBuilder(
-                "WAEX on-demand environment snapshot\n"
+                "Yamikaze on-demand environment snapshot\n"
                 + "Captured at export only. No Android IDs, serial numbers, contacts, "
                 + "accounts, message text or secret/string preference values.\n");
         appendBounded(text, systemLines);

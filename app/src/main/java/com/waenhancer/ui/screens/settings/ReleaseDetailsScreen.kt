@@ -1,3 +1,4 @@
+// Modified for Yamikaze
 package com.waenhancer.ui.screens.settings
 
 import com.waenhancer.app.R
@@ -98,7 +99,7 @@ fun ReleaseDetailsScreen(tagName: String) {
                 item {
                     Text(item.name, style = typography.headlineMd, fontWeight = FontWeight.Bold, color = colors.onSurface)
                     Text(
-                        UiText.get(R.string.waex_ui_version_with_date, "Version %1\$s  •  %2\$s", item.version, formatReleaseDate(item.publishedAt)),
+                        UiText.get(R.string.waex_ui_version_with_date, "Version %1\$s  |  %2\$s", item.version, formatReleaseDate(item.publishedAt)),
                         style = typography.bodyMd,
                         color = colors.onSurfaceVariant
                     )
@@ -131,7 +132,7 @@ fun ReleaseDetailsScreen(tagName: String) {
                                                 activeDownload = item to asset
                                             } else if (item.downloadUrl != null) {
                                                 activeDownload = item to WaexAsset(
-                                                    name = "WaEnhancerX-${item.tagName}.apk",
+                                                    name = "Yamikaze-${item.tagName}.apk",
                                                     downloadUrl = item.downloadUrl!!,
                                                     size = item.downloadSize
                                                 )

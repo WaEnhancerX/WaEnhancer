@@ -229,8 +229,8 @@ private fun ChatPreview(incoming: Int, outgoing: Int) {
     )
     Surface(
         shape = WaexTheme.radius.bentoCardShape,
-        color = colors.surfaceDim,
-        border = BorderStroke(1.dp, colors.outlineVariant),
+        color = colors.surfaceContainerLow,
+        border = BorderStroke(0.85.dp, colors.outlineVariant.copy(alpha = 0.7f)),
         modifier = Modifier.fillMaxWidth()
     ) {
         Column(
@@ -241,14 +241,14 @@ private fun ChatPreview(incoming: Int, outgoing: Int) {
                 text = UiText.get(R.string.waex_ui_bubble_preview_incoming, "Hey! Did you try the new colors?"),
                 time = "10:41",
                 fill = incomingColor,
-                backdrop = colors.surfaceDim,
+                backdrop = colors.surfaceContainerLow,
                 outgoing = false
             )
             PreviewBubble(
-                text = UiText.get(R.string.waex_ui_bubble_preview_outgoing, "Yes, looks great 😄"),
+                text = UiText.get(R.string.waex_ui_bubble_preview_outgoing, "Yes, looks great"),
                 time = "10:42",
                 fill = outgoingColor,
-                backdrop = colors.surfaceDim,
+                backdrop = colors.surfaceContainerLow,
                 outgoing = true
             )
         }
@@ -337,8 +337,8 @@ private fun BubbleColorRow(title: String, color: Int, onClick: () -> Unit) {
             modifier = Modifier
                 .size(34.dp)
                 .clip(CircleShape)
-                .background(if (isDefault) colors.surfaceDim else Color(color))
-                .border(1.dp, colors.outlineVariant, CircleShape)
+                .background(if (isDefault) colors.surfaceContainer else Color(color))
+                .border(0.85.dp, colors.outlineVariant.copy(alpha = 0.7f), CircleShape)
         )
     }
 }

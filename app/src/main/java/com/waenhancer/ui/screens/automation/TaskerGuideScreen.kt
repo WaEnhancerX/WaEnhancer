@@ -1,3 +1,4 @@
+ // Modified for Yamikaze
 package com.waenhancer.ui.screens.automation
 
 import com.waenhancer.app.R
@@ -107,11 +108,10 @@ fun TaskerGuideScreen() {
                 }
             }
 
-            // Event 1: Message Received
             Surface(
                 shape = radius.bentoCardShape,
-                color = colors.surfaceDim,
-                border = BorderStroke(1.dp, colors.outlineVariant),
+                color = colors.surfaceContainerLow,
+                border = BorderStroke(0.85.dp, colors.outlineVariant.copy(alpha = 0.7f)),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Column(modifier = Modifier.padding(20.dp)) {
@@ -138,13 +138,13 @@ fun TaskerGuideScreen() {
                             .clip(radius.defaultShape)
                             .background(colors.surface)
                             .border(1.dp, colors.outlineVariant, radius.defaultShape)
-                            .clickable { copyToClipboard(UiText.get(R.string.waex_ui_action, "Action"), "com.waenhancer.MESSAGE_RECEIVED") }
+                            .clickable { copyToClipboard(UiText.get(R.string.waex_ui_action, "Action"), "com.yamikaze.MESSAGE_RECEIVED") }
                             .padding(14.dp)
                     ) {
                         Column {
                             Text(text = UiText.get(R.string.waex_ui_action_intent, "Action Intent:"), style = typography.labelSm, color = colors.onSurfaceVariant, fontSize = 11.sp)
                             Text(
-                                text = "com.waenhancer.MESSAGE_RECEIVED",
+                                text = "com.yamikaze.MESSAGE_RECEIVED",
                                 style = typography.bodyMd,
                                 fontFamily = FontFamily.Monospace,
                                 fontWeight = FontWeight.Bold,
@@ -165,11 +165,10 @@ fun TaskerGuideScreen() {
                 }
             }
 
-            // Action 2: Send Message Intent
             Surface(
                 shape = radius.bentoCardShape,
-                color = colors.surfaceDim,
-                border = BorderStroke(1.dp, colors.outlineVariant),
+                color = colors.surfaceContainerLow,
+                border = BorderStroke(0.85.dp, colors.outlineVariant.copy(alpha = 0.7f)),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Column(modifier = Modifier.padding(20.dp)) {
@@ -195,13 +194,13 @@ fun TaskerGuideScreen() {
                             .clip(radius.defaultShape)
                             .background(colors.surface)
                             .border(1.dp, colors.outlineVariant, radius.defaultShape)
-                            .clickable { copyToClipboard(UiText.get(R.string.waex_ui_action, "Action"), "com.waenhancer.MESSAGE_SENT") }
+                            .clickable { copyToClipboard(UiText.get(R.string.waex_ui_action, "Action"), "com.yamikaze.MESSAGE_SENT") }
                             .padding(14.dp)
                     ) {
                         Column {
                             Text(text = UiText.get(R.string.waex_ui_action_intent, "Action Intent:"), style = typography.labelSm, color = colors.onSurfaceVariant, fontSize = 11.sp)
                             Text(
-                                text = "com.waenhancer.MESSAGE_SENT",
+                                text = "com.yamikaze.MESSAGE_SENT",
                                 style = typography.bodyMd,
                                 fontFamily = FontFamily.Monospace,
                                 fontWeight = FontWeight.Bold,

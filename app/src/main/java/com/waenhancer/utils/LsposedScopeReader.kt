@@ -1,3 +1,4 @@
+ // Modified for Yamikaze
 package com.waenhancer.utils
 
 import android.content.Context
@@ -32,7 +33,7 @@ data class LsposedScopeSnapshot(
 object LsposedScopeReader {
     private const val DB = "/data/adb/lspd/config/modules_config.db"
     private const val CACHE = "waex_lsposed_scope.db"
-    private const val MODULE = "com.waenhancer"
+    private const val MODULE = "com.yamikaze"
     // Android assigns each user a separate block of 100,000 app UIDs. The
     // LSPosed scope table uses the Android user ID, not the package UID.
     private const val PER_USER_RANGE = 100_000

@@ -1,3 +1,4 @@
+ // Modified for Yamikaze
 package com.waenhancer.xposed.bridge.client;
 
 import android.content.ContentProviderClient;
@@ -16,7 +17,7 @@ import android.os.RemoteException;
  * failure; each attempt closes its provider reference.</p>
  */
 public final class HookProviderIpc {
-    private static final Uri URI = Uri.parse("content://com.waenhancer.hookprovider");
+    private static final Uri URI = Uri.parse("content://com.yamikaze.hookprovider");
 
     private HookProviderIpc() {}
 

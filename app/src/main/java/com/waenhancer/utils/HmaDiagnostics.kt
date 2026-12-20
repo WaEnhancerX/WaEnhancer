@@ -1,3 +1,4 @@
+ // Modified for Yamikaze
 package com.waenhancer.utils
 
 import android.content.Context
@@ -98,7 +99,7 @@ object HmaDiagnostics {
 
         // Known module package identifiers to check for concealment
         val currentPackage = context.packageName
-        val moduleSignatures = setOf(currentPackage, "com.waenhancer", "com.waenhancer.debug")
+        val moduleSignatures = setOf(currentPackage, "com.yamikaze", "com.yamikaze.debug")
 
         val details = mutableListOf<TargetIsolationDetail>()
         val blockedList = mutableListOf<String>()
@@ -331,8 +332,8 @@ object HmaDiagnostics {
 
         val moduleSignatures = setOf(
             context.packageName,
-            "com.waenhancer",
-            "com.waenhancer.debug"
+            "com.yamikaze",
+            "com.yamikaze.debug"
         )
 
         var anySuccess = false

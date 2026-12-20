@@ -77,9 +77,10 @@ fun BuildTypeSelectionSheet(
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 release.assets.forEach { asset ->
                     Surface(
-                        shape = radius.defaultShape,
-                        color = colors.surfaceDim,
-                        border = BorderStroke(1.dp, colors.outlineVariant),
+                        shape = radius.lgShape,
+                        color = colors.surfaceContainerLow,
+                        border = BorderStroke(0.85.dp, colors.outlineVariant.copy(alpha = 0.7f)),
+                        shadowElevation = if (colors.isLight) 1.dp else 0.dp,
                         modifier = Modifier
                             .fillMaxWidth()
                             .clickable { onSelectAsset(asset) }

@@ -1,3 +1,4 @@
+ // Modified for Yamikaze
 package com.waenhancer.xposed.bridge;
 
 import android.content.ContentProvider;
@@ -26,9 +27,6 @@ import com.waenhancer.calls.CallRecordingRecord;
 import com.waenhancer.calls.CallRecordingStore;
 import com.waenhancer.calls.RecordingOutputFiles;
 import com.waenhancer.core.transcription.TranscriptionRequestHandler;
-import com.waenhancer.licensing.LicenseManager;
-import com.waenhancer.licensing.ProFeatureGate;
-import com.waenhancer.licensing.features.BootloaderSpooferFeature;
 import com.waenhancer.xposed.core.db.PreservedMessageStore;
 import com.waenhancer.update.UpdateCheckCoordinator;
 import com.waenhancer.utils.WhatsAppPackageDetector;
@@ -41,7 +39,7 @@ import com.waenhancer.xposed.utils.HookErrors;
  */
 public class HookProvider extends ContentProvider {
 
-    public static final String AUTHORITY = "com.waenhancer.hookprovider";
+    public static final String AUTHORITY = "com.yamikaze.hookprovider";
     public static final String KEY_VALUES = "values";
     public static final String KEY_SETS = "sets";
     @Override
@@ -77,7 +75,7 @@ public class HookProvider extends ContentProvider {
         Context context = getContext();
         if (context == null) return null;
         if (!isTrustedCaller(context, callerUid)) {
-            throw new SecurityException("WAEX provider caller is outside the configured hook scope");
+            throw new SecurityException("Yamikaze provider caller is outside the configured hook scope");
         }
         long token = Binder.clearCallingIdentity();
         try {
@@ -344,47 +342,6 @@ public class HookProvider extends ContentProvider {
                         all.remove(PreferenceRestartTracker.PENDING_CHANGES);
                     }
                 }
-                all.put("waex_pro_active", "ACTIVE".equalsIgnoreCase(
-                        LicenseManager.getProStatus(context)));
-                // Keybox material is private at rest and is exposed only in this in-memory IPC
-                // response to the scoped hooked process when the free feature is enabled.
-                if (prefs.getBoolean(BootloaderSpooferFeature.ENABLED, true)) {
-                    SharedPreferences privatePrefs = context.getSharedPreferences("private_config", Context.MODE_PRIVATE);
-                    boolean custom = prefs.getBoolean(BootloaderSpooferFeature.CUSTOM_ENABLED, false);
-                    all.put(BootloaderSpooferFeature.CUSTOM_XML,
-                            privatePrefs.getString(custom ? BootloaderSpooferFeature.CUSTOM_XML
-                                     : BootloaderSpooferFeature.DEFAULT_XML, ""));
-                    all.put(BootloaderSpooferFeature.DEFAULT_XML,
-                            privatePrefs.getString(BootloaderSpooferFeature.DEFAULT_XML, ""));
-                }
-                boolean audioToVoiceEntitled = ProFeatureGate.isEntitled(
-                        context, ProFeatureGate.AUDIO_TO_VOICE_STATUS);
-                all.put(ProFeatureGate.AUDIO_TO_VOICE_STATUS_ENTITLEMENT, audioToVoiceEntitled);
-                // The hooked process never sees this Pro switch enabled without entitlement.
-                if (!audioToVoiceEntitled) {
-                    all.put(ProFeatureGate.AUDIO_TO_VOICE_STATUS_PREF, false);
-                }
-                boolean messageBomberEntitled = ProFeatureGate.isEntitled(
-                        context, ProFeatureGate.MESSAGE_BOMBER);
-                all.put(ProFeatureGate.MESSAGE_BOMBER_ENTITLEMENT, messageBomberEntitled);
-                if (!messageBomberEntitled) {
-                    all.put(ProFeatureGate.MESSAGE_BOMBER_PREF, false);
-                }
-                boolean statusSplitterEntitled = ProFeatureGate.isEntitled(
-                        context, ProFeatureGate.STATUS_SPLITTER);
-                all.put(ProFeatureGate.STATUS_SPLITTER_ENTITLEMENT, statusSplitterEntitled);
-                if (!statusSplitterEntitled) all.put(ProFeatureGate.STATUS_SPLITTER_PREF, false);
-                boolean fileSizeSpooferEntitled = ProFeatureGate.isEntitled(
-                        context, ProFeatureGate.FILE_SIZE_SPOOFER);
-                all.put(ProFeatureGate.FILE_SIZE_SPOOFER_ENTITLEMENT, fileSizeSpooferEntitled);
-                if (!fileSizeSpooferEntitled) all.put(ProFeatureGate.FILE_SIZE_SPOOFER_PREF, false);
-                boolean filterItemsEntitled = ProFeatureGate.isEntitled(
-                        context, ProFeatureGate.FILTER_ITEMS);
-                all.put(ProFeatureGate.FILTER_ITEMS_ENTITLEMENT, filterItemsEntitled);
-                boolean unlockWaPlusEntitled = ProFeatureGate.isEntitled(
-                        context, ProFeatureGate.UNLOCK_WA_PLUS);
-                all.put(ProFeatureGate.UNLOCK_WA_PLUS_ENTITLEMENT, unlockWaPlusEntitled);
-                if (!unlockWaPlusEntitled) all.put(ProFeatureGate.UNLOCK_WA_PLUS_PREF, false);
                 if (callerUid != context.getApplicationInfo().uid) {
                     all = ProviderPreferenceScopePolicy.filterTargetNamespaces(
                             all, WhatsAppPackageDetector.getSupportedPackages(context));
@@ -546,8 +503,6 @@ public class HookProvider extends ContentProvider {
             if (!("remove".equals(type) || "string".equals(type) || "string_set".equals(type)
                     || "boolean".equals(type) || "int".equals(type) || "long".equals(type)
                     || "float".equals(type))) return writeResult(false);
-            if ("boolean".equals(type) && op.getBoolean("value", false)
-                    && !isEntitledBoolean(context, key)) return writeResult(false);
         }
 
         String targetPackage = targetPackageForCaller(context, callerUid);
@@ -610,20 +565,6 @@ public class HookProvider extends ContentProvider {
             }
         }
         if (changed) editor.commit();
-    }
-
-    private boolean isEntitledBoolean(Context context, String key) {
-        if (ProFeatureGate.AUDIO_TO_VOICE_STATUS_PREF.equals(key))
-            return ProFeatureGate.isEntitled(context, ProFeatureGate.AUDIO_TO_VOICE_STATUS);
-        if (ProFeatureGate.MESSAGE_BOMBER_PREF.equals(key))
-            return ProFeatureGate.isEntitled(context, ProFeatureGate.MESSAGE_BOMBER);
-        if (ProFeatureGate.STATUS_SPLITTER_PREF.equals(key))
-            return ProFeatureGate.isEntitled(context, ProFeatureGate.STATUS_SPLITTER);
-        if (ProFeatureGate.FILE_SIZE_SPOOFER_PREF.equals(key))
-            return ProFeatureGate.isEntitled(context, ProFeatureGate.FILE_SIZE_SPOOFER);
-        if (ProFeatureGate.UNLOCK_WA_PLUS_PREF.equals(key))
-            return ProFeatureGate.isEntitled(context, ProFeatureGate.UNLOCK_WA_PLUS);
-        return true;
     }
 
     @Nullable

@@ -34,7 +34,7 @@ plugins {
     id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
 }
 
-rootProject.name = "Wa Enhancer X"
+ // Modified for Yamikaze
+rootProject.name = "Yamikaze"
 include(":app")
-include(":licensing")
 

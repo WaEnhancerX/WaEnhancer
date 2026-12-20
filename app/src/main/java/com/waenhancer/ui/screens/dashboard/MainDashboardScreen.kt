@@ -1,6 +1,18 @@
 package com.waenhancer.ui.screens.dashboard
 
 import com.waenhancer.ui.components.WaexSheetTitle
+import com.waenhancer.ui.components.YamikazeBentoTile
+import com.waenhancer.ui.components.YamikazeMotion
+import com.waenhancer.ui.components.YamikazeRippleBackdrop
+import com.waenhancer.ui.components.YamikazeSectionLabel
+import com.waenhancer.ui.components.YamikazeSegmentedCardRow
+import com.waenhancer.ui.components.YamikazeSurfaceCard
+import com.waenhancer.ui.components.neumorphicInset
+import com.waenhancer.ui.components.neumorphicRaised
+import com.waenhancer.ui.components.yamikazePressable
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.ui.graphics.graphicsLayer
 
 import com.waenhancer.ui.components.WaexSheetHorizontalMargin
 import com.waenhancer.utils.UiText
@@ -84,6 +96,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -125,7 +138,6 @@ import android.os.Build
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MainDashboardScreen(
-    licenseState: String,
     onOpenModal: (String) -> Unit,
     targetEpoch: Int = 0
 ) {
@@ -159,7 +171,7 @@ fun MainDashboardScreen(
     }
     val startBackup = {
         val stamp = SimpleDateFormat("yyyyMMdd-HHmm", Locale.US).format(Date())
-        runCatching { backupLauncher.launch("WAEX-settings-$stamp.waex") }
+        runCatching { backupLauncher.launch("Yamikaze-settings-$stamp.waex") }
             .onFailure { Toast.makeText(context, UiText.get(R.string.waex_ui_could_not_open_file_picker_1_s, "Could not open file picker: %1\$s", it.message), Toast.LENGTH_LONG).show() }
         Unit
     }
@@ -259,94 +271,114 @@ fun MainDashboardScreen(
                 .padding(horizontal = spacing.pageMargin, vertical = 16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            // Module Status & Core Target Card
-            Surface(
-                shape = radius.bentoCardShape,
-                color = if (!isModuleActive || hasTargetReview) colors.errorContainer else colors.surfaceContainer,
-                tonalElevation = 2.dp,
-                modifier = Modifier.fillMaxWidth()
+            YamikazeSurfaceCard(
+                containerColor = if (!isModuleActive || hasTargetReview) colors.errorContainer else colors.surfaceContainerLow
             ) {
-                Column(modifier = Modifier.padding(20.dp)) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
+                Box(modifier = Modifier.fillMaxWidth()) {
+                    YamikazeRippleBackdrop(
+                        modifier = Modifier.matchParentSize(),
+                        tint = if (!isModuleActive || hasTargetReview) colors.error else colors.primary
+                    )
+                    Column(modifier = Modifier.padding(18.dp)) {
                         Box(
                             modifier = Modifier
-                                .size(44.dp)
-                                .clip(radius.mdShape)
-                                .background(
-                                    when {
-                                        !isModuleActive || hasTargetReview -> colors.error
-                                        else -> colors.primaryContainer
+                                .fillMaxWidth()
+                                .neumorphicInset(
+                                    cornerRadius = 20.dp,
+                                    depth = 4.dp,
+                                    containerColor = if (!isModuleActive || hasTargetReview) {
+                                        colors.error.copy(alpha = 0.1f)
+                                    } else {
+                                        colors.surfaceContainer
                                     }
-                                ),
-                            contentAlignment = Alignment.Center
+                                )
+                                .clip(RoundedCornerShape(20.dp))
+                                .yamikazePressable { navController.navigateTo(Screen.SystemHealth) }
                         ) {
-                            Icon(
-                                imageVector = WaexIcons.ShieldHeart,
-                                contentDescription = null,
-                                tint = when {
-                                    !isModuleActive || hasTargetReview -> colors.onError
-                                    else -> colors.primary
-                                },
-                                modifier = Modifier.size(24.dp)
-                            )
-                        }
-                        Spacer(modifier = Modifier.width(14.dp))
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                text = stringResource(
-                                    if (isModuleActive) R.string.module_active else R.string.module_inactive
-                                ),
-                                style = typography.titleLg,
-                                fontWeight = FontWeight.Bold,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                                color = if (!isModuleActive || hasTargetReview) colors.onErrorContainer else colors.onSurface
-                            )
-                            Text(
-                                text = buildString {
-                                    append("v")
-                                    append(moduleVersion)
-                                    if (hasTargetReview) {
-                                        append(" • ")
-                                        append(context.getString(R.string.diag_status_review_required))
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(14.dp)
+                            ) {
+                                Box(
+                                    modifier = Modifier
+                                        .size(50.dp)
+                                        .neumorphicRaised(
+                                            cornerRadius = 15.dp,
+                                            elevation = 4.dp,
+                                            containerColor = if (!isModuleActive || hasTargetReview) colors.errorContainer else colors.surfaceContainerLow
+                                        ),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    if (!isModuleActive || hasTargetReview) {
+                                        Icon(
+                                            imageVector = WaexIcons.Warning,
+                                            contentDescription = null,
+                                            tint = colors.error,
+                                            modifier = Modifier.size(25.dp)
+                                        )
+                                    } else {
+                                        Image(
+                                            painter = painterResource(R.drawable.ic_app_logo),
+                                            contentDescription = "Yamikaze",
+                                            modifier = Modifier
+                                                .size(44.dp)
+                                                .clip(RoundedCornerShape(13.dp))
+                                        )
                                     }
-                                },
-                                style = typography.bodySm,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                                color = if (!isModuleActive || hasTargetReview) {
-                                    colors.onErrorContainer
-                                } else {
-                                    colors.onSurfaceVariant
                                 }
-                            )
+                                Spacer(modifier = Modifier.width(14.dp))
+                                Column(modifier = Modifier.weight(1f)) {
+                                    Text(
+                                        text = stringResource(
+                                            if (isModuleActive) R.string.module_active else R.string.module_inactive
+                                        ),
+                                        style = typography.titleLg,
+                                        fontWeight = FontWeight.Bold,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis,
+                                        color = if (!isModuleActive || hasTargetReview) colors.onErrorContainer else colors.onSurface
+                                    )
+                                    Text(
+                                        text = if (hasTargetReview) {
+                                            "v$moduleVersion | ${context.getString(R.string.diag_status_review_required)}"
+                                        } else {
+                                            "Yamikaze | v$moduleVersion"
+                                        },
+                                        style = typography.bodySm,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis,
+                                        color = if (!isModuleActive || hasTargetReview) {
+                                            colors.onErrorContainer.copy(alpha = 0.85f)
+                                        } else {
+                                            colors.onSurfaceVariant
+                                        }
+                                    )
+                                }
+                                Spacer(modifier = Modifier.width(8.dp))
+                                Box(
+                                    modifier = Modifier
+                                        .neumorphicRaised(cornerRadius = 11.dp, elevation = 3.5.dp)
+                                        .clip(RoundedCornerShape(11.dp))
+                                        .yamikazePressable { navController.navigateTo(Screen.Changelog) }
+                                        .padding(horizontal = 11.dp, vertical = 7.dp)
+                                ) {
+                                    Text(
+                                        text = stringResource(R.string.title_changelog),
+                                        style = typography.labelSm,
+                                        fontWeight = FontWeight.Bold,
+                                        color = colors.primary,
+                                        fontSize = 11.sp
+                                    )
+                                }
+                            }
                         }
 
+                        Spacer(modifier = Modifier.height(14.dp))
 
-                        Box(
-                            modifier = Modifier
-                                .clip(radius.smShape)
-                                .background(colors.surfaceContainerHighest)
-                                .clickable { navController.navigateTo(Screen.Changelog) }
-                                .padding(horizontal = 12.dp, vertical = 8.dp)
-                        ) {
-                            Text(
-                                text = stringResource(R.string.title_changelog),
-                                style = typography.labelSm,
-                                color = colors.onSurfaceVariant,
-                                fontSize = 11.sp
-                            )
-                        }
-                    }
-
-                    Spacer(modifier = Modifier.height(18.dp))
-
-                    // Target Apps: Vertical List of Cards with App Icon, Title, Package Name, Status Dot, Injected Hooks Badge, and Restart Action
-                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                        detectedApps.forEach { app ->
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        detectedApps.forEachIndexed { targetIdx, app ->
                             val cleanVer = app.versionName.removePrefix("v")
                             val decision = versionDecisions[app.packageName] ?: UniversalVersionValidator.Decision.RULES_UNAVAILABLE
                             val isVersionSupported = decision.allowed
@@ -363,22 +395,14 @@ fun MainDashboardScreen(
                             val statusText = InternalLabels.text(status.text)
                             val statusTextColor = statusDotColor
 
-                            Surface(
-                                shape = radius.defaultShape,
-                                color = colors.surfaceDim,
-                                border = BorderStroke(
-                                    1.dp,
-                                    if (app.isInstalled && !isVersionSupported) colors.error.copy(alpha = 0.4f) else colors.outlineVariant
-                                ),
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .then(
-                                        if (app.isInstalled && !isVersionSupported) {
-                                            Modifier.clickable { navController.navigateTo(Screen.SupportedVersions) }
-                                        } else {
-                                            Modifier
-                                        }
-                                    )
+                            YamikazeSegmentedCardRow(
+                                index = targetIdx,
+                                count = detectedApps.size,
+                                containerColor = colors.surfaceContainer,
+                                borderColor = if (app.isInstalled && !isVersionSupported) colors.error.copy(alpha = 0.45f) else null,
+                                onClick = if (app.isInstalled && !isVersionSupported) {
+                                    { navController.navigateTo(Screen.SupportedVersions) }
+                                } else null
                             ) {
                                 Box {
                                 Column(
@@ -393,12 +417,11 @@ fun MainDashboardScreen(
                                         modifier = Modifier.fillMaxWidth(),
                                         verticalAlignment = Alignment.CenterVertically
                                     ) {
-                                        // App Icon Container
                                         Box(
                                             modifier = Modifier
                                                 .size(44.dp)
-                                                .clip(CircleShape)
-                                                .background(colors.surface),
+                                                .clip(RoundedCornerShape(12.dp))
+                                                .background(colors.surfaceContainer),
                                             contentAlignment = Alignment.Center
                                         ) {
                                             if (appIcon != null) {
@@ -407,21 +430,20 @@ fun MainDashboardScreen(
                                                     contentDescription = app.appName,
                                                     modifier = Modifier
                                                         .size(32.dp)
-                                                        .clip(CircleShape)
+                                                        .clip(RoundedCornerShape(9.dp))
                                                 )
                                             } else {
                                                 Icon(
                                                     imageVector = WaexIcons.Security,
                                                     contentDescription = app.appName,
                                                     tint = colors.primary,
-                                                    modifier = Modifier.size(24.dp)
+                                                    modifier = Modifier.size(22.dp)
                                                 )
                                             }
                                         }
 
                                         Spacer(modifier = Modifier.width(12.dp))
 
-                                        // App Info & Status Column
                                         Column(modifier = Modifier.weight(1f)) {
                                             Text(
                                                 text = app.appName,
@@ -433,7 +455,7 @@ fun MainDashboardScreen(
                                             )
 
                                             Text(
-                                                text = "${app.packageName} • ${app.versionName}",
+                                                text = "${app.packageName} | ${app.versionName}",
                                                 style = typography.labelSm,
                                                 color = colors.onSurfaceVariant.copy(alpha = 0.85f),
                                                 fontSize = 11.sp,
@@ -443,45 +465,37 @@ fun MainDashboardScreen(
 
                                             Spacer(modifier = Modifier.height(4.dp))
 
-                                            // Status Dot & Label
-                                            Row(
-                                                modifier = Modifier.weight(1f),
-                                                verticalAlignment = Alignment.CenterVertically,
-                                                horizontalArrangement = Arrangement.spacedBy(6.dp)
+                                            Surface(
+                                                shape = RoundedCornerShape(7.dp),
+                                                color = statusDotColor.copy(alpha = 0.12f)
                                             ) {
-                                                Box(
-                                                    modifier = Modifier
-                                                        .size(7.dp)
-                                                        .clip(CircleShape)
-                                                        .background(statusDotColor)
-                                                )
                                                 Text(
                                                     text = statusText,
                                                     style = typography.labelSm,
                                                     color = statusTextColor,
-                                                    fontSize = 11.sp,
-                                                    fontWeight = FontWeight.Medium
+                                                    fontSize = 10.5.sp,
+                                                    fontWeight = FontWeight.SemiBold,
+                                                    modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp)
                                                 )
                                             }
                                         }
 
                                         // Restart Action Button
                                         if (app.isInstalled) {
-                                            Box(
-                                                modifier = Modifier
-                                                    .size(32.dp)
-                                                    .clip(CircleShape)
-                                                    .background(colors.surface)
-                                                    .border(1.dp, colors.outlineVariant, CircleShape)
-                                                    .clickable {
-                                                        AppRestartHelper.restartPackage(
-                                                            context,
-                                                            app.packageName,
-                                                            app.appName
-                                                        )
-                                                    },
-                                                contentAlignment = Alignment.Center
-                                            ) {
+                                Box(
+                                    modifier = Modifier
+                                        .size(34.dp)
+                                        .neumorphicRaised(cornerRadius = 11.dp, elevation = 3.5.dp)
+                                        .clip(RoundedCornerShape(11.dp))
+                                        .yamikazePressable {
+                                            AppRestartHelper.restartPackage(
+                                                context,
+                                                app.packageName,
+                                                app.appName
+                                            )
+                                        },
+                                    contentAlignment = Alignment.Center
+                                ) {
                                                 Icon(
                                                     imageVector = WaexIcons.Refresh,
                                                     contentDescription = UiText.get(R.string.waex_ui_restart_app, "Restart App"),
@@ -606,14 +620,14 @@ fun MainDashboardScreen(
                                             Icon(
                                                 imageVector = WaexIcons.Warning,
                                                 contentDescription = null,
-                                                tint = Color.White,
+                                                tint = colors.onError,
                                                 modifier = Modifier.size(12.dp)
                                             )
                                             Text(
-                                                text = UiText.get(R.string.waex_ui_unsupported, "Unsupported") + " · " +
+                                                text = UiText.get(R.string.waex_ui_unsupported, "Unsupported") + " | " +
                                                     UiText.get(R.string.waex_ui_chip_add_support, "Add support"),
                                                 style = typography.labelSm,
-                                                color = Color.White,
+                                                color = colors.onError,
                                                 fontSize = 10.sp,
                                                 fontWeight = FontWeight.SemiBold,
                                                 maxLines = 1,
@@ -622,7 +636,7 @@ fun MainDashboardScreen(
                                             Icon(
                                                 imageVector = WaexIcons.ChevronRight,
                                                 contentDescription = null,
-                                                tint = Color.White,
+                                                tint = colors.onError,
                                                 modifier = Modifier.size(12.dp)
                                             )
                                         }
@@ -632,7 +646,32 @@ fun MainDashboardScreen(
                         }
                     }
                 }
+                }
             }
+
+            val primaryTarget = detectedApps.firstOrNull { it.isInstalled }
+            DashboardQuickActionsCard(
+                targetLabel = primaryTarget?.appName ?: "WhatsApp",
+                hasTarget = primaryTarget != null,
+                onRestartTarget = {
+                    if (primaryTarget != null) {
+                        AppRestartHelper.restartPackage(
+                            context,
+                            primaryTarget.packageName,
+                            primaryTarget.appName
+                        )
+                    } else {
+                        Toast.makeText(
+                            context,
+                            "No installed target app found",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
+                },
+                onOpenSettings = { navController.navigateTo(Screen.ModuleSettings) },
+                onOpenDeletedVault = { navController.navigateTo(Screen.DeletedMessages) },
+                onOpenSearch = { navController.navigateTo(Screen.Search) }
+            )
 
             DashboardDiagnosticsCard(
                 isModuleActive = isModuleActive,
@@ -654,97 +693,44 @@ fun MainDashboardScreen(
                 onOpenTargetCompatibility = { showTargetCompatibilitySheet = true }
             )
 
-            // Quick Backup & Maintenance Row
-            Surface(
-                shape = radius.cardShape,
-                color = colors.surfaceContainer,
-                tonalElevation = 1.dp,
-                modifier = Modifier.fillMaxWidth()
-            ) {
+            YamikazeSectionLabel(title = "Maintenance", eyebrowTag = "03")
+
+            YamikazeSurfaceCard {
                 Column(
-                    modifier = Modifier.padding(12.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                    modifier = Modifier.padding(14.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        OutlinedButton(
+                        DashboardMaintenanceButton(
+                            label = stringResource(R.string.backup_btn),
+                            icon = WaexIcons.Folder,
                             onClick = startBackup,
-                            modifier = Modifier
-                                .weight(1f)
-                                .height(48.dp),
-                            shape = radius.buttonShape,
-                            border = BorderStroke(1.dp, colors.outlineVariant),
-                            colors = ButtonDefaults.outlinedButtonColors(
-                                containerColor = colors.surfaceDim,
-                                contentColor = colors.onSurface
-                            ),
-                            contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp)
-                        ) {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Icon(imageVector = WaexIcons.Folder, contentDescription = null, tint = colors.onSurfaceVariant, modifier = Modifier.size(15.dp))
-                                Spacer(modifier = Modifier.width(6.dp))
-                                Text(text = stringResource(R.string.backup_btn), style = typography.bodyMd, fontWeight = FontWeight.Medium, color = colors.onSurface)
-                            }
-                        }
-
-                        OutlinedButton(
+                            modifier = Modifier.weight(1f)
+                        )
+                        DashboardMaintenanceButton(
+                            label = stringResource(R.string.restore_btn),
+                            icon = WaexIcons.Refresh,
                             onClick = startRestore,
-                            modifier = Modifier
-                                .weight(1f)
-                                .height(48.dp),
-                            shape = radius.buttonShape,
-                            border = BorderStroke(1.dp, colors.outlineVariant),
-                            colors = ButtonDefaults.outlinedButtonColors(
-                                containerColor = colors.surfaceDim,
-                                contentColor = colors.onSurface
-                            ),
-                            contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp)
-                        ) {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Icon(imageVector = WaexIcons.Refresh, contentDescription = null, tint = colors.onSurfaceVariant, modifier = Modifier.size(15.dp))
-                                Spacer(modifier = Modifier.width(6.dp))
-                                Text(text = stringResource(R.string.restore_btn), style = typography.bodyMd, fontWeight = FontWeight.Medium, color = colors.onSurface)
-                            }
-                        }
+                            modifier = Modifier.weight(1f)
+                        )
                     }
 
-                    HorizontalDivider(color = colors.outlineVariant.copy(alpha = 0.65f))
+                    HorizontalDivider(color = colors.outlineVariant.copy(alpha = 0.55f))
 
-                    OutlinedButton(
+                    DashboardMaintenanceButton(
+                        label = stringResource(R.string.reset_settings_btn),
+                        icon = WaexIcons.Clear,
                         onClick = { showResetSettingsDialog = true },
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(48.dp),
-                        shape = radius.buttonShape,
-                        border = BorderStroke(1.dp, colors.error.copy(alpha = 0.55f)),
-                        colors = ButtonDefaults.outlinedButtonColors(
-                            containerColor = colors.errorContainer,
-                            contentColor = colors.onErrorContainer
-                        ),
-                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp)
-                    ) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Icon(
-                                imageVector = WaexIcons.Clear,
-                                contentDescription = null,
-                                tint = colors.onErrorContainer,
-                                modifier = Modifier.size(16.dp)
-                            )
-                            Spacer(modifier = Modifier.width(6.dp))
-                            Text(
-                                text = stringResource(R.string.reset_settings_btn),
-                                style = typography.bodyMd,
-                                fontWeight = FontWeight.Medium,
-                                color = colors.onErrorContainer
-                            )
-                        }
-                    }
+                        destructive = true,
+                        modifier = Modifier.fillMaxWidth()
+                    )
                 }
             }
 
-            Spacer(modifier = Modifier.height(80.dp))
+            Spacer(modifier = Modifier.navigationBarsPadding().height(92.dp))
         }
 
         // Reset Settings Confirmation Sheet
@@ -1070,9 +1056,12 @@ private fun TargetCompatibilityBottomSheet(
                     }
 
                     Surface(
-                        shape = radius.smShape,
-                        color = colors.surfaceDim,
-                        border = BorderStroke(1.dp, if (!isAppReady) itemColor.copy(alpha = 0.35f) else colors.outlineVariant),
+                        shape = radius.mdShape,
+                        color = colors.surfaceContainerLow,
+                        border = BorderStroke(
+                            0.85.dp,
+                            if (!isAppReady) itemColor.copy(alpha = 0.35f) else colors.outlineVariant.copy(alpha = 0.7f)
+                        ),
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Column(
@@ -1145,7 +1134,7 @@ private fun TargetCompatibilityBottomSheet(
 
                                     Spacer(modifier = Modifier.height(1.dp))
                                     Text(
-                                        text = "${app.packageName} • v${app.versionName}",
+                                        text = "${app.packageName} | v${app.versionName}",
                                         style = typography.labelSm,
                                         color = colors.onSurfaceVariant.copy(alpha = 0.8f),
                                         fontSize = 11.sp,
@@ -1387,11 +1376,11 @@ private fun DiagnosticsTargetCard(
     val typography = WaexTheme.typography
     val radius = WaexTheme.radius
     Surface(
-        shape = radius.smShape,
-        color = if (blocked) colors.error.copy(alpha = 0.08f) else colors.surfaceDim.copy(alpha = 0.6f),
+        shape = radius.mdShape,
+        color = if (blocked) colors.error.copy(alpha = 0.08f) else colors.surfaceContainerLow,
         border = BorderStroke(
-            1.dp,
-            if (blocked) colors.error.copy(alpha = 0.25f) else colors.outlineVariant.copy(alpha = 0.6f)
+            0.85.dp,
+            if (blocked) colors.error.copy(alpha = 0.25f) else colors.outlineVariant.copy(alpha = 0.7f)
         ),
         modifier = Modifier.fillMaxWidth()
     ) {
@@ -1578,7 +1567,7 @@ private fun DenylistDetailsBottomSheet(
                 message = stringResource(R.string.diag_denylist_fix_all_message),
                 confirmLabel = stringResource(R.string.diag_denylist_btn_fix_all),
                 accent = colors.error,
-                onAccent = Color.White,
+                onAccent = colors.onError,
                 isFixing = isFixing,
                 onCancel = { confirmFixAll = false },
                 onConfirm = {
@@ -1648,12 +1637,7 @@ private fun DashboardDiagnosticsCard(
     val typography = WaexTheme.typography
     val radius = WaexTheme.radius
 
-    Surface(
-        shape = radius.cardShape,
-        color = colors.surface,
-        border = BorderStroke(1.dp, colors.outline),
-        modifier = Modifier.fillMaxWidth()
-    ) {
+    YamikazeSurfaceCard {
         Column(modifier = Modifier.padding(16.dp)) {
             val isDiagnosticsLoading = (hmaReport?.state == HmaDiagnostics.HmaState.CHECKING) ||
                     (denylistReport?.state == MagiskDenylistDiagnostics.DenylistState.CHECKING)
@@ -1680,7 +1664,9 @@ private fun DashboardDiagnosticsCard(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Box(
-                    modifier = Modifier.size(24.dp),
+                    modifier = Modifier
+                        .size(36.dp)
+                        .neumorphicInset(cornerRadius = 12.dp, depth = 3.dp, containerColor = healthColor.copy(alpha = 0.14f)),
                     contentAlignment = Alignment.Center
                 ) {
                     if (isDiagnosticsLoading) {
@@ -1690,11 +1676,11 @@ private fun DashboardDiagnosticsCard(
                             color = colors.primary
                         )
                     } else {
-                        Box(
-                            modifier = Modifier
-                                .size(12.dp)
-                                .clip(CircleShape)
-                                .background(healthColor)
+                        Icon(
+                            imageVector = if (isCriticalError) WaexIcons.Warning else if (isWarning) WaexIcons.Info else WaexIcons.Security,
+                            contentDescription = null,
+                            tint = healthColor,
+                            modifier = Modifier.size(17.dp)
                         )
                     }
                 }
@@ -1712,15 +1698,30 @@ private fun DashboardDiagnosticsCard(
                         color = colors.onSurfaceVariant
                     )
                 }
-                IconButton(
-                    onClick = onRefresh,
-                    modifier = Modifier.size(48.dp)
+                var refreshSpinCount by remember { mutableStateOf(0) }
+                val refreshRotation by animateFloatAsState(
+                    targetValue = refreshSpinCount * 360f,
+                    animationSpec = YamikazeMotion.defaultSpatial(),
+                    label = "diag_refresh_spin"
+                )
+                Box(
+                    modifier = Modifier
+                        .size(40.dp)
+                        .neumorphicRaised(cornerRadius = 12.dp, elevation = 3.5.dp)
+                        .clip(RoundedCornerShape(12.dp))
+                        .yamikazePressable {
+                            refreshSpinCount++
+                            onRefresh()
+                        },
+                    contentAlignment = Alignment.Center
                 ) {
                     Icon(
                         imageVector = WaexIcons.Refresh,
                         contentDescription = stringResource(R.string.system_diagnostics_title),
-                        tint = colors.onSurfaceVariant,
-                        modifier = Modifier.size(19.dp)
+                        tint = colors.primary,
+                        modifier = Modifier
+                            .size(19.dp)
+                            .graphicsLayer { rotationZ = refreshRotation }
                     )
                 }
             }
@@ -1827,7 +1828,7 @@ private fun DashboardDiagnosticsCard(
                 onClick = onViewDetails,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(42.dp),
+                    .height(44.dp),
                 shape = radius.buttonShape,
                 colors = ButtonDefaults.buttonColors(
                     containerColor = colors.primary,
@@ -2022,11 +2023,9 @@ private fun DiagnosticMetric(
     val typography = WaexTheme.typography
     val radius = WaexTheme.radius
 
-    Surface(
-        modifier = modifier,
-        shape = radius.smShape,
-        color = colors.surfaceDim,
-        border = BorderStroke(1.dp, colors.outlineVariant)
+    Box(
+        modifier = modifier
+            .neumorphicInset(cornerRadius = 14.dp, depth = 3.dp)
     ) {
         Column(
             modifier = Modifier.padding(horizontal = 8.dp, vertical = 10.dp),
@@ -2065,9 +2064,9 @@ fun InjectedHookRow(hook: InjectedHookItem) {
     }
 
     Surface(
-        shape = radius.defaultShape,
-        color = colors.surfaceDim,
-        border = BorderStroke(1.dp, colors.outlineVariant),
+        shape = radius.mdShape,
+        color = colors.surfaceContainerLow,
+        border = BorderStroke(0.85.dp, colors.outlineVariant.copy(alpha = 0.7f)),
         modifier = Modifier.fillMaxWidth()
     ) {
         Row(
@@ -2078,8 +2077,8 @@ fun InjectedHookRow(hook: InjectedHookItem) {
         ) {
             Box(
                 modifier = Modifier
-                    .size(8.dp)
-                    .clip(CircleShape)
+                    .size(width = 3.dp, height = 26.dp)
+                    .clip(RoundedCornerShape(2.dp))
                     .background(dotColor)
             )
 
@@ -2182,7 +2181,7 @@ fun StandardNavCard(
                 modifier = Modifier
                     .size(34.dp)
                     .clip(radius.defaultShape)
-                    .background(colors.surfaceDim),
+                    .background(colors.primaryContainer.copy(alpha = 0.72f)),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
@@ -2207,6 +2206,110 @@ fun StandardNavCard(
                 fontSize = 11.sp,
                 lineHeight = 15.sp,
                 maxLines = 2,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+    }
+}
+
+@Composable
+private fun DashboardQuickActionsCard(
+    targetLabel: String,
+    hasTarget: Boolean,
+    onRestartTarget: () -> Unit,
+    onOpenSettings: () -> Unit,
+    onOpenDeletedVault: () -> Unit,
+    onOpenSearch: () -> Unit
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        YamikazeSectionLabel(title = "Workspace", eyebrowTag = "01")
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            YamikazeBentoTile(
+                title = if (hasTarget) "Restart $targetLabel" else "Restart App",
+                subtitle = if (hasTarget) "Apply changes" else "No target found",
+                icon = WaexIcons.Refresh,
+                badge = if (hasTarget) "LIVE" else null,
+                darkSpotlight = hasTarget,
+                onClick = onRestartTarget,
+                modifier = Modifier.weight(1f)
+            )
+            YamikazeBentoTile(
+                title = UiText.get(R.string.action_search, "Search"),
+                subtitle = "Jump to any toggle",
+                icon = WaexIcons.Search,
+                onClick = onOpenSearch,
+                modifier = Modifier.weight(1f)
+            )
+        }
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            YamikazeBentoTile(
+                title = stringResource(R.string.title_deleted_messages),
+                subtitle = "Saved media & text",
+                icon = WaexIcons.Delete,
+                onClick = onOpenDeletedVault,
+                modifier = Modifier.weight(1f)
+            )
+            YamikazeBentoTile(
+                title = stringResource(R.string.module_settings_title),
+                subtitle = "Engine, Monet & theme",
+                icon = WaexIcons.Settings,
+                accented = true,
+                onClick = onOpenSettings,
+                modifier = Modifier.weight(1f)
+            )
+        }
+    }
+}
+
+@Composable
+private fun DashboardMaintenanceButton(
+    label: String,
+    icon: ImageVector,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    destructive: Boolean = false
+) {
+    val colors = WaexTheme.colors
+    val typography = WaexTheme.typography
+    val radius = WaexTheme.radius
+
+    val containerColor = if (destructive) colors.errorContainer else colors.surfaceContainerLow
+    val contentColor = if (destructive) colors.onErrorContainer else colors.onSurface
+
+    Box(
+        modifier = modifier
+            .height(48.dp)
+            .neumorphicRaised(cornerRadius = 16.dp, elevation = 4.dp, containerColor = containerColor)
+            .clip(RoundedCornerShape(16.dp))
+            .yamikazePressable(onClick = onClick),
+        contentAlignment = Alignment.Center
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.Center
+        ) {
+            Icon(
+                imageVector = icon,
+                contentDescription = null,
+                tint = if (destructive) colors.onErrorContainer else colors.primary,
+                modifier = Modifier.size(16.dp)
+            )
+            Spacer(modifier = Modifier.width(6.dp))
+            Text(
+                text = label,
+                style = typography.bodyMd,
+                fontWeight = FontWeight.SemiBold,
+                color = contentColor,
+                maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
         }

@@ -220,8 +220,8 @@ private fun NativeColorRow(title: String, color: Int, onClick: () -> Unit) {
         if (color == 0) {
             Surface(
                 shape = RoundedCornerShape(50),
-                color = colors.surfaceDim,
-                border = BorderStroke(1.dp, colors.outlineVariant)
+                color = colors.surfaceContainer,
+                border = BorderStroke(0.85.dp, colors.outlineVariant.copy(alpha = 0.7f))
             ) {
                 Text(
                     text = UiText.get(R.string.waex_ui_default, "Default"),

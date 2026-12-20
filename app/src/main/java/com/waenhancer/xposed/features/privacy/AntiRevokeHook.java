@@ -1,3 +1,4 @@
+ // Modified for Yamikaze
 package com.waenhancer.xposed.features.privacy;
 
 
@@ -42,7 +43,6 @@ import com.waenhancer.xposed.features.conversation.PreserveDeleteForMeHook;
 import com.waenhancer.xposed.core.devkit.DexSearchEngine;
 import com.waenhancer.xposed.features.homescreen.MenuIconLoader;
 import com.waenhancer.xposed.utils.ActivityTracker;
-import com.waenhancer.licensing.features.HideAntiRevokeProFeature;
 
 import com.waenhancer.utils.ContactNameResolver;
 import de.robv.android.xposed.XC_MethodHook;
@@ -173,31 +173,6 @@ public class AntiRevokeHook extends BaseFeature {
         hookBytecodeRevocation();
         hookStatusBytecodeRevocation();
         hookDatabaseRevocation();
-        HideAntiRevokeProFeature.install(classLoader, prefs,
-                new HideAntiRevokeProFeature.HostBridge() {
-                    @Nullable
-                    @Override
-                    public String resolveConversationJid(@NonNull Activity activity) {
-                        return ContactNameResolver.INSTANCE.extractJidFromActivity(activity);
-                    }
-
-                    @Nullable
-                    @Override
-                    public Activity getCurrentConversation() {
-                        return ActivityTracker.getCurrentConversation();
-                    }
-
-                    @Override
-                    public boolean isAntiRevokeAvailable() {
-                        return isAntiRevokeEnabled() || isPreserveOwnRevokeEnabled();
-                    }
-
-                    @Override
-                    public void refreshConversation(@NonNull Activity activity) {
-                        HideAntiRevokeProFeature.refreshConversationRows(
-                                activity, currentAdapter, activeListView);
-                    }
-                });
         hookListViewAdapter();
         hookStatusPlaybackUI();
     }
@@ -319,8 +294,7 @@ public class AntiRevokeHook extends BaseFeature {
                                 // retain the revoke marker for own messages; otherwise the
                                 // original bubble remains visible and there is no key to bind
                                 // WhatsApp's native revoked row on the next adapter pass.
-                                if (isPreserveOwnRevokeEnabled()
-                                        || HideAntiRevokeProFeature.isHiddenForActiveConversation(prefs)) {
+                                if (isPreserveOwnRevokeEnabled()) {
                                     long now = System.currentTimeMillis();
                                     REVOKED_MESSAGES.put(keyId, now);
                                     DelMessageStore.getInstance(context).insertMessage(null, keyId, now);
@@ -918,13 +892,6 @@ public class AntiRevokeHook extends BaseFeature {
                             Object adapter = param.args[0];
                             if (adapter == null) return;
                             hookRecyclerBind(adapter);
-                            HideAntiRevokeProFeature.attachRecyclerAdapterItemHooks(
-                                    adapter, classLoader, prefs, new HideAntiRevokeProFeature.MessageBridge() {
-                                        @Override public String getMessageKeyId(Object message) { return getOriginalOrCurrentKeyId(message); }
-                                        @Override public long getRevokedTimestamp(String keyId) { return AntiRevokeHook.this.getRevokedTimestamp(keyId); }
-                                        @Override public boolean isAntiRevokeAvailable() { return isAntiRevokeEnabled() || isPreserveOwnRevokeEnabled(); }
-                                        @Override public void resolveNativeRevokedModel(Object message) { resolveNativeRevokedModelWithDexKit(message); }
-                                    });
                         }
                     });
         } catch (Throwable t) {
@@ -980,22 +947,6 @@ public class AntiRevokeHook extends BaseFeature {
 
                     final ListAdapter boundAdapter = adapter;
                     final ListAdapter underlyingAdapter = getUnderlyingAdapter(adapter);
-                    HideAntiRevokeProFeature.attachAdapterItemHooks(
-                            boundAdapter, underlyingAdapter, classLoader, prefs,
-                            new HideAntiRevokeProFeature.MessageBridge() {
-                                @Override public String getMessageKeyId(Object message) {
-                                    return getOriginalOrCurrentKeyId(message);
-                                }
-                                @Override public long getRevokedTimestamp(String keyId) {
-                                    return AntiRevokeHook.this.getRevokedTimestamp(keyId);
-                                }
-                                @Override public boolean isAntiRevokeAvailable() {
-                                    return isAntiRevokeEnabled() || isPreserveOwnRevokeEnabled();
-                                }
-                                @Override public void resolveNativeRevokedModel(Object message) {
-                                    resolveNativeRevokedModelWithDexKit(message);
-                                }
-                            });
                     try {
                         Method getViewMethod = findConcreteAdapterGetView(boundAdapter.getClass());
 
@@ -1043,61 +994,14 @@ public class AntiRevokeHook extends BaseFeature {
                                 }
                                 if (item == null) return;
 
-                                if (HideAntiRevokeProFeature.isHiddenForActiveConversation(prefs)) {
-                                    HideAntiRevokeProFeature.observeNativeDeletedRow(row, item);
-                                }
-
                                 String keyId = getOriginalOrCurrentKeyId(item);
                                 row.setTag(TAG_KEY_ID, keyId);
 
                                 long deletedTs = getRevokedTimestamp(keyId);
-                                if (deletedTs <= 0 && HideAntiRevokeProFeature.isHiddenForActiveConversation(prefs)) {
-                                    String textKey = resolveRecordedKeyFromRowText(row);
-                                    if (textKey != null) {
-                                        keyId = textKey;
-                                        deletedTs = getRevokedTimestamp(keyId);
-                                    }
-                                }
 
                                 if (deletedTs > 0) {
-                                    // If WhatsApp already returned its native revoked
-                                    // row, keep it untouched. Recorded anti-revokes can
-                                    // still arrive as the normal KaO container and must
-                                    // be converted through X.Kxn below.
-                                    if ("X.Kxn".equals(row.getClass().getName())
-                                            || "Kxn".equals(row.getClass().getSimpleName())) {
-                                        return;
-                                    }
-                                    // If user has already revealed this message, leave it as the
-                                    // original row — do NOT re-convert to revoked layout.
-                                    if (HideAntiRevokeProFeature.isRevealed(keyId)) {
-                                        resetRowDecoration(row);
-                                        return;
-                                    }
-
                                     row.setTag(TAG_DECORATED, Boolean.TRUE);
-                                    if (HideAntiRevokeProFeature.isHiddenForActiveConversation(prefs)) {
-                                        // show_as_deleted: return WhatsApp's native revoked row.
-                                        // If its private constructor is unavailable, retain the
-                                        // original row and show the legacy indicator safely.
-                                        ViewGroup nativeRevokedRow = null;
-                                        try {
-                                            nativeRevokedRow = HideAntiRevokeProFeature.renderDeletedMessageRow(
-                                                    row, item, keyId, deletedTs, classLoader);
-                                        } catch (Throwable renderFailure) {
-                                            XposedBridge.log(TAG + " native show-as-deleted failed: "
-                                                    + renderFailure.getClass().getSimpleName());
-                                        }
-                                        if (nativeRevokedRow != null) {
-                                            nativeRevokedRow.setTag(TAG_DECORATED, Boolean.TRUE);
-                                            nativeRevokedRow.setTag(TAG_KEY_ID, keyId);
-                                            p.setResult(nativeRevokedRow);
-                                        } else {
-                                            decorateRevokedRow(row, deletedTs);
-                                        }
-                                    } else {
-                                        decorateRevokedRow(row, deletedTs);
-                                    }
+                                    decorateRevokedRow(row, deletedTs);
                                 } else {
                                     if (row.getTag(TAG_DECORATED) != null) {
                                         resetRowDecoration(row);
@@ -1168,7 +1072,7 @@ public class AntiRevokeHook extends BaseFeature {
                             String key = getOriginalOrCurrentKeyId(message);
                             long ts = getRevokedTimestamp(key);
                             if (key == null || ts <= 0) return;
-                            HideAntiRevokeProFeature.renderRecyclerBoundDeletedRow((ViewGroup) itemView, message, key, ts);
+                            decorateRevokedRow((ViewGroup) itemView, ts);
                         }
                     });
                 }
@@ -1197,47 +1101,6 @@ public class AntiRevokeHook extends BaseFeature {
             }
         }
         return null;
-    }
-
-    private void resolveNativeRevokedModelWithDexKit(@NonNull Object message) {
-        try {
-            Object key = HideAntiRevokeProFeature.extractKeyObjectFromFMessage(message);
-            if (key == null) return;
-            Class<?> keyType = key.getClass();
-            final Object source = message;
-            Class<?> model = DexSearchEngine.getInstance().findClassWithCache(
-                    context, classLoader, "waex_native_revoked_model_v2",
-                    (bridge, loader) -> {
-                        ClassDataList classes = bridge.findClass(FindClass.create()
-                                .matcher(ClassMatcher.create().className("X.", StringMatchType.StartsWith)));
-                        for (ClassData data : classes) {
-                            Class<?> candidate;
-                            try { candidate = data.getInstance(loader); } catch (Throwable ignored) { continue; }
-                            for (Constructor<?> ctor : candidate.getDeclaredConstructors()) {
-                                Class<?>[] types = ctor.getParameterTypes();
-                                if (types.length != 2 || types[1] != long.class) continue;
-                                if (types[0].isAssignableFrom(keyType)) return candidate;
-                                Class<?> current = source.getClass();
-                                while (current != null && current != Object.class) {
-                                    for (Field field : HostFields.declared(current)) {
-                                        if (Modifier.isStatic(field.getModifiers())) continue;
-                                        try {
-                                            field.setAccessible(true);
-                                            Object value = field.get(source);
-                                            if (value != null && types[0].isInstance(value)) return candidate;
-                                        } catch (Throwable ignored) { HookErrors.swallowed("AntiRevokeHook", ignored); }
-                                    }
-                                    current = current.getSuperclass();
-                                }
-                            }
-                        }
-                        return null;
-                    });
-            HideAntiRevokeProFeature.setResolvedRevokedMessageModelClass(model);
-        } catch (Throwable t) {
-            XposedBridge.log(TAG + " Native revoked model DexKit resolution failed: "
-                    + t.getClass().getSimpleName());
-        }
     }
 
     /**
@@ -2322,7 +2185,6 @@ public class AntiRevokeHook extends BaseFeature {
         if (rowView.getTag(TAG_DECORATED) == null) return;
         rowView.setTag(TAG_DECORATED, null);
         try {
-            HideAntiRevokeProFeature.resetDeletedMessageLayout(rowView);
             rowView.setVisibility(View.VISIBLE);
             Context rowContext = rowView.getContext();
             if (sDateResId == 0) {
@@ -2575,10 +2437,6 @@ public class AntiRevokeHook extends BaseFeature {
     // ─── Preference helpers ──────────────────────────────────────────────
 
     private boolean isAntiRevokeEnabled() {
-        // The native deleted-row presentation depends on the same preserved incoming
-        // message marker. Enabling only show_as_deleted must therefore activate the
-        // preservation path as well.
-        if (HideAntiRevokeProFeature.isEnabled(prefs) && HideAntiRevokeProFeature.isHiddenForActiveConversation(prefs)) return true;
         return isEnabled("anti_revoke", false);
     }
 
@@ -2633,21 +2491,18 @@ public class AntiRevokeHook extends BaseFeature {
 
     @NonNull
     private ListAdapter getUnderlyingAdapter(@NonNull ListAdapter adapter) {
-        return HideAntiRevokeProFeature.getUnderlyingAdapter(adapter);
+        ListAdapter current = adapter;
+        while (current instanceof HeaderViewListAdapter) {
+            ListAdapter wrapped = ((HeaderViewListAdapter) current).getWrappedAdapter();
+            if (wrapped == null || wrapped == current) break;
+            current = wrapped;
+        }
+        return current;
     }
 
     @Nullable
     private String getOriginalOrCurrentKeyId(@Nullable Object message) {
         if (message == null) return null;
-        if (HideAntiRevokeProFeature.isEnabled(prefs)) {
-            try {
-                Object original = XposedHelpers.getAdditionalInstanceField(
-                        message, "waex_original_key_id");
-                if (original instanceof String && !((String) original).isEmpty()) {
-                    return (String) original;
-                }
-            } catch (Throwable ignored) { HookErrors.swallowed("AntiRevokeHook", ignored); }
-        }
         return extractKeyIdFromFMessage(message);
     }
 

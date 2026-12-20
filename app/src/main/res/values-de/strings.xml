@@ -1,26 +1,26 @@
 <resources>
-    <string name="app_name">Wa Enhancer X</string>
+    <string name="app_name">Yamikaze</string>
     <string name="xposed_description">Modulares Erweiterungsframework für WhatsApp und WhatsApp Business.</string>
     <string name="about_title">Über &amp; Credits</string>
-    <string name="maintainer">mubashardev</string>
-    <string name="developer">Entwickelt von Mubashar Dev</string>
+    <string name="maintainer">Nikhil Yadav (@yadavnikhil03)</string>
+    <string name="developer">Entwickelt von yadavnikhil03 (fork of WaEnhancerX by Mubashar Dev)</string>
     <string name="about_section_title">Ungefähr</string>
-    <string name="about_info">WaEnhancer</string>
+    <string name="about_info">Yamikaze</string>
     <string name="installation">Installation</string>
-    <string name="installation_desc">1. Stellen Sie sicher, dass Ihr Gerät gerootet ist.\n2. Installieren Sie das Xposed Framework auf Ihrem Gerät.\n3. Laden Sie WaEnhancer X aus dem Abschnitt „Aktionen“ herunter.\n4. Installieren Sie das WaEnhancer X APK.\n5. Aktivieren Sie das WaEnhancer X-Modul in der Xposed Installer-App.</string>
+    <string name="installation_desc">1. Stellen Sie sicher, dass Ihr Gerät gerootet ist.\n2. Installieren Sie das Xposed Framework auf Ihrem Gerät.\n3. Laden Sie Yamikaze aus dem Abschnitt „Aktionen“ herunter.\n4. Installieren Sie das Yamikaze APK.\n5. Aktivieren Sie das Yamikaze-Modul in der Xposed Installer-App.</string>
     <string name="community">Gemeinschaft</string>
     <string name="go_to_telegram">Telegrammkanal</string>
     <string name="go_to_github">GitHub-Probleme</string>
     <string name="contributors">Mitwirkende</string>
     <string name="contributor">Mitwirkender</string>
     <string name="stargazers_title">Unsere Unterstützer</string>
-    <string name="stargazers_thank_you">Vielen Dank für die Unterstützung von WaEnhancerX</string>
+    <string name="stargazers_thank_you">Vielen Dank für die Unterstützung von Yamikaze</string>
     <string name="stargazers_message">Jeder Stern hilft mehr Menschen, das Projekt zu entdecken. Diese Pinnwand ist für alle, die ihre Unterstützung gezeigt haben.</string>
     <string name="stargazers_last_updated">Zuletzt aktualisiert: %1$s</string>
     <string name="support">Unterstützung</string>
-    <string name="support_desc">Wenn Sie auf Probleme stoßen oder Fragen zu WaEnhancer X haben, besuchen Sie bitte Telegram.</string>
+    <string name="support_desc">Wenn Sie auf Probleme stoßen oder Fragen zu Yamikaze haben, besuchen Sie bitte Telegram.</string>
     <string name="license">Lizenz</string>
-    <string name="license_desc">Dieses Projekt ist unter der Apache-Lizenz 2.0 lizenziert – Einzelheiten finden Sie in der LIZENZ-Datei.\n\nWaEnhancer X wird unabhängig von Mubashar Dev entwickelt. Es ist nicht mit WhatsApp Inc. oder Meta Platforms, Inc. verbunden, wird von diesen unterstützt und steht in keiner Weise mit diesen in Verbindung. Dieses Projekt wird „wie besehen“ für Forschungs- und Bildungszwecke bereitgestellt. Die Nutzung erfolgt auf eigene Gefahr. Der Missbrauch dieses Tools kann rechtliche Konsequenzen nach sich ziehen.</string>
+    <string name="license_desc">Dieses Projekt ist unter der Apache-Lizenz 2.0 lizenziert – Einzelheiten finden Sie in der LIZENZ-Datei.\n\nYamikaze wird unabhängig von yadavnikhil03 (fork of WaEnhancerX by Mubashar Dev) entwickelt. Es ist nicht mit WhatsApp Inc. oder Meta Platforms, Inc. verbunden, wird von diesen unterstützt und steht in keiner Weise mit diesen in Verbindung. Dieses Projekt wird „wie besehen“ für Forschungs- und Bildungszwecke bereitgestellt. Die Nutzung erfolgt auf eigene Gefahr. Der Missbrauch dieses Tools kann rechtliche Konsequenzen nach sich ziehen.</string>
     <string name="show_message_device_source">Nachrichtengerätequelle anzeigen</string>
     <string name="show_message_device_source_sum">Zeigt an, ob eine Nachricht vom primären Gerät oder einem verknüpften Gerät gesendet wurde</string>
     <string name="message_sent_via_phone">Diese Nachricht wurde per Telefon gesendet</string>
@@ -33,7 +33,7 @@
     <string name="nav_search">Suchen</string>
     <string name="module_settings_title">Moduleinstellungen</string>
     <string name="app_theme_title">App-Theme</string>
-    <string name="app_theme_desc">Wählen Sie, wie WAEX aussieht</string>
+    <string name="app_theme_desc">Wählen Sie, wie Yamikaze aussieht</string>
     <string name="choose_app_theme">Wählen Sie das App-Thema</string>
     <string name="theme_follow_system">Folgen Sie dem System</string>
     <string name="theme_light">Licht</string>
@@ -61,7 +61,7 @@
     <string name="filter_all">Alle</string>
     <string name="requires_pro">Erfordert Pro</string>
     <string name="pro_feature_tag">Pro</string>
-    <string name="dashboard_title">WaEnhancerX</string>
+    <string name="dashboard_title">Yamikaze</string>
     <string name="module_active">Modul aktiv</string>
     <string name="module_inactive">Modul inaktiv</string>
     <string name="module_active_version">Modul aktiv • v%s</string>
@@ -154,8 +154,8 @@
     <string name="feat_show_dndmode_desc">Schaltfläche für den DND-Modus in der Symbolleiste des Startbildschirms anzeigen</string>
     <string name="feat_restartbutton_title">Schaltfläche „Neustart“ aktivieren</string>
     <string name="feat_restartbutton_desc">Schaltfläche im Startbildschirm hinzufügen, um die App neu zu starten</string>
-    <string name="feat_open_wae_title">WAEX-Taste aktivieren</string>
-    <string name="feat_open_wae_desc">Schaltfläche „Hinzufügen“ im Startbildschirm oder in den WhatsApp-Einstellungen, um Wa Enhancer zu öffnen</string>
+    <string name="feat_open_wae_title">Yamikaze-Taste aktivieren</string>
+    <string name="feat_open_wae_desc">Schaltfläche „Hinzufügen“ im Startbildschirm oder in den WhatsApp-Einstellungen, um Yamikaze zu öffnen</string>
     <string name="feat_message_bomber_title">Nachrichtenbomber</string>
     <string name="feat_message_bomber_desc">Senden Sie eine kurze, verzögerte Nachrichtenfolge aus einem WhatsApp-Chat heraus</string>
     <string name="feat_anti_edit_messages_title">Bearbeitungsverlauf anzeigen</string>
@@ -440,7 +440,7 @@
     <string name="waex_ui_github_rate_limited_desc" formatted="false">GitHub-API-Limit erreicht. Zum Aktualisieren nach unten wischen oder in einigen Minuten erneut versuchen.</string>
     <string name="waex_ui_native_igstatus" formatted="false">Natives IGStatus</string>
     <string name="waex_ui_network_timeout_message" formatted="false">Die Anfrage hat zu lange gedauert. Überprüfe deine Verbindung und versuche es erneut.</string>
-    <string name="waex_ui_network_unreachable_message" formatted="false">WAEX konnte den Dienst nicht erreichen. Überprüfe deine Verbindung und versuche es erneut.</string>
+    <string name="waex_ui_network_unreachable_message" formatted="false">Yamikaze konnte den Dienst nicht erreichen. Überprüfe deine Verbindung und versuche es erneut.</string>
     <string name="waex_ui_show_as_deleted" formatted="false">Als gelöschte Nachricht anzeigen</string>
     <string name="waex_ui_show_as_deleted_desc" formatted="false">Gelöschte Nachrichten im nativen WhatsApp-Design für gelöschte Nachrichten anzeigen</string>
 </resources>

@@ -1,3 +1,4 @@
+ // Modified for Yamikaze
 package com.waenhancer.ui.screens.settings
 
 import com.waenhancer.utils.UiText
@@ -91,7 +92,6 @@ import androidx.compose.ui.unit.sp
 import com.waenhancer.app.BuildConfig
 import com.waenhancer.app.R
 import com.waenhancer.config.PreferenceStores
-import com.waenhancer.licensing.LicenseManager
 import com.waenhancer.ui.components.WaexTopBar
 import com.waenhancer.ui.components.NetworkErrorCenter
 import com.waenhancer.ui.designsystem.WaexIcons
@@ -114,9 +114,9 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import java.text.DateFormat
 
-private const val PROJECT_URL = "https://github.com/WaEnhancerX/WaEnhancerX"
-private const val STARGAZERS_DATA_URL = "https://waex.mubashar.dev/api/stargazers"
-private const val GITHUB_PROFILE_API_URL = "https://waex.mubashar.dev/api/v1/github/users"
+private const val PROJECT_URL = "https://github.com/yadavnikhil03/Yamikaze"
+private const val STARGAZERS_DATA_URL = "https://api.github.com/repos/yadavnikhil03/Yamikaze/stargazers?per_page=100"
+private const val GITHUB_PROFILE_API_URL = "https://api.github.com/users"
 
 private data class GitHubStargazer(
     val login: String,
@@ -167,7 +167,7 @@ fun StargazersScreen() {
     var isLoadingProfile by remember { mutableStateOf(false) }
     var profileError by remember { mutableStateOf<String?>(null) }
     var showSupportSheet by remember { mutableStateOf(false) }
-    val currentUserGithubLogin = remember(context) { activeProGithubLogin(context) }
+    val currentUserGithubLogin = ""
     var currentUserProfile by remember { mutableStateOf<StargazerProfile?>(null) }
     var isSearchVisible by remember { mutableStateOf(false) }
     var searchQuery by remember { mutableStateOf("") }
@@ -482,7 +482,7 @@ fun StargazersScreen() {
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
                         Text(
-                            text = UiText.get(R.string.waex_ui_be_the_first_supporter_featured_here_b, "Be the first supporter featured here by starring WaEnhancerX on GitHub."),
+                            text = UiText.get(R.string.waex_ui_be_the_first_supporter_featured_here_b, "Be the first supporter featured here by starring Yamikaze on GitHub."),
                             style = typography.bodyLg,
                             color = colors.onSurfaceVariant,
                             textAlign = TextAlign.Center
@@ -744,7 +744,7 @@ fun StargazersScreen() {
                 if (isCurrentUserStargazer) {
                     Spacer(Modifier.height(14.dp))
                     Text(
-                        text = UiText.get(R.string.waex_ui_thank_you_for_being_a_pro_subscriber_a, "Thank you for being a Pro subscriber and a WaEnhancerX stargazer!"),
+                        text = UiText.get(R.string.waex_ui_thank_you_for_being_a_pro_subscriber_a, "Thank you for supporting and starring Yamikaze!"),
                         style = typography.bodyLg,
                         fontWeight = FontWeight.SemiBold,
                         color = colors.primary
@@ -851,7 +851,7 @@ fun StargazersScreen() {
                 )
                 Spacer(Modifier.height(10.dp))
                 Text(
-                    text = UiText.get(R.string.waex_ui_star_waenhancerx_on_github_and_your_pr, "Star WaEnhancerX on GitHub and your profile can join this supporters list. It’s free, takes only a moment, and helps more people discover the project. New stars may take a little while to appear."),
+                    text = UiText.get(R.string.waex_ui_star_waenhancerx_on_github_and_your_pr, "Star Yamikaze on GitHub and your profile can join this supporters list. It’s free, takes only a moment, and helps more people discover the project. New stars may take a little while to appear."),
                     style = typography.bodyMd,
                     color = colors.onSurfaceVariant,
                     textAlign = TextAlign.Center
@@ -959,7 +959,8 @@ private fun loadStargazers(context: Context, forceRefresh: Boolean = false): Res
     try {
         val request = Request.Builder()
             .url(STARGAZERS_DATA_URL)
-            .header("User-Agent", "WaEnhancerX-App")
+            .header("User-Agent", "Yamikaze-App")
+            .header("Accept", "application/vnd.github.star+json")
             .header("Cache-Control", "no-cache, no-store")
             .build()
         val json = OkHttpClient().newCall(request).execute().use { response ->
@@ -987,40 +988,25 @@ private fun sortStargazers(context: Context, rawList: List<GitHubStargazer>): Li
     if (rawList.isEmpty()) return rawList
 
     val devGh = BuildConfig.DEV_GH.trim()
-    val isPro = "ACTIVE".equals(LicenseManager.getProStatus(context), ignoreCase = true)
-    val userPrefs = LicenseManager.getSharedPreferences(context)
-    val userGh = if (isPro) {
-        val gh = userPrefs.getString("gh_username", "")?.trim().orEmpty()
-        if (gh.isNotBlank() && !gh.equals("null", ignoreCase = true)) gh else ""
-    } else ""
-
     val devStargazer = if (devGh.isNotEmpty()) {
         rawList.firstOrNull { it.login.equals(devGh, ignoreCase = true) }
-    } else null
-
-    val userStargazer = if (userGh.isNotEmpty() && !userGh.equals(devGh, ignoreCase = true)) {
-        rawList.firstOrNull { it.login.equals(userGh, ignoreCase = true) }
     } else null
 
     val result = ArrayList<GitHubStargazer>(rawList.size)
     if (devStargazer != null) {
         result.add(devStargazer)
     }
-    if (userStargazer != null) {
-        result.add(userStargazer)
-    }
 
     val remaining = rawList.filter { item ->
         val isDev = devStargazer != null && item.login.equals(devStargazer.login, ignoreCase = true)
-        val isUser = userStargazer != null && item.login.equals(userStargazer.login, ignoreCase = true)
-        !isDev && !isUser
+        !isDev
     }
 
     val contributorUsers = remaining.filter {
-        "contributor".equals(it.badge, ignoreCase = true) || "pro".equals(it.badge, ignoreCase = true)
+        "contributor".equals(it.badge, ignoreCase = true)
     }
     val regularUsers = remaining.filter {
-        !"contributor".equals(it.badge, ignoreCase = true) && !"pro".equals(it.badge, ignoreCase = true)
+        !"contributor".equals(it.badge, ignoreCase = true)
     }
 
     result.addAll(contributorUsers)
@@ -1029,34 +1015,25 @@ private fun sortStargazers(context: Context, rawList: List<GitHubStargazer>): Li
     return result
 }
 
-private fun activeProGithubLogin(context: Context): String {
-    if (!"ACTIVE".equals(LicenseManager.getProStatus(context), ignoreCase = true)) return ""
-    return LicenseManager.getSharedPreferences(context)
-        .getString("gh_username", "")
-        ?.trim()
-        .orEmpty()
-        .takeUnless { it.equals("null", ignoreCase = true) }
-        .orEmpty()
-}
-
 private fun parseStargazers(json: String): StargazersSnapshot {
     val trimmedJson = json.trim()
     val root = if (trimmedJson.startsWith("{")) JSONObject(trimmedJson) else null
     val array = root?.optJSONArray("stargazers") ?: JSONArray(trimmedJson)
     val users = buildList {
         for (index in 0 until array.length()) {
-            val item = array.getJSONObject(index)
-            val login = item.optString("login")
-            val badge = if (item.has("badge") && !item.isNull("badge")) {
-                item.optString("badge").takeIf { it.isNotBlank() }
+            val rawItem = array.getJSONObject(index)
+            val userObj = rawItem.optJSONObject("user") ?: rawItem
+            val login = userObj.optString("login")
+            val badge = if (rawItem.has("badge") && !rawItem.isNull("badge")) {
+                rawItem.optString("badge").takeIf { it.isNotBlank() }
             } else null
             if (login.isNotBlank()) {
                 add(
                     GitHubStargazer(
                         login = login,
-                        avatarUrl = item.optString("avatar_url"),
-                        profileUrl = item.optString("html_url", "https://github.com/$login"),
-                        starredAt = item.optString("starred_at"),
+                        avatarUrl = userObj.optString("avatar_url"),
+                        profileUrl = userObj.optString("html_url", "https://github.com/$login"),
+                        starredAt = rawItem.optString("starred_at"),
                         badge = badge
                     )
                 )
@@ -1083,7 +1060,7 @@ private suspend fun loadStargazerProfile(
 
         val request = Request.Builder()
             .url("$GITHUB_PROFILE_API_URL/$login")
-            .header("User-Agent", "WaEnhancerX-App")
+            .header("User-Agent", "Yamikaze-App")
             .build()
         val json = OkHttpClient().newCall(request).execute().use { response ->
             if (!response.isSuccessful) error("Profile endpoint returned ${response.code}")

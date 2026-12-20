@@ -16,17 +16,17 @@ def check(cond, msg):
         failures.append(msg)
 
 
-REPO = "https://github.com/Xposed-Modules-Repo/com.waenhancer/releases/download"
+REPO = "https://github.com/yadavnikhil03/Yamikaze/releases/download"
 
 
 def release(tag, version, digest="a" * 64, draft=False, url=None):
     return {
         "tag_name": tag, "draft": draft, "published_at": "2026-01-01T00:00:00Z",
-        "html_url": f"https://github.com/Xposed-Modules-Repo/com.waenhancer/releases/tag/{tag}",
+        "html_url": f"https://github.com/yadavnikhil03/Yamikaze/releases/tag/{tag}",
         "body": "[Fixes]\n- x",
         "assets": [{
-            "name": f"WaEnhancerX-v{version}_release.apk",
-            "browser_download_url": url or f"{REPO}/{tag}/WaEnhancerX-v{version}_release.apk",
+            "name": f"Yamikaze-v{version}_release.apk",
+            "browser_download_url": url or f"{REPO}/{tag}/Yamikaze-v{version}_release.apk",
             "size": 10, "digest": f"sha256:{digest}" if digest else None,
         }],
     }

@@ -27,7 +27,6 @@ data class CustomEmojiPack(
 
 object CustomEmojiManager {
 
-    private const val API_URL = "https://waex.mubashar.dev/api/emojis"
     private const val CUSTOM_EMOJIS_DIR = "custom_emojis"
 
     private val httpClient: OkHttpClient by lazy {
@@ -76,26 +75,7 @@ object CustomEmojiManager {
     }
 
     suspend fun fetchCloudEmojis(): Result<List<CustomEmojiPack>> = withContext(Dispatchers.IO) {
-        try {
-            val request = Request.Builder()
-                .url(API_URL)
-                .header("User-Agent", "WAEX-Android")
-                .build()
-
-            httpClient.newCall(request).execute().use { response ->
-                if (!response.isSuccessful) {
-                    return@withContext Result.failure(IOException("HTTP ${response.code}"))
-                }
-                val body = response.body?.string() ?: return@withContext Result.failure(IOException("Empty response"))
-                val json = JSONObject(body)
-                // A corrupt entry must not hide the valid packs that follow it.
-                Result.success(EmojiCloudCatalog.parse(json).map { entry ->
-                    CustomEmojiPack(entry.filename, entry.size, entry.downloadUrl, entry.previewUrl)
-                })
-            }
-        } catch (e: Exception) {
-            Result.failure(e)
-        }
+        Result.failure(UnsupportedOperationException("Custom emoji cloud catalog is disabled in Yamikaze"))
     }
 
     suspend fun downloadEmoji(
@@ -113,7 +93,7 @@ object CustomEmojiManager {
             }
             val request = Request.Builder()
                 .url(pack.downloadUrl)
-                .header("User-Agent", "WAEX-Android")
+                .header("User-Agent", "Yamikaze-Android")
                 .build()
 
             httpClient.newCall(request).execute().use { response ->

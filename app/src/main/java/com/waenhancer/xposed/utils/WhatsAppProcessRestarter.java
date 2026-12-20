@@ -18,7 +18,7 @@ public final class WhatsAppProcessRestarter {
             Bundle response = HookProviderIpc.call(activity,
                     "restart_target", packageName, request);
             if (response == null || !response.getBoolean("accepted", false)) {
-                throw new IllegalStateException("WAEX manager rejected restart request");
+                throw new IllegalStateException("Yamikaze manager rejected restart request");
             }
         } catch (Throwable throwable) {
             XposedBridge.log("[WAEX] WhatsApp external restart request failed: "

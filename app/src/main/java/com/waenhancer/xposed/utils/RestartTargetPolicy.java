@@ -1,3 +1,4 @@
+ // Modified for Yamikaze
 package com.waenhancer.xposed.utils;
 
 import java.util.Set;
@@ -19,6 +20,8 @@ final class RestartTargetPolicy {
     static boolean isSupportedTarget(String packageName, Set<String> declaredScope) {
         if (packageName == null || packageName.length() > 223
                 || !PACKAGE_NAME.matcher(packageName).matches()
+                || packageName.equals("com.yamikaze")
+                || packageName.startsWith("com.yamikaze.")
                 || packageName.equals("com.waenhancer")
                 || packageName.startsWith("com.waenhancer.")) return false;
         return packageName.equals("com.whatsapp")

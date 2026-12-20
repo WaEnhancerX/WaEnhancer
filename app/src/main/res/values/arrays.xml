@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Modified for Yamikaze ( ) -->
 <resources>
     <!-- Supported WhatsApp Packages & Clones (Used by LSPosed & WhatsAppPackageDetector) -->
     <string-array name="xposed_scope">
         <!-- Self / Module App (Required for LSPosed to hook ModuleStatus sentinel & detect activation) -->
-        <item>com.waenhancer</item>
+        <item>com.yamikaze</item>
 
         <!-- Official WhatsApp & WhatsApp Business -->
         <item>com.whatsapp</item>

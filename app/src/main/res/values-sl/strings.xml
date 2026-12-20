@@ -1,27 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Wa Enhancer X</string>
+    <string name="app_name">Yamikaze</string>
     <string name="xposed_description">Modularno ogrodje za izboljšave za WhatsApp in WhatsApp Business.</string>
     <string name="about_title">O programu in zahvale</string>
-    <string name="maintainer">mubashardev</string>
-    <string name="developer">Razvil Mubashar Dev</string>
+    <string name="maintainer">Nikhil Yadav (@yadavnikhil03)</string>
+    <string name="developer">Razvil yadavnikhil03 (fork of WaEnhancerX by Mubashar Dev)</string>
     <string name="about_section_title">O programu</string>
-    <string name="about_info">WaEnhancer X je napreden modul Xposed, ki ga je zasnoval in razvil Mubashar Dev, ki izboljša izkušnjo z WhatsAppom z najsodobnejšimi funkcijami za zaščito zasebnosti, estetskim prilagajanjem in zmogljivimi orodji.</string>
+    <string name="about_info">Yamikaze je napreden modul Xposed, ki ga je zasnoval in razvil yadavnikhil03 (fork of WaEnhancerX by Mubashar Dev), ki izboljša izkušnjo z WhatsAppom z najsodobnejšimi funkcijami za zaščito zasebnosti, estetskim prilagajanjem in zmogljivimi orodji.</string>
     <string name="installation">Namestitev</string>
-    <string name="installation_desc">1. Preveri, ali je tvoja naprava rootana.\n2. Na napravo namesti Xposed ogrodje.\n3. Prenesi WaEnhancer X iz razdelka »Actions«.\n4. Namesti APK datoteko WaEnhancer X.\n5. Vklopi modul WaEnhancer X v aplikaciji Xposed Installer.</string>
+    <string name="installation_desc">1. Preveri, ali je tvoja naprava rootana.\n2. Na napravo namesti Xposed ogrodje.\n3. Prenesi Yamikaze iz razdelka »Actions«.\n4. Namesti APK datoteko Yamikaze.\n5. Vklopi modul Yamikaze v aplikaciji Xposed Installer.</string>
     <string name="community">Skupnost</string>
     <string name="go_to_telegram">Telegram kanal</string>
     <string name="go_to_github">GitHub težave</string>
     <string name="contributors">Sodelavci</string>
     <string name="contributor">Sodelavec</string>
     <string name="stargazers_title">Naši podporniki</string>
-    <string name="stargazers_thank_you">Hvala za podporo za WaEnhancer X</string>
+    <string name="stargazers_thank_you">Hvala za podporo za Yamikaze</string>
     <string name="stargazers_message">Vsaka zvezdica pomaga več ljudem odkriti projekt. Ta stena je namenjena vsem, ki so izkazali svojo podporo.</string>
     <string name="stargazers_last_updated">Nazadnje posodobljeno: %1$s</string>
     <string name="support">Podpora</string>
-    <string name="support_desc">Če naletiš na kakršne koli težave ali imaš vprašanja o WaEnhancer X, obišči Telegram.</string>
+    <string name="support_desc">Če naletiš na kakršne koli težave ali imaš vprašanja o Yamikaze, obišči Telegram.</string>
     <string name="license">Licenca</string>
-    <string name="license_desc">Ta projekt je licenciran pod licenco Apache 2.0 – podrobnosti najdeš v datoteki LICENSE.\n\nWaEnhancer X je neodvisno razvil Mubashar Dev. Ni povezan z družbama WhatsApp Inc. ali Meta Platforms, Inc., niti ju ne podpira ali je z njima kakorkoli povezan. Ta projekt je na voljo »tak, kot je«, za raziskovalne in izobraževalne namene. Uporabljaj ga na lastno odgovornost. Zloraba tega orodja lahko privede do pravnih posledic.</string>
+    <string name="license_desc">Ta projekt je licenciran pod licenco Apache 2.0 – podrobnosti najdeš v datoteki LICENSE.\n\nYamikaze je neodvisno razvil yadavnikhil03 (fork of WaEnhancerX by Mubashar Dev). Ni povezan z družbama WhatsApp Inc. ali Meta Platforms, Inc., niti ju ne podpira ali je z njima kakorkoli povezan. Ta projekt je na voljo »tak, kot je«, za raziskovalne in izobraževalne namene. Uporabljaj ga na lastno odgovornost. Zloraba tega orodja lahko privede do pravnih posledic.</string>
     <string name="show_message_device_source">Prikaži vir naprave, s katere je bilo poslano sporočilo</string>
     <string name="show_message_device_source_sum">Prikazovanje, ali je bilo sporočilo poslano s primarne naprave ali s povezane naprave</string>
     <string name="message_sent_via_phone">To sporočilo je bilo poslano prek telefona</string>
@@ -34,7 +34,7 @@
     <string name="nav_search">Iskanje</string>
     <string name="module_settings_title">Nastavitve modula</string>
     <string name="app_theme_title">Tema aplikacije</string>
-    <string name="app_theme_desc">Izberi videz WAEX-a</string>
+    <string name="app_theme_desc">Izberi videz Yamikaze-a</string>
     <string name="choose_app_theme">Izberi temo aplikacije</string>
     <string name="theme_follow_system">Sledi sistemu</string>
     <string name="theme_light">Svetla</string>
@@ -62,7 +62,7 @@
     <string name="filter_all">Vse</string>
     <string name="requires_pro">Zahteva Pro</string>
     <string name="pro_feature_tag">Pro</string>
-    <string name="dashboard_title">WaEnhancerX</string>
+    <string name="dashboard_title">Yamikaze</string>
     <string name="module_active">Modul je aktiven</string>
     <string name="module_inactive">Modul je neaktiven</string>
     <string name="module_active_version">Modul je aktiven • v%s</string>
@@ -155,8 +155,8 @@
     <string name="feat_show_dndmode_desc">Prikazovanje gumba za način Ne moti na orodni vrstici v začetnem pogledu</string>
     <string name="feat_restartbutton_title">Omogoči gumb za ponovni zagon</string>
     <string name="feat_restartbutton_desc">Dodajanje gumba na v začetnem pogledu za ponovni zagon aplikacije</string>
-    <string name="feat_open_wae_title">Omogoči gumb WAEX</string>
-    <string name="feat_open_wae_desc">Dodajanje gumba v začetnem pogledu ali v nastavitvah WhatsAppa za odpiranje Wa Enhancer-ja X</string>
+    <string name="feat_open_wae_title">Omogoči gumb Yamikaze</string>
+    <string name="feat_open_wae_desc">Dodajanje gumba v začetnem pogledu ali v nastavitvah WhatsAppa za odpiranje Yamikaze-ja X</string>
     <string name="feat_message_bomber_title">Bombardiranje s sporočili</string>
     <string name="feat_message_bomber_desc">Pošiljanje kratkega, časovno zamaknjenega zaporedja sporočil znotraj klepeta v WhatsAppu</string>
     <string name="feat_anti_edit_messages_title">Prikaži zgodovino urejenih sporočil</string>
@@ -335,7 +335,7 @@
     <string name="diag_hma_sheet_desc">Pregled pravil izolacije Hide My Applist, ki vplivajo na ciljne pakete in vidnost modulov.</string>
     <string name="diag_btn_fix">Popravek</string>
     <string name="diag_hma_fix_title">Popravek izolacije aplikacij</string>
-    <string name="diag_hma_fix_message">S tem se bo posodobila konfiguracija Hide My Applist, da se odstranijo pravila blokiranja modulov in prednastavitve iz %1$s, kar bo omogočilo pravilno delovanje WaEnhancerX-ja.</string>
+    <string name="diag_hma_fix_message">S tem se bo posodobila konfiguracija Hide My Applist, da se odstranijo pravila blokiranja modulov in prednastavitve iz %1$s, kar bo omogočilo pravilno delovanje Yamikaze-ja.</string>
     <string name="diag_hma_fix_success">Pravila izolacije aplikacij so bila uspešno posodobljena</string>
     <string name="diag_hma_fix_failed">Posodobitev konfiguracije HMA ni uspela</string>
     <string name="diag_label_android">Android</string>
@@ -441,7 +441,7 @@
     <string name="waex_ui_github_rate_limited_desc" formatted="false">Dosežena je omejitev API-ja GitHub. Povlecite za osvežitev ali poskusite znova čez nekaj minut.</string>
     <string name="waex_ui_native_igstatus" formatted="false">Izvorni IGStatus</string>
     <string name="waex_ui_network_timeout_message" formatted="false">Zahtevek je trajal predolgo. Preverite povezavo in poskusite znova.</string>
-    <string name="waex_ui_network_unreachable_message" formatted="false">WAEX ni mogel doseči storitve. Preverite povezavo in poskusite znova.</string>
+    <string name="waex_ui_network_unreachable_message" formatted="false">Yamikaze ni mogel doseči storitve. Preverite povezavo in poskusite znova.</string>
     <string name="waex_ui_show_as_deleted" formatted="false">Prikaži kot izbrisano sporočilo</string>
     <string name="waex_ui_show_as_deleted_desc" formatted="false">Prikaz izbrisanih sporočil z izvorno postavitvijo WhatsApp za izbrisana sporočila</string>
 
@@ -544,7 +544,7 @@
     <string name="report_issue_step_create">Ustvarjanje tvoje prijave</string>
     <string name="report_issue_done">Prijava je ustvarjena!</string>
     <string name="report_issue_done_desc">O napredku te bomo obveščali v Telegramu.</string>
-    <string name="report_issue_logs_failed">Dnevnikov aplikacije %1$s ni bilo mogoče prebrati, zato ni bilo nič poslano. Preveri, ali ima WAEX dostop root in ali se je aplikacija %1$s že vsaj enkrat odprla, nato poskusi znova.</string>
+    <string name="report_issue_logs_failed">Dnevnikov aplikacije %1$s ni bilo mogoče prebrati, zato ni bilo nič poslano. Preveri, ali ima Yamikaze dostop root in ali se je aplikacija %1$s že vsaj enkrat odprla, nato poskusi znova.</string>
     <string name="report_issue_unconfirmed">Ni bilo mogoče potrditi, da je bilo poročilo poslano. Najprej preveri »Moje prijave«. Če ga tam ni, poskusi znova.</string>
     <string name="report_issue_rejected">Strežnik ni mogel sprejeti tvojega poročila, zato ni bilo nič poslano. Poskusi znova čez nekaj trenutkov.</string>
     <string name="report_issue_title_preview">Prikazano bo kot: %1$s</string>

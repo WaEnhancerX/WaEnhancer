@@ -1,3 +1,4 @@
+ // Modified for Yamikaze
 package com.waenhancer.utils
 
 import com.waenhancer.app.R
@@ -82,7 +83,7 @@ internal fun hasCurrentInjection(
 
 object WhatsAppPackageDetector {
 
-    private const val MODULE_PACKAGE = "com.waenhancer"
+    private const val MODULE_PACKAGE = "com.yamikaze"
 
     /** Declared targets are available before Application/Context initialization. */
     @JvmStatic
@@ -116,8 +117,8 @@ object WhatsAppPackageDetector {
 
         // 2. Broadcast to WAEX process
         try {
-            val intent = Intent("com.waenhancer.ACTION_TARGET_APP_ACTIVE").apply {
-                setPackage("com.waenhancer")
+            val intent = Intent("com.yamikaze.ACTION_TARGET_APP_ACTIVE").apply {
+                setPackage(MODULE_PACKAGE)
                 putExtra("PACKAGE", packageName)
                 putExtra("TIMESTAMP", System.currentTimeMillis())
             }
@@ -168,7 +169,7 @@ object WhatsAppPackageDetector {
         // reopen either app to refresh the card.
         if (accepted) {
             try {
-                context.sendBroadcast(Intent("com.waenhancer.ACTION_TARGET_APP_ACTIVE").apply {
+                context.sendBroadcast(Intent("com.yamikaze.ACTION_TARGET_APP_ACTIVE").apply {
                     setPackage(MODULE_PACKAGE)
                     putExtra("PACKAGE", packageName)
                     putExtra("TIMESTAMP", System.currentTimeMillis())

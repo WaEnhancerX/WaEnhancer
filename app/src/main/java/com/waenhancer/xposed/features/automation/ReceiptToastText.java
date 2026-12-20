@@ -1,3 +1,4 @@
+ // Modified for Yamikaze
 package com.waenhancer.xposed.features.automation;
 
 import android.content.Context;
@@ -18,7 +19,7 @@ final class ReceiptToastText {
     synchronized String format(ReceiptObservationPolicy.Kind kind, String name) {
         String contact = name == null || name.isEmpty() ? "A contact" : name;
         try {
-            if (module == null) module = host.createPackageContext("com.waenhancer", 0);
+            if (module == null) module = host.createPackageContext("com.yamikaze", 0);
             Configuration desired = host.getResources().getConfiguration();
             if (localized == null || !desired.equals(configuration)) {
                 Configuration next = new Configuration(desired);
@@ -28,9 +29,9 @@ final class ReceiptToastText {
             }
             int resource = kind == ReceiptObservationPolicy.Kind.STATUS
                     ? R.string.receipt_observed_status : R.string.receipt_observed_message;
-            String expected = "com.waenhancer:string/" + (kind == ReceiptObservationPolicy.Kind.STATUS
+            String expected = "com.yamikaze:string/" + (kind == ReceiptObservationPolicy.Kind.STATUS
                     ? "receipt_observed_status" : "receipt_observed_message");
-            boolean moduleContext = "com.waenhancer".equals(localized.getPackageName());
+            boolean moduleContext = "com.yamikaze".equals(localized.getPackageName());
             String actual = localized.getResources().getResourceName(resource);
             if (moduleContext && expected.equals(actual)) return localized.getString(resource, contact);
         } catch (PackageManager.NameNotFoundException | Resources.NotFoundException | SecurityException unavailable) {

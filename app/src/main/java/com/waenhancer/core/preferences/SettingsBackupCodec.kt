@@ -388,8 +388,8 @@ object SettingsBackupCodec {
         return DataInputStream(BufferedInputStream(bytes.inputStream())).use { source ->
             val actualMagic = ByteArray(magic.size)
             source.readFully(actualMagic)
-            require(actualMagic.contentEquals(magic)) { "Not a WAEX settings file" }
-            require(source.readInt() == VERSION) { "Unsupported WAEX settings version" }
+            require(actualMagic.contentEquals(magic)) { "Not a Yamikaze settings file" }
+            require(source.readInt() == VERSION) { "Unsupported Yamikaze settings version" }
             source.readLong() // creation time
             val count = source.readInt()
             require(count in 0..MAX_ENTRIES) { "Invalid settings record count" }
@@ -448,7 +448,7 @@ object SettingsBackupCodec {
             require(parser.nextClean() == '\u0000') { "Unexpected data after backup JSON" }
             value
         } catch (e: JSONException) {
-            throw IllegalArgumentException("Backup is neither a valid WAEX binary nor a valid JSON backup file", e)
+            throw IllegalArgumentException("Backup is neither a valid Yamikaze binary nor a valid JSON backup file", e)
         }
 
         val legacy = !root.has("schemaVersion")

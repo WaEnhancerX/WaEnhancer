@@ -47,7 +47,7 @@ public final class FeatureLoadingNotifier {
                 if (!manager.areNotificationsEnabled()) return false;
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                     NotificationChannel channel = new NotificationChannel(CHANNEL_ID,
-                            UiText.get(R.string.waex_ui_feature_loading_channel, "WAEX feature loading"),
+                            UiText.get(R.string.waex_ui_feature_loading_channel, "Yamikaze feature loading"),
                             NotificationManager.IMPORTANCE_LOW);
                     channel.setSound(null, null);
                     channel.enableVibration(false);
@@ -117,7 +117,7 @@ public final class FeatureLoadingNotifier {
                     "Preparing features after an update… %1$d/%2$d", loaded, total);
             NotificationCompat.Builder builder = new NotificationCompat.Builder(target, CHANNEL_ID)
                     .setSmallIcon(smallIcon(target))
-                    .setContentTitle(UiText.get(R.string.waex_ui_feature_loading_title, "WaEnhancer X"))
+                    .setContentTitle(UiText.get(R.string.waex_ui_feature_loading_title, "Yamikaze"))
                     .setContentText(text)
                     .setProgress(total, loaded, false)
                     .setOngoing(true)

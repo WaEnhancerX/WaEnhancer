@@ -1,8 +1,13 @@
-package com.waenhancer.ui.navigation
+ package com.waenhancer.ui.navigation
 
+import com.waenhancer.ui.components.YamikazeMotion
+import com.waenhancer.ui.components.YamikazeRippleBackdrop
+import com.waenhancer.ui.components.neumorphicInset
+import com.waenhancer.ui.components.neumorphicRaised
+import com.waenhancer.ui.components.yamikazePressable
 import com.waenhancer.utils.UiText
+import androidx.compose.foundation.interaction.MutableInteractionSource
 
-import com.waenhancer.licensing.LicenseManager
 import androidx.activity.compose.BackHandler
 
 import androidx.compose.animation.animateColorAsState
@@ -13,12 +18,16 @@ import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.Spring
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -64,7 +73,6 @@ import androidx.core.graphics.drawable.toBitmap
 import com.waenhancer.app.BuildConfig
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
@@ -85,9 +93,6 @@ import com.waenhancer.utils.LsposedScopeReader
 import com.waenhancer.utils.SystemDiagnosticsReader
 import com.waenhancer.utils.TargetAppManager
 import com.waenhancer.ui.screens.dashboard.ReportIssueScreen
-import com.waenhancer.ui.screens.dashboard.ReportedIssuesScreen
-import com.waenhancer.licensing.report.ReportLogin
-import com.waenhancer.ui.screens.dashboard.TelegramLoginSheet
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.BugReport
 import kotlinx.coroutines.Dispatchers
@@ -104,17 +109,13 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.waenhancer.ui.components.ReleaseKindChip
-import com.waenhancer.ui.components.LicenseActivationModal
 import com.waenhancer.ui.designsystem.WaexIcons
 import com.waenhancer.ui.designsystem.WaexTheme
 import com.waenhancer.ui.screens.audio.AudioTranscriptionScreen
 import com.waenhancer.ui.screens.automation.AutomationTaskerScreen
 import com.waenhancer.ui.screens.conversation.ConversationEnhancementsScreen
-import com.waenhancer.ui.screens.conversation.CustomEmojisScreen
 import com.waenhancer.ui.screens.dashboard.MainDashboardScreen
 import com.waenhancer.ui.screens.dashboard.InjectedHooksScreen
-import com.waenhancer.ui.screens.license.LicenseActivationScreen
-import com.waenhancer.ui.screens.license.ManageDevicesScreen
 import com.waenhancer.ui.screens.media.MediaStatusHubScreen
 import com.waenhancer.ui.screens.privacy.GlobalPrivacySettingsScreen
 import com.waenhancer.ui.screens.privacy.PerContactPrivacyListScreen
@@ -131,7 +132,6 @@ import com.waenhancer.ui.screens.settings.GetVersionScreen
 import com.waenhancer.ui.screens.settings.InstallFromStorageScreen
 import com.waenhancer.ui.screens.settings.TargetPrefsBackupScreen
 import com.waenhancer.ui.screens.settings.SupportedVersionsScreen
-import com.waenhancer.ui.screens.settings.BootloaderSpooferScreen
 import android.app.Activity
 import android.content.Context
 import android.widget.Toast
@@ -189,16 +189,8 @@ class WaexNavController(initialScreen: Screen = Screen.MainDashboard) {
             navigateTo(Screen.SystemHealth)
             return
         }
-        if (preferenceKey == "bootloader_spoofer") {
-            navigateTo(Screen.BootloaderSpoofer)
-            return
-        }
         if (preferenceKey == "supported_versions" || preferenceKey == "bypass_version_check") {
             navigateTo(Screen.SupportedVersions)
-            return
-        }
-        if (preferenceKey == "license_verification" || preferenceKey == "pro_features_unlock") {
-            navigateTo(Screen.LicenseActivation)
             return
         }
         if (preferenceKey == "filter_items" || preferenceKey == "custom_filters") {
@@ -207,10 +199,6 @@ class WaexNavController(initialScreen: Screen = Screen.MainDashboard) {
         }
         if (preferenceKey == "custom_ab_props") {
             navigateTo(Screen.CustomAbProps)
-            return
-        }
-        if (preferenceKey == "custom_emojis" || preferenceKey == "custom_emoji_enabled" || preferenceKey == "disable_defemojis") {
-            navigateTo(Screen.CustomEmojis)
             return
         }
         val rootScreen = when (tabIndex) {
@@ -262,10 +250,6 @@ class WaexNavController(initialScreen: Screen = Screen.MainDashboard) {
 
 val LocalWaexNavController = staticCompositionLocalOf { WaexNavController() }
 
-val LocalIsPro = staticCompositionLocalOf { false }
-
-val LocalOnActivatePro = staticCompositionLocalOf<() -> Unit> { {} }
-
 val LocalWaexPreferenceManager = staticCompositionLocalOf<WaexPreferenceManager> {
     error("No WaexPreferenceManager provided")
 }
@@ -294,10 +278,7 @@ fun MainContainerScreen() {
 
     val context = LocalContext.current
     val preferenceManager = LocalWaexPreferenceManager.current
-    var licenseState by remember { mutableStateOf(if ("ACTIVE".equals(LicenseManager.getProStatus(context), ignoreCase = true)) "pro" else "free") }
-    val isPro = licenseState == "pro"
-    var showReportLoginSheet by remember { mutableStateOf(false) }
-    var activeModal by remember { mutableStateOf<String?>(null) } // "license" | "file-spoofer" | "message-bomber" | "status-splitter" | null
+    var activeModal by remember { mutableStateOf<String?>(null) }
     var activeNotice by remember { mutableStateOf<NoticeItem?>(null) }
 
     LaunchedEffect(Unit) {
@@ -307,11 +288,6 @@ fun MainContainerScreen() {
             NoticeRepository.markNoticeShown(context, notice)
         }
     }
-
-    CompositionLocalProvider(
-        LocalIsPro provides isPro,
-        LocalOnActivatePro provides { navController.navigateTo(Screen.LicenseActivation) }
-    ) {
 
     val contactPrivacyList = remember(preferenceManager) {
         mutableStateListOf<ContactPrivacy>().apply {
@@ -415,15 +391,14 @@ fun MainContainerScreen() {
     }
 
     val title = when (currentScreen) {
-        Screen.MainDashboard -> "WAEX"
+        Screen.MainDashboard -> "Yamikaze"
         Screen.SystemHealth -> stringResource(R.string.title_system_health)
-        Screen.BootloaderSpoofer -> stringResource(R.string.title_bootloader_spoofer)
         Screen.GlobalPrivacySettings -> stringResource(R.string.nav_controls)
         Screen.MediaStatusHub -> stringResource(R.string.nav_media)
         Screen.AutomationTasker -> stringResource(R.string.nav_automation)
         Screen.StylesSettings -> stringResource(R.string.nav_styles)
         Screen.PerContactPrivacyList -> stringResource(R.string.title_per_contact_privacy)
-        else -> "WAEX"
+        else -> "Yamikaze"
     }
 
     // Config Mode & Target App Selection
@@ -507,101 +482,70 @@ fun MainContainerScreen() {
                             .fillMaxSize()
                             .verticalScroll(rememberScrollState())
                     ) {
-                        // Header
                         Surface(
-                            color = colors.surfaceContainer,
+                            color = colors.surfaceContainerLow,
                             modifier = Modifier.fillMaxWidth()
                         ) {
-                            Column(
-                                modifier = Modifier
-                                    .statusBarsPadding()
-                                    .padding(horizontal = 18.dp, vertical = 18.dp)
-                            ) {
-                                Row(
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                            Box(modifier = Modifier.fillMaxWidth()) {
+                                YamikazeRippleBackdrop(
+                                    modifier = Modifier.matchParentSize()
+                                )
+                                Column(
+                                    modifier = Modifier
+                                        .statusBarsPadding()
+                                        .padding(horizontal = 18.dp, vertical = 18.dp)
                                 ) {
-                                    Image(
-                                        painter = painterResource(R.drawable.ic_app_logo),
-                                        contentDescription = "WaEnhancerX Logo",
-                                        modifier = Modifier
-                                            .size(42.dp)
-                                            .clip(RoundedCornerShape(10.dp))
-                                    )
-                                    Column(modifier = Modifier.weight(1f)) {
-                                        Text(
-                                            text = "WaEnhancerX",
-                                            style = typography.titleMd,
-                                            fontWeight = FontWeight.Bold,
-                                            color = colors.onSurface
+                                    Row(
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(12.dp)
+                                    ) {
+                                        Image(
+                                            painter = painterResource(R.drawable.ic_app_logo),
+                                            contentDescription = "Yamikaze Logo",
+                                            modifier = Modifier
+                                                .size(44.dp)
+                                                .clip(RoundedCornerShape(10.dp))
                                         )
-                                        Spacer(modifier = Modifier.height(4.dp))
-                                        Text(
-                                            text = "v${BuildConfig.VERSION_NAME}",
-                                            style = typography.bodySm,
-                                            color = colors.onSurfaceVariant,
-                                            maxLines = 1,
-                                            overflow = TextOverflow.Ellipsis
-                                        )
-                                        Spacer(modifier = Modifier.height(6.dp))
-                                        Row(
-                                            verticalAlignment = Alignment.CenterVertically,
-                                            horizontalArrangement = Arrangement.spacedBy(8.dp)
-                                        ) {
+                                        Column(modifier = Modifier.weight(1f)) {
+                                            Text(
+                                                text = "Yamikaze",
+                                                style = typography.titleMd,
+                                                fontWeight = FontWeight.Bold,
+                                                color = colors.onSurface
+                                            )
+                                            Spacer(modifier = Modifier.height(4.dp))
+                                            Text(
+                                                text = "v${BuildConfig.VERSION_NAME} | Nikhil Yadav",
+                                                style = typography.bodySm,
+                                                color = colors.onSurfaceVariant,
+                                                maxLines = 1,
+                                                overflow = TextOverflow.Ellipsis
+                                            )
+                                            Spacer(modifier = Modifier.height(6.dp))
                                             ReleaseKindChip(versionName = BuildConfig.VERSION_NAME)
-
-                                            // License Plan Chip inside Drawer Header
-                                            val chipBg = when (licenseState) {
-                                                "pro" -> colors.primaryContainer
-                                                "trial" -> colors.warningContainer
-                                                else -> colors.surfaceDim
-                                            }
-                                            val chipText = when (licenseState) {
-                                                "pro" -> colors.primary
-                                                "trial" -> colors.onWarningContainer
-                                                else -> colors.onSurfaceVariant
-                                            }
-                                            val chipLabel = when (licenseState) {
-                                                "pro" -> UiText.get(R.string.pro_feature_tag, "Pro")
-                                                "trial" -> UiText.get(R.string.waex_ui_trial, "Trial")
-                                                else -> UiText.get(R.string.waex_ui_free, "Free")
-                                            }
-
-                                            Box(
-                                                modifier = Modifier
-                                                    .clip(CircleShape)
-                                                    .background(chipBg)
-                                                    .border(1.dp, chipText.copy(alpha = 0.2f), CircleShape)
-                                                    .clickable {
-                                                        coroutineScope.launch { drawerState.close() }
-                                                        navController.navigateTo(Screen.LicenseActivation)
-                                                    }
-                                                    .padding(horizontal = 8.dp, vertical = 2.dp),
-                                                contentAlignment = Alignment.Center
-                                            ) {
-                                                Text(
-                                                    text = chipLabel,
-                                                    style = typography.labelSm,
-                                                    fontWeight = FontWeight.SemiBold,
-                                                    color = chipText,
-                                                    fontSize = 10.sp,
-                                                    maxLines = 1,
-                                                    softWrap = false
-                                                )
-                                            }
                                         }
                                     }
                                 }
                             }
                         }
 
-                        Spacer(modifier = Modifier.height(12.dp))
+                        HorizontalDivider(color = colors.outlineVariant.copy(alpha = 0.6f))
+                        Spacer(modifier = Modifier.height(10.dp))
+
+                        val drawerItemColors = NavigationDrawerItemDefaults.colors(
+                            selectedContainerColor = colors.primaryContainer,
+                            selectedIconColor = colors.primary,
+                            selectedTextColor = colors.onPrimaryContainer,
+                            unselectedIconColor = colors.primary,
+                            unselectedTextColor = colors.onSurface
+                        )
 
                         // Navigation Items moved from 3-dot menu
                         NavigationDrawerItem(
                             label = { Text(text = stringResource(R.string.stargazers_title), style = typography.bodyMd) },
-                            icon = { Icon(WaexIcons.Premium, contentDescription = null, tint = colors.primary, modifier = Modifier.size(20.dp)) },
+                            icon = { Icon(WaexIcons.Premium, contentDescription = null, modifier = Modifier.size(20.dp)) },
                             selected = currentScreen == Screen.Stargazers,
+                            colors = drawerItemColors,
                             onClick = {
                                 coroutineScope.launch { drawerState.close() }
                                 navController.navigateTo(Screen.Stargazers)
@@ -611,8 +555,9 @@ fun MainContainerScreen() {
 
                         NavigationDrawerItem(
                             label = { Text(text = stringResource(R.string.module_settings_title), style = typography.bodyMd) },
-                            icon = { Icon(WaexIcons.Settings, contentDescription = null, tint = colors.primary, modifier = Modifier.size(20.dp)) },
+                            icon = { Icon(WaexIcons.Settings, contentDescription = null, modifier = Modifier.size(20.dp)) },
                             selected = currentScreen == Screen.ModuleSettings,
+                            colors = drawerItemColors,
                             onClick = {
                                 coroutineScope.launch { drawerState.close() }
                                 navController.navigateTo(Screen.ModuleSettings)
@@ -622,8 +567,9 @@ fun MainContainerScreen() {
 
                         NavigationDrawerItem(
                             label = { Text(text = stringResource(R.string.title_supported_versions), style = typography.bodyMd) },
-                            icon = { Icon(WaexIcons.Layers, contentDescription = null, tint = colors.primary, modifier = Modifier.size(20.dp)) },
+                            icon = { Icon(WaexIcons.Layers, contentDescription = null, modifier = Modifier.size(20.dp)) },
                             selected = currentScreen == Screen.SupportedVersions,
+                            colors = drawerItemColors,
                             onClick = {
                                 coroutineScope.launch { drawerState.close() }
                                 navController.navigateTo(Screen.SupportedVersions)
@@ -632,28 +578,13 @@ fun MainContainerScreen() {
                         )
 
                         NavigationDrawerItem(
-                            label = { Text(text = stringResource(R.string.title_bootloader_spoofer), style = typography.bodyMd) },
-                            icon = { Icon(WaexIcons.Security, contentDescription = null, tint = colors.primary, modifier = Modifier.size(20.dp)) },
-                            selected = currentScreen == Screen.BootloaderSpoofer,
-                            onClick = {
-                                coroutineScope.launch { drawerState.close() }
-                                navController.navigateTo(Screen.BootloaderSpoofer)
-                            },
-                            modifier = Modifier.padding(NavigationDrawerItemDefaults.ItemPadding)
-                        )
-
-                        NavigationDrawerItem(
                             label = { Text(text = stringResource(R.string.report_issue_title), style = typography.bodyMd) },
-                            icon = { Icon(Icons.Rounded.BugReport, contentDescription = null, tint = colors.primary, modifier = Modifier.size(20.dp)) },
-                            selected = false,
+                            icon = { Icon(Icons.Rounded.BugReport, contentDescription = null, modifier = Modifier.size(20.dp)) },
+                            selected = currentScreen == Screen.ReportIssue,
+                            colors = drawerItemColors,
                             onClick = {
                                 coroutineScope.launch { drawerState.close() }
-                                // Issues are tied to the Telegram account, so a real login comes first.
-                                if (ReportLogin.isLoggedIn(context)) {
-                                    navController.navigateTo(Screen.ReportedIssues)
-                                } else {
-                                    showReportLoginSheet = true
-                                }
+                                navController.navigateTo(Screen.ReportIssue)
                             },
                             modifier = Modifier.padding(NavigationDrawerItemDefaults.ItemPadding)
                         )
@@ -665,8 +596,9 @@ fun MainContainerScreen() {
 
                         NavigationDrawerItem(
                             label = { Text(text = stringResource(R.string.about_title), style = typography.bodyMd) },
-                            icon = { Icon(WaexIcons.Info, contentDescription = null, tint = colors.primary, modifier = Modifier.size(20.dp)) },
+                            icon = { Icon(WaexIcons.Info, contentDescription = null, modifier = Modifier.size(20.dp)) },
                             selected = currentScreen == Screen.About,
+                            colors = drawerItemColors,
                             onClick = {
                                 coroutineScope.launch { drawerState.close() }
                                 navController.navigateTo(Screen.About)
@@ -677,22 +609,13 @@ fun MainContainerScreen() {
                 }
             }
         ) {
-        if (showReportLoginSheet) {
-            TelegramLoginSheet(
-                onLoggedIn = {
-                    showReportLoginSheet = false
-                    navController.navigateTo(Screen.ReportedIssues)
-                },
-                onDismiss = { showReportLoginSheet = false }
-            )
-        }
         Scaffold(
             topBar = {
                 if (showParentTopBar) {
                     Surface(
                         modifier = Modifier.fillMaxWidth(),
                         color = colors.background,
-                        tonalElevation = 2.dp
+                        tonalElevation = 0.dp
                     ) {
                         Column(
                             modifier = Modifier.statusBarsPadding()
@@ -700,91 +623,88 @@ fun MainContainerScreen() {
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .height(56.dp)
+                                .height(64.dp)
                                 .padding(horizontal = spacing.pageMargin),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
 
-                            if (!isRoot) {
-                                IconButton(
-                                    onClick = { navController.popBack() },
-                                    modifier = Modifier
-                                        .size(36.dp)
-                                        .clip(CircleShape)
-                                        .align(Alignment.CenterVertically)
-                                ) {
-                                    Icon(
-                                        imageVector = WaexIcons.Back,
-                                        contentDescription = UiText.get(R.string.action_back, "Back"),
-                                        tint = colors.onBackground,
-                                        modifier = Modifier.size(20.dp)
-                                    )
-                                }
-                                Spacer(modifier = Modifier.width(12.dp))
-                            } else {
-                                IconButton(
-                                    onClick = {
-                                        coroutineScope.launch { drawerState.open() }
-                                    },
-                                    modifier = Modifier
-                                        .size(36.dp)
-                                        .clip(CircleShape)
-                                        .align(Alignment.CenterVertically)
-                                ) {
-                                    Icon(
-                                        imageVector = WaexIcons.Menu,
-                                        contentDescription = stringResource(R.string.navigation_drawer_open),
-                                        tint = colors.onBackground,
-                                        modifier = Modifier.size(22.dp)
-                                    )
-                                }
-                                Spacer(modifier = Modifier.width(8.dp))
+                            Box(
+                                modifier = Modifier
+                                    .size(40.dp)
+                                    .neumorphicRaised(cornerRadius = 13.dp, elevation = 4.dp)
+                                    .clip(RoundedCornerShape(13.dp))
+                                    .yamikazePressable {
+                                        if (!isRoot) {
+                                            navController.popBack()
+                                        } else {
+                                            coroutineScope.launch { drawerState.open() }
+                                        }
+                                    }
+                                    .align(Alignment.CenterVertically),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Icon(
+                                    imageVector = if (!isRoot) WaexIcons.Back else WaexIcons.Menu,
+                                    contentDescription = if (!isRoot) UiText.get(R.string.action_back, "Back") else stringResource(R.string.navigation_drawer_open),
+                                    tint = colors.onBackground,
+                                    modifier = Modifier.size(19.dp)
+                                )
                             }
+                            Spacer(modifier = Modifier.width(12.dp))
 
-                            // Screen Title
                             Text(
                                 text = title,
                                 style = typography.headlineMd,
                                 fontWeight = FontWeight.Bold,
                                 color = colors.onBackground,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
                                 modifier = Modifier.align(Alignment.CenterVertically)
                             )
 
                             Spacer(modifier = Modifier.weight(1f))
 
-                            // Target App Indicator / Dropdown Switcher based on Config Mode
                             if (isRoot) {
                                 if (!isPerTargetApp) {
-                                    // Universal Mode: simply says "Universal", non-dropdown
-                                    Surface(
-                                        shape = RoundedCornerShape(8.dp),
-                                        color = colors.surfaceContainer,
-                                        modifier = Modifier.align(Alignment.CenterVertically)
+                                    Box(
+                                        modifier = Modifier
+                                            .neumorphicInset(cornerRadius = 12.dp, depth = 3.dp)
+                                            .padding(horizontal = 10.dp, vertical = 6.dp)
+                                            .align(Alignment.CenterVertically)
                                     ) {
-                                        Text(
-                                            text = stringResource(R.string.config_mode_universal),
-                                            style = typography.labelSm,
-                                            fontWeight = FontWeight.Medium,
-                                            color = colors.primary,
-                                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
-                                        )
+                                        Row(
+                                            verticalAlignment = Alignment.CenterVertically,
+                                            horizontalArrangement = Arrangement.spacedBy(5.dp)
+                                        ) {
+                                            Icon(
+                                                imageVector = WaexIcons.Layers,
+                                                contentDescription = null,
+                                                tint = colors.primary,
+                                                modifier = Modifier.size(14.dp)
+                                            )
+                                            Text(
+                                                text = stringResource(R.string.config_mode_universal),
+                                                style = typography.labelSm,
+                                                fontWeight = FontWeight.SemiBold,
+                                                color = colors.onSurface
+                                            )
+                                        }
                                     }
                                 } else {
-                                    // Per Target App Mode: Dropdown of target apps only (scoped only)
                                     val currentTarget = visibleTargetApps.find { it.packageName == selectedPackage }
                                         ?: visibleTargetApps.firstOrNull()
 
                                     if (visibleTargetApps.isEmpty() || currentTarget == null) {
-                                        Surface(
-                                            shape = RoundedCornerShape(8.dp),
-                                            color = colors.surfaceContainer,
-                                            modifier = Modifier.align(Alignment.CenterVertically)
+                                        Box(
+                                            modifier = Modifier
+                                                .neumorphicInset(cornerRadius = 12.dp, depth = 3.dp)
+                                                .padding(horizontal = 10.dp, vertical = 6.dp)
+                                                .align(Alignment.CenterVertically)
                                         ) {
                                             Text(
                                                 text = "No Active Target",
                                                 style = typography.labelSm,
-                                                color = colors.onSurfaceVariant,
-                                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 5.dp)
+                                                color = colors.onSurfaceVariant
                                             )
                                         }
                                     } else {
@@ -794,10 +714,10 @@ fun MainContainerScreen() {
                                         Box(modifier = Modifier.align(Alignment.CenterVertically)) {
                                             Row(
                                                 modifier = Modifier
-                                                    .clip(RoundedCornerShape(8.dp))
-                                                    .background(colors.surfaceContainer)
+                                                    .neumorphicRaised(cornerRadius = 12.dp, elevation = 3.5.dp)
+                                                    .clip(RoundedCornerShape(12.dp))
                                                     .clickable { showTargetMenu = true }
-                                                    .padding(horizontal = 8.dp, vertical = 5.dp),
+                                                    .padding(horizontal = 10.dp, vertical = 6.dp),
                                                 verticalAlignment = Alignment.CenterVertically,
                                                 horizontalArrangement = Arrangement.spacedBy(6.dp)
                                             ) {
@@ -892,17 +812,20 @@ fun MainContainerScreen() {
                                 Spacer(modifier = Modifier.width(8.dp))
                             }
 
-                            IconButton(
-                                onClick = { navController.navigateTo(Screen.Search) },
+                            Box(
                                 modifier = Modifier
-                                    .size(32.dp)
-                                    .align(Alignment.CenterVertically)
+                                    .size(40.dp)
+                                    .neumorphicRaised(cornerRadius = 13.dp, elevation = 4.dp)
+                                    .clip(RoundedCornerShape(13.dp))
+                                    .yamikazePressable { navController.navigateTo(Screen.Search) }
+                                    .align(Alignment.CenterVertically),
+                                contentAlignment = Alignment.Center
                             ) {
                                 Icon(
                                     imageVector = WaexIcons.Search,
                                     contentDescription = UiText.get(R.string.action_search, "Search"),
                                     tint = colors.onBackground,
-                                    modifier = Modifier.size(20.dp)
+                                    modifier = Modifier.size(18.dp)
                                 )
                             }
                         }
@@ -915,60 +838,62 @@ fun MainContainerScreen() {
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .background(colors.surface)
                         .navigationBarsPadding()
+                        .padding(horizontal = 16.dp, vertical = 12.dp),
+                    contentAlignment = Alignment.Center
                 ) {
-                    Surface(
-                        shape = RoundedCornerShape(0.dp),
-                        color = colors.surface,
+                    Box(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .heightIn(min = 72.dp)
+                            .height(66.dp)
+                            .neumorphicRaised(
+                                cornerRadius = 24.dp,
+                                elevation = 4.dp,
+                                containerColor = colors.surfaceContainerLow
+                            )
                     ) {
-                        BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
+                        BoxWithConstraints(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .padding(6.dp)
+                        ) {
                             val totalWidth = maxWidth
                             val columnWidth = totalWidth / 5
-                            // Match the indicator to the 40.dp icon slot rather than the
-                            // icon glyph. This keeps the selected icon visually centered
-                            // inside the thumb across icons with different intrinsic bounds.
-                            val pillWidth = 64.dp
-
                             val activeIndex = pagerState.currentPage.coerceIn(0, BottomTab.entries.lastIndex)
-
-                            val targetOffset = (columnWidth * activeIndex) + (columnWidth - pillWidth) / 2
+                            val targetOffset = columnWidth * activeIndex
                             val animatedOffset by animateDpAsState(
                                 targetValue = targetOffset,
-                                animationSpec = spring(
-                                    dampingRatio = Spring.DampingRatioNoBouncy,
-                                    stiffness = Spring.StiffnessMedium
-                                ),
+                                animationSpec = YamikazeMotion.defaultSpatial(),
                                 label = "tab_highlighter_offset"
                             )
 
                             Box(
                                 modifier = Modifier
-                                    .padding(top = 12.dp)
                                     .offset(x = animatedOffset)
-                                    .size(width = pillWidth, height = 32.dp)
-                                    .clip(CircleShape)
-                                    .background(colors.primaryContainer)
+                                    .size(width = columnWidth, height = 54.dp)
+                                    .neumorphicInset(
+                                        cornerRadius = 18.dp,
+                                        depth = 3.dp,
+                                        containerColor = colors.primaryContainer.copy(alpha = 0.85f)
+                                    )
                             )
 
                             Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .heightIn(min = 72.dp)
-                                    .height(IntrinsicSize.Min),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.SpaceAround
+                                modifier = Modifier.fillMaxSize(),
+                                verticalAlignment = Alignment.CenterVertically
                             ) {
                                 BottomTab.entries.forEachIndexed { tabIndex, tab ->
                                     val active = tabIndex == activeIndex
 
                                     val contentColor by animateColorAsState(
-                                        targetValue = if (active) colors.onSurface else colors.onSurfaceVariant,
-                                        animationSpec = tween(durationMillis = 200),
+                                        targetValue = if (active) colors.primary else colors.onSurfaceVariant,
+                                        animationSpec = YamikazeMotion.fastEffects(),
                                         label = "tab_content_color"
+                                    )
+                                    val iconScale by animateFloatAsState(
+                                        targetValue = if (active) 1.12f else 1f,
+                                        animationSpec = YamikazeMotion.fastSpatial(),
+                                        label = "tab_icon_scale"
                                     )
 
                                     Column(
@@ -977,7 +902,8 @@ fun MainContainerScreen() {
                                         modifier = Modifier
                                             .fillMaxHeight()
                                             .weight(1f)
-                                            .clickable {
+                                            .clip(RoundedCornerShape(18.dp))
+                                            .yamikazePressable {
                                                 val pageIndex = when (tab) {
                                                     BottomTab.HOME -> 0
                                                     BottomTab.PRIVACY -> 1
@@ -989,33 +915,31 @@ fun MainContainerScreen() {
                                                     pagerState.animateScrollToPage(pageIndex)
                                                 }
                                             }
-                                            .padding(horizontal = 4.dp, vertical = 6.dp)
+                                            .padding(horizontal = 2.dp, vertical = 4.dp)
                                     ) {
-                                        Box(
-                                            modifier = Modifier.size(width = 64.dp, height = 32.dp),
-                                            contentAlignment = Alignment.Center
-                                        ) {
-                                            Icon(
-                                                imageVector = tab.icon,
-                                                contentDescription = stringResource(tab.labelRes),
-                                                tint = contentColor,
-                                                modifier = Modifier.size(20.dp)
-                                            )
-                                        }
+                                        Icon(
+                                            imageVector = tab.icon,
+                                            contentDescription = stringResource(tab.labelRes),
+                                            tint = contentColor,
+                                            modifier = Modifier
+                                                .size(19.dp)
+                                                .graphicsLayer {
+                                                    scaleX = iconScale
+                                                    scaleY = iconScale
+                                                }
+                                        )
                                         Spacer(modifier = Modifier.height(2.dp))
                                         Text(
                                             text = stringResource(tab.labelRes),
                                             style = typography.labelSm,
-                                            fontWeight = FontWeight.Medium,
+                                            fontWeight = if (active) FontWeight.Bold else FontWeight.Medium,
                                             color = contentColor,
                                             fontSize = 10.sp,
-                                            lineHeight = 10.sp,
+                                            lineHeight = 11.sp,
                                             textAlign = TextAlign.Center,
-                                            maxLines = 2,
+                                            maxLines = 1,
                                             overflow = TextOverflow.Ellipsis,
-                                            modifier = Modifier
-                                                .fillMaxWidth()
-                                                .padding(horizontal = 2.dp)
+                                            modifier = Modifier.fillMaxWidth()
                                         )
                                     }
                                 }
@@ -1041,28 +965,34 @@ fun MainContainerScreen() {
                     targetState = if (currentScreen.isRootScreen) Screen.MainDashboard else currentScreen,
                     transitionSpec = {
                         if (isForward) {
-                            slideInHorizontally(
-                                initialOffsetX = { it / 10 },
-                                animationSpec = tween(durationMillis = 240)
+                            (slideInHorizontally(
+                                initialOffsetX = { it / 8 },
+                                animationSpec = YamikazeMotion.defaultSpatial()
                             ) + fadeIn(
-                                animationSpec = tween(durationMillis = 180)
-                            ) togetherWith (slideOutHorizontally(
+                                animationSpec = YamikazeMotion.fastEffects()
+                            ) + scaleIn(
+                                initialScale = 0.96f,
+                                animationSpec = YamikazeMotion.defaultSpatial()
+                            )) togetherWith (slideOutHorizontally(
                                 targetOffsetX = { -it / 10 },
-                                animationSpec = tween(durationMillis = 240)
+                                animationSpec = YamikazeMotion.defaultSpatial()
                             ) + fadeOut(
-                                animationSpec = tween(durationMillis = 120)
+                                animationSpec = YamikazeMotion.fastEffects()
                             ))
                         } else {
-                            slideInHorizontally(
-                                initialOffsetX = { -it / 10 },
-                                animationSpec = tween(durationMillis = 240)
+                            (slideInHorizontally(
+                                initialOffsetX = { -it / 8 },
+                                animationSpec = YamikazeMotion.defaultSpatial()
                             ) + fadeIn(
-                                animationSpec = tween(durationMillis = 180)
-                            ) togetherWith (slideOutHorizontally(
+                                animationSpec = YamikazeMotion.fastEffects()
+                            ) + scaleIn(
+                                initialScale = 0.96f,
+                                animationSpec = YamikazeMotion.defaultSpatial()
+                            )) togetherWith (slideOutHorizontally(
                                 targetOffsetX = { it / 10 },
-                                animationSpec = tween(durationMillis = 240)
+                                animationSpec = YamikazeMotion.defaultSpatial()
                             ) + fadeOut(
-                                animationSpec = tween(durationMillis = 120)
+                                animationSpec = YamikazeMotion.fastEffects()
                             ))
                         }
                     },
@@ -1088,11 +1018,7 @@ fun MainContainerScreen() {
                                 WaexAppNavigation(
                                     currentScreen = pageScreen,
                                     targetEpoch = preferenceManager.targetEpoch,
-                                    licenseState = licenseState,
                                     onOpenModal = { activeModal = it },
-                                    onActivatePro = {
-                                        navController.navigateTo(Screen.LicenseActivation)
-                                    },
                                     contactPrivacyList = contactPrivacyList,
                                     onClearContact = { c ->
                                         contactPrivacyList.removeIf { it.id == c.id }
@@ -1122,11 +1048,7 @@ fun MainContainerScreen() {
                         WaexAppNavigation(
                             currentScreen = screenToShow,
                             targetEpoch = preferenceManager.targetEpoch,
-                            licenseState = licenseState,
                             onOpenModal = { activeModal = it },
-                            onActivatePro = {
-                                navController.navigateTo(Screen.LicenseActivation)
-                            },
                             contactPrivacyList = contactPrivacyList,
                             onClearContact = { c ->
                                 contactPrivacyList.removeIf { it.id == c.id }
@@ -1175,43 +1097,6 @@ fun MainContainerScreen() {
                 )
             }
 
-            // Animated bottom sheet content
-            AnimatedVisibility(
-                visible = activeModal != null,
-                enter = slideInVertically(
-                    initialOffsetY = { it },
-                    animationSpec = tween(durationMillis = 350)
-                ) + fadeIn(animationSpec = tween(durationMillis = 300)),
-                exit = slideOutVertically(
-                    targetOffsetY = { it },
-                    animationSpec = tween(durationMillis = 300)
-                ) + fadeOut(animationSpec = tween(durationMillis = 250)),
-                modifier = Modifier.align(Alignment.BottomCenter)
-            ) {
-                Surface(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clickable(enabled = false) { }
-                        .clip(radius.bottomSheetShape),
-                    color = colors.surface,
-                    border = BorderStroke(1.dp, colors.outlineVariant)
-                ) {
-                    Column(
-                        modifier = Modifier
-                            .padding(top = 12.dp, bottom = 24.dp)
-                    ) {
-                        when (activeModal) {
-                            "license" -> LicenseActivationModal(
-                                onDismiss = { activeModal = null },
-                                onActivated = {
-                                    licenseState = if ("ACTIVE".equals(LicenseManager.getProStatus(context), ignoreCase = true)) "pro" else "free"
-                                    activeModal = null
-                                }
-                            )
-                        }
-                    }
-                }
-            }
         }
 
         // Material 3 Remote Notice Bottom Sheet
@@ -1270,16 +1155,13 @@ fun MainContainerScreen() {
             )
         }
     }
-    }
 }
 
 @Composable
 fun WaexAppNavigation(
     currentScreen: Screen,
     targetEpoch: Int,
-    licenseState: String,
     onOpenModal: (String) -> Unit,
-    onActivatePro: () -> Unit,
     contactPrivacyList: List<ContactPrivacy> = emptyList(),
     onClearContact: (ContactPrivacy) -> Unit = {},
     onClearAllContacts: () -> Unit = {},
@@ -1293,16 +1175,13 @@ fun WaexAppNavigation(
     when (currentScreen) {
         Screen.MainDashboard -> MainDashboardScreen(
             targetEpoch = targetEpoch,
-            licenseState = licenseState,
             onOpenModal = onOpenModal
         )
         Screen.DashboardBento -> MainDashboardScreen(
             targetEpoch = targetEpoch,
-            licenseState = licenseState,
             onOpenModal = onOpenModal
         )
         Screen.SystemHealth -> SystemHealthScreen()
-        Screen.BootloaderSpoofer -> BootloaderSpooferScreen()
         Screen.GlobalPrivacySettings -> GlobalPrivacySettingsScreen(
             onOpenModal = onOpenModal,
             targetEpoch = targetEpoch
@@ -1311,7 +1190,6 @@ fun WaexAppNavigation(
         Screen.MediaStatusHub -> MediaStatusHubScreen(targetEpoch = targetEpoch)
         Screen.AutomationTasker -> AutomationTaskerScreen(targetEpoch = targetEpoch)
         Screen.AudioTranscription -> AudioTranscriptionScreen()
-        Screen.LicenseActivation -> LicenseActivationScreen()
         Screen.Search -> SearchScreen()
         Screen.StylesSettings -> StylesSettingsScreen(targetEpoch = targetEpoch)
         Screen.PerContactPrivacyList -> PerContactPrivacyListScreen(
@@ -1324,7 +1202,6 @@ fun WaexAppNavigation(
         is Screen.ReleaseDetails -> ReleaseDetailsScreen(currentScreen.tagName)
         Screen.About -> AboutScreen()
         Screen.Stargazers -> StargazersScreen()
-        Screen.ReportedIssues -> ReportedIssuesScreen()
         Screen.ReportIssue -> ReportIssueScreen()
         Screen.ModuleSettings -> ModuleSettingsScreen()
         Screen.TargetPrefsBackup -> TargetPrefsBackupScreen()
@@ -1337,7 +1214,6 @@ fun WaexAppNavigation(
         Screen.CallRecordingSettings -> CallRecordingSettingsScreen()
         Screen.TaskerGuide -> TaskerGuideScreen()
         Screen.TaskerHistory -> TaskerHistoryScreen()
-        Screen.ManageDevices -> ManageDevicesScreen()
         Screen.FloatingBottomBarCustomizer -> FloatingBottomBarCustomizerScreen()
         Screen.NativeFloatingNavigation -> NativeFloatingNavigationScreen()
         Screen.BubbleColors -> BubbleColorsScreen()
@@ -1347,7 +1223,6 @@ fun WaexAppNavigation(
             onBack = navController::popBack,
             onEdit = { index -> navController.navigateTo(Screen.CustomAbPropEditor(index)) }
         )
-        Screen.CustomEmojis -> CustomEmojisScreen()
         is Screen.CustomAbPropEditor -> CustomAbPropEditorScreen(
             index = currentScreen.index,
             prefs = preferenceManager,

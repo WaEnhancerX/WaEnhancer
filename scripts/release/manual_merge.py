@@ -11,7 +11,7 @@ approval stale because the check run belongs to the old commit.
 A maintainer can explicitly ask to skip the QA check (SKIP_QA=true), for example while the QA
 baseline is red. That only drops the wait for the QA check: the approval of the exact commit, the
 open non-draft PR on nightly, the clean merge and the SHA pin are all still required. It works only
-when the repository variable WAEX_ALLOW_QA_OVERRIDE is true (ALLOW_QA_OVERRIDE here), the merge is
+when the repository variable YAMIKAZE_ALLOW_QA_OVERRIDE is true (ALLOW_QA_OVERRIDE here), the merge is
 labelled qa-skipped, and the PR comment says that QA was skipped.
 
 Outputs (stdout and $GITHUB_OUTPUT): result=merged|held, reason, message.
@@ -40,7 +40,7 @@ REASONS.update(
     {
         "no_review": "There is no completed AI review for this exact commit, so it cannot be merged from here.",
         "not_approved": "The AI review of this commit is not an approval (rejected, uncertain or failed).",
-        "qa_override_disabled": "Merging without the QA check is switched off. Set the repository variable WAEX_ALLOW_QA_OVERRIDE to true to allow it.",
+        "qa_override_disabled": "Merging without the QA check is switched off. Set the repository variable YAMIKAZE_ALLOW_QA_OVERRIDE to true to allow it.",
     }
 )
 

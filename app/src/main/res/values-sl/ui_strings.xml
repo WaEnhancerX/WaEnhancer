@@ -108,7 +108,7 @@
     <string name="waex_ui_base_translation_dictionary_42_mb" formatted="false">"Osnovni slovar prevodov: 42 MB"</string>
     <string name="waex_ui_basic" formatted="false">"Osnovno"</string>
     <string name="waex_ui_basic_integrity_supported" formatted="false">"Podprta osnovna integriteta"</string>
-    <string name="waex_ui_be_the_first_supporter_featured_here_b" formatted="false">"Bodite prvi podpornik, prikazan tukaj, tako da označite z zvezdico WaEnhancerX na GitHub."</string>
+    <string name="waex_ui_be_the_first_supporter_featured_here_b" formatted="false">"Bodite prvi podpornik, prikazan tukaj, tako da označite z zvezdico Yamikaze na GitHub."</string>
     <string name="waex_ui_become_a_supporter" formatted="false">"Postanite podpornik"</string>
     <string name="waex_ui_behavior_change_color" formatted="false">"Obnašanje: Spremeni barvo"</string>
     <string name="waex_ui_behavior" formatted="false">"Obnašanje"</string>
@@ -157,7 +157,7 @@
     <string name="waex_ui_check_when_whatsapp_opens" formatted="false">"Preveri, kdaj se odpre WhatsApp"</string>
     <string name="waex_ui_checking_root_access" formatted="false">"Preverjam dostop do korena"</string>
     <string name="waex_ui_choose_color" formatted="false">"Izberi barvo"</string>
-    <string name="waex_ui_choose_where_to_show_the_waex_settings" formatted="false">"Izberi, kje pokazati vstopno točko nastavitev WAEX"</string>
+    <string name="waex_ui_choose_where_to_show_the_waex_settings" formatted="false">"Izberi, kje pokazati vstopno točko nastavitev Yamikaze"</string>
     <string name="waex_ui_classic_regular" formatted="false">"Klasično (Navadno)"</string>
     <string name="waex_ui_clear_all_custom_rules" formatted="false">"Počistiti vse po meri nastavljene pravila?"</string>
     <string name="waex_ui_clear_all" formatted="false">"Počisti vse"</string>
@@ -189,7 +189,7 @@
     <string name="waex_ui_contact_rules" formatted="false">"Pravila stikov"</string>
     <string name="waex_ui_contacts_access" formatted="false">"Dostop do stikov"</string>
     <string name="waex_ui_contacts_with_custom_privacy_rules_wil" formatted="false">"Stiki s prilagojenimi pravili zasebnosti se bodo prikazali tukaj. Pravila lahko nastavite znotraj pogovora WhatsApp."</string>
-    <string name="waex_ui_continue_to_waenhancerx" formatted="false">"Nadaljuj v WaEnhancerX"</string>
+    <string name="waex_ui_continue_to_waenhancerx" formatted="false">"Nadaljuj v Yamikaze"</string>
     <string name="waex_ui_convert_received_voice_notes_to_readab" formatted="false">"Pretvori prejete glasovne zapiske v berljive govorjene besedilne mehurčke."</string>
     <string name="waex_ui_copied_1_s_to_clipboard">"%1$s je kopiran v odložišče"</string>
     <string name="waex_ui_copied_status_text_to_clipboard" formatted="false">"Besedilo statusa je kopirano v odložišče"</string>
@@ -255,7 +255,7 @@ Za uporabo sprememb znova zaženite WhatsApp?"</string>
     <string name="waex_ui_dismiss" formatted="false">"Zavrni"</string>
     <string name="waex_ui_display_over_other_apps" formatted="false">"Prikaži čez druge aplikacije"</string>
     <string name="waex_ui_displays_the_custom_privacy_shortcut_i" formatted="false">"Prikazuje bližnjico za zasebnost po meri na obeh mestih"</string>
-    <string name="waex_ui_dissociating_your_current_phone_will_r" formatted="false">"Odklop trenutnega telefona bo WAEX povrnil na brezplačno raven in znova zagnal aplikacijo."</string>
+    <string name="waex_ui_dissociating_your_current_phone_will_r" formatted="false">"Odklop trenutnega telefona bo Yamikaze povrnil na brezplačno raven in znova zagnal aplikacijo."</string>
     <string name="waex_ui_dnd_off" formatted="false">"DND: IZKLOPLJENO"</string>
     <string name="waex_ui_dnd_on" formatted="false">"DND: VKLOPLJENO"</string>
     <string name="waex_ui_do_you_want_to_send_this_sticker_to_th" formatted="false">"Ali želite poslati ta nalepka v klepet?"</string>
@@ -298,7 +298,7 @@ Za uporabo sprememb znova zaženite WhatsApp?"</string>
     <string name="waex_ui_event_message_received" formatted="false">"Dogodek: Prejeto sporočilo"</string>
     <string name="waex_ui_every_eligible_app_open" formatted="false">"Vsako upravičeno odpiranje aplikacije"</string>
     <string name="waex_ui_everyone_no_block" formatted="false">"Vsi (Brez blokade)"</string>
-    <string name="waex_ui_exit_waenhancerx" formatted="false">"Izhod WaEnhancerX"</string>
+    <string name="waex_ui_exit_waenhancerx" formatted="false">"Izhod Yamikaze"</string>
     <string name="waex_ui_expand" formatted="false">"Razširi"</string>
     <string name="waex_ui_expand_1_s">"Razširi %1$s"</string>
     <string name="waex_ui_expires" formatted="false">"Poteče"</string>
@@ -317,7 +317,7 @@ Extra: sporočilo:Vaš avtomatizirani odgovor tukaj"</string>
     <string name="waex_ui_features" formatted="false">"Funkcije"</string>
     <string name="waex_ui_filter_items" formatted="false">"Filtriraj predmete"</string>
     <string name="waex_ui_filter_view_id" formatted="false">"Filtriraj ID pogleda"</string>
-    <string name="waex_ui_force_waex_hooks_to_run_on_any_version" formatted="false">"Prisilite, da se WAEX hook-i zaženejo v kateri koli različici brez preverjanja (Napredno)"</string>
+    <string name="waex_ui_force_waex_hooks_to_run_on_any_version" formatted="false">"Prisilite, da se Yamikaze hook-i zaženejo v kateri koli različici brez preverjanja (Napredno)"</string>
     <string name="waex_ui_framework_package" formatted="false">"Paketa ogrodja"</string>
     <string name="waex_ui_framework_version" formatted="false">"Različica ogrodja"</string>
     <string name="waex_ui_free" formatted="false">"Brezplačno"</string>
@@ -335,7 +335,7 @@ Extra: sporočilo:Vaš avtomatizirani odgovor tukaj"</string>
     <string name="waex_ui_general" formatted="false">"Splošno"</string>
     <string name="waex_ui_general_stability_improvements_and_bug" formatted="false">"Splošne izboljšave stabilnosti in popravki napak."</string>
     <string name="waex_ui_geometry_spacing" formatted="false">"Geometrija in razmik"</string>
-    <string name="waex_ui_get_or_manage_license_via_waenhancerx" formatted="false">"Pridobi ali upravljaj licenco preko @waenhancerx_bot"</string>
+    <string name="waex_ui_get_or_manage_license_via_waenhancerx" formatted="false">"Pridobi ali upravljaj licenco preko @Yamikaze_bot"</string>
     <string name="waex_ui_get_whisper_models_over_wi_fi_automati" formatted="false">"Samodejno pridobi Whisper modele preko Wi-Fi."</string>
     <string name="waex_ui_ghost_mode" formatted="false">"Ghost mode"</string>
     <string name="waex_ui_ghost_mode_activated" formatted="false">"Ghost mode aktiviran"</string>
@@ -352,7 +352,7 @@ Ponovno zaženi WhatsApp, da se spremembe uveljavijo?"</string>
     <string name="waex_ui_groq_api_key" formatted="false">"Groq API ključ"</string>
     <string name="waex_ui_group_1_s_preserved">"Skupina • %1$s ohranjena"</string>
     <string name="waex_ui_grouped" formatted="false">"Združeno"</string>
-    <string name="waex_ui_grouped_under_waex" formatted="false">"Združeno pod WAEX"</string>
+    <string name="waex_ui_grouped_under_waex" formatted="false">"Združeno pod Yamikaze"</string>
     <string name="waex_ui_groups" formatted="false">"Skupine"</string>
     <string name="waex_ui_hardware_locked_feature_activation" formatted="false">"Aktivacija funkcije, zaklenjene na strojni opremi"</string>
     <string name="waex_ui_hd_upload" formatted="false">"HD nalaganje"</string>
@@ -384,7 +384,7 @@ Ponovno zaženi WhatsApp, da se spremembe uveljavijo?"</string>
     <string name="waex_ui_horizontal_margin" formatted="false">"Horizontalni rob"</string>
     <string name="waex_ui_horizontal_inner_padding" formatted="false">"Horizontalna notranja opura"</string>
     <string name="waex_ui_how_to_configure_rules" formatted="false">"Kako nastaviti pravila"</string>
-    <string name="waex_ui_how_waex_items_appear_in_whatsapp_s_ho" formatted="false">"Kako se WAEX elementi prikažejo v domačem meniju WhatsApp"</string>
+    <string name="waex_ui_how_waex_items_appear_in_whatsapp_s_ho" formatted="false">"Kako se Yamikaze elementi prikažejo v domačem meniju WhatsApp"</string>
     <string name="waex_ui_hue" formatted="false">"Odtenek"</string>
     <string name="waex_ui_icon_label_spacing" formatted="false">"Razmik med ikono in oznako"</string>
     <string name="waex_ui_icon_size" formatted="false">"Velikost ikone"</string>
@@ -427,7 +427,7 @@ Ponovno zaženi WhatsApp, da se spremembe uveljavijo?"</string>
     <string name="waex_ui_instant_automated_delivery_via_telegra" formatted="false">"Neposredna samodejna dostava preko bota Telegram"</string>
     <string name="waex_ui_instantly_rejects_and_shows_call_decli" formatted="false">"Takoj zavrne in prikaže klic zavrnjen"</string>
     <string name="waex_ui_integrity_estimate" formatted="false">"Ocena integritete"</string>
-    <string name="waex_ui_invalid_key_format_expected_waex_xxxx" formatted="false">"Neveljavna oblika ključa. Pričakovano: WAEX-XXXX-XXXX-XXXX"</string>
+    <string name="waex_ui_invalid_key_format_expected_waex_xxxx" formatted="false">"Neveljavna oblika ključa. Pričakovano: Yamikaze-XXXX-XXXX-XXXX"</string>
     <string name="waex_ui_invalid_keybox_1_s">"Neveljaven keybox: %1$s"</string>
     <string name="waex_ui_invalid_value" formatted="false">"Neveljavna vrednost"</string>
     <string name="waex_ui_ios_frosted_glass" formatted="false">"iOS Frosted Glass"</string>
@@ -468,7 +468,7 @@ Znova zaženite WhatsApp, da uporabite spremembe?"</string>
     <string name="waex_ui_manage_1_s">"Upravljajte %1$s"</string>
     <string name="waex_ui_manage_automation" formatted="false">"Upravljanje avtomatizacije"</string>
     <string name="waex_ui_manage_connected_devices" formatted="false">"Upravljanje povezanih naprav"</string>
-    <string name="waex_ui_manage_license_via_telegram_waenhancer" formatted="false">"Upravljanje licence preko Telegram @waenhancerx_bot"</string>
+    <string name="waex_ui_manage_license_via_telegram_waenhancer" formatted="false">"Upravljanje licence preko Telegram @Yamikaze_bot"</string>
     <string name="waex_ui_manage_privacy_settings" formatted="false">"Upravljanje nastavitev zasebnosti"</string>
     <string name="waex_ui_managed_keybox_ready" formatted="false">"Upravljani ključni blok je pripravljen"</string>
     <string name="waex_ui_managed_keybox_unavailable" formatted="false">"Upravljani ključni blok ni na voljo"</string>
@@ -543,7 +543,7 @@ Tapnite »Dodaj pravilo«, da izberete neprepoznano aplikacijo in samodejno regi
     <string name="waex_ui_open_locked_chats_uppercase" formatted="false">"ODPRI ZAKLENJENE CHATE"</string>
     <string name="waex_ui_open_locked_chats_label" formatted="false">"Odpri zaklenjene chate"</string>
     <string name="waex_ui_open_to_hire" formatted="false">"Na voljo za najem"</string>
-    <string name="waex_ui_open_waex_settings" formatted="false">"Odpri nastavitve WAEX"</string>
+    <string name="waex_ui_open_waex_settings" formatted="false">"Odpri nastavitve Yamikaze"</string>
     <string name="waex_ui_open_your_github_profile" formatted="false">"Odpri svoj profil GitHub"</string>
     <string name="waex_ui_optional_permissions" formatted="false">"Neobvezna dovoljenja"</string>
     <string name="waex_ui_opus_opus" formatted="false">"Opus (.opus)"</string>
@@ -555,7 +555,7 @@ Tapnite »Dodaj pravilo«, da izberete neprepoznano aplikacijo in samodejno regi
     <string name="waex_ui_pending" formatted="false">"ČAKA"</string>
     <string name="waex_ui_per_contact_privacy" formatted="false">"Zasebnost po stikih"</string>
     <string name="waex_ui_per_contact_privacy_is_currently_disab" formatted="false">"Zasebnost po stikih je trenutno onemogočena v konfiguraciji."</string>
-    <string name="waex_ui_periodically_check_the_waenhancerx_rel" formatted="false">"Občasno preverjajte storitev izdaje WaEnhancerX"</string>
+    <string name="waex_ui_periodically_check_the_waenhancerx_rel" formatted="false">"Občasno preverjajte storitev izdaje Yamikaze"</string>
     <string name="waex_ui_permissive" formatted="false">"Dovoljujoče"</string>
     <string name="waex_ui_photos_media_storage" formatted="false">"Shranjevanje fotografij in medijev"</string>
     <string name="waex_ui_pill_design" formatted="false">"Oblika tablete"</string>
@@ -563,7 +563,7 @@ Tapnite »Dodaj pravilo«, da izberete neprepoznano aplikacijo in samodejno regi
     <string name="waex_ui_plan" formatted="false">"Načrt"</string>
     <string name="waex_ui_play" formatted="false">"Predvajaj"</string>
     <string name="waex_ui_playback_error_1_s">"Napaka pri predvajanju: %1$s"</string>
-    <string name="waex_ui_please_allow_waenhancer_x_to_install_a" formatted="false">"Prosimo, dovolite WaEnhancer X namestitev aplikacij"</string>
+    <string name="waex_ui_please_allow_waenhancer_x_to_install_a" formatted="false">"Prosimo, dovolite Yamikaze namestitev aplikacij"</string>
     <string name="waex_ui_please_enter_your_license_key" formatted="false">"Prosimo, vnesite svojo licenčno ključ."</string>
     <string name="waex_ui_please_wait_until_the_status_finishes" formatted="false">"Prosimo, počakajte, da se prenos statusa zaključi, nato poskusite znova"</string>
     <string name="waex_ui_popular_reactions" formatted="false">"Priljubljeni odzivi"</string>
@@ -585,7 +585,7 @@ Tapnite »Dodaj pravilo«, da izberete neprepoznano aplikacijo in samodejno regi
     <string name="waex_ui_pro_yearly" formatted="false">"Pro Letno"</string>
     <string name="waex_ui_profile_photo_download" formatted="false">"Prenos profilne fotografije"</string>
     <string name="waex_ui_profile_photo_is_not_ready_yet" formatted="false">"Profilna fotografija še ni pripravljena"</string>
-    <string name="waex_ui_profile_photo_saved_to_pictures_waex_p" formatted="false">"Profilna fotografija je shranjena v Slike/WAEX/Profilne fotografije"</string>
+    <string name="waex_ui_profile_photo_saved_to_pictures_waex_p" formatted="false">"Profilna fotografija je shranjena v Slike/Yamikaze/Profilne fotografije"</string>
     <string name="waex_ui_purchase_license_key" formatted="false">"Nakup licenčnega ključa"</string>
     <string name="waex_ui_ready" formatted="false">"Pripravljeno"</string>
     <string name="waex_ui_real_time_preview_of_how_whatsapp_bott" formatted="false">"Predogled v realnem času, kako izgleda WhatsApp spodnji navigacijski gumb"</string>
@@ -638,13 +638,13 @@ Tapnite »Dodaj pravilo«, da izberete neprepoznano aplikacijo in samodejno regi
     <string name="waex_ui_root_allowed" formatted="false">"Root dovoljen"</string>
     <string name="waex_ui_root_direct" formatted="false">"Root / Neposredno"</string>
     <string name="waex_ui_root_installation_failed_1_s">"Namestitev root-a ni uspela: %1$s"</string>
-    <string name="waex_ui_root_lets_waenhancerx_verify_the_modul" formatted="false">"Root omogoča WAEnhancerX preverjanje obsega modula in podprtega okolja za izvajanje. Metode injiciranja brez root-a, kot so LSPatch in alternativne metode na osnovi Shizuku, niso podprte."</string>
+    <string name="waex_ui_root_lets_waenhancerx_verify_the_modul" formatted="false">"Root omogoča Yamikaze preverjanje obsega modula in podprtega okolja za izvajanje. Metode injiciranja brez root-a, kot so LSPatch in alternativne metode na osnovi Shizuku, niso podprte."</string>
     <string name="waex_ui_rsa_attestation_chain" formatted="false">"RSA Verižnica potrditve"</string>
     <string name="waex_ui_ec_only_keybox" formatted="false">"Samo EC keybox"</string>
     <string name="waex_ui_rsa_not_applicable" formatted="false">"RSA ni uporabno"</string>
     <string name="waex_ui_rule_scope" formatted="false">"OBSEG PRAVILA"</string>
     <string name="waex_ui_rules_apply_at_all_times" formatted="false">"Pravila veljajo ves čas"</string>
-    <string name="waex_ui_run_an_eligible_update_check_when_waen" formatted="false">"Zaženi preverjanje razpoložljive posodobitve, ko se odpre WaEnhancerX"</string>
+    <string name="waex_ui_run_an_eligible_update_check_when_waen" formatted="false">"Zaženi preverjanje razpoložljive posodobitve, ko se odpre Yamikaze"</string>
     <string name="waex_ui_runtime_api_captured" formatted="false">"Izvajalno okolje API zajeto"</string>
     <string name="waex_ui_saturation" formatted="false">"Nasičenost"</string>
     <string name="waex_ui_save_33_with_full_pro_access_for_365_d" formatted="false">"Prihranite 33 % z popolnim dostopom Pro za 365 dni"</string>
@@ -681,7 +681,7 @@ Tapnite »Dodaj pravilo«, da izberete neprepoznano aplikacijo in samodejno regi
     <string name="waex_ui_share_selected" formatted="false">"Deli izbrano"</string>
     <string name="waex_ui_shield_heart" formatted="false">"Ščit srce"</string>
     <string name="waex_ui_show_hook_injection_toast" formatted="false">"Prikaži obvestilo o vbrizgavanju hooka"</string>
-    <string name="waex_ui_show_in_3_dots_waex_menu" formatted="false">"Pokaži v meniju s 3 pikami / WAEX"</string>
+    <string name="waex_ui_show_in_3_dots_waex_menu" formatted="false">"Pokaži v meniju s 3 pikami / Yamikaze"</string>
     <string name="waex_ui_show_it_again_on_the_next_check" formatted="false">"Pokaži to znova ob naslednji preverbi"</string>
     <string name="waex_ui_show_restart_sheet_after_changes" formatted="false">"Pokaži list za ponovni zagon po spremembah"</string>
     <string name="waex_ui_show_the_injecting_hooks_notification" formatted="false">"Pokaži obvestilo o vbrizgavanju vtičnikov, ko se WhatsApp odpre"</string>
@@ -694,12 +694,12 @@ Tapnite »Dodaj pravilo«, da izberete neprepoznano aplikacijo in samodejno regi
     <string name="waex_ui_spoofer_runtime" formatted="false">"Okolje časa izvajanja ponarejevalca"</string>
     <string name="waex_ui_stable" formatted="false">"Stabilno"</string>
     <string name="waex_ui_standard_mic" formatted="false">"Standardni mikrofon"</string>
-    <string name="waex_ui_star_waenhancerx_on_github_and_your_pr" formatted="false">"Zvezda WaEnhancerX je GitHub in vaš profil se lahko pridruži tem seznamu podpornikov. Brezplačno je, traja le trenutek in pomaga, da več ljudi odkrije projekt. Nove zvezde se lahko pojavijo šele po določenem času."</string>
+    <string name="waex_ui_star_waenhancerx_on_github_and_your_pr" formatted="false">"Zvezda Yamikaze je GitHub in vaš profil se lahko pridruži tem seznamu podpornikov. Brezplačno je, traja le trenutek in pomaga, da več ljudi odkrije projekt. Nove zvezde se lahko pojavijo šele po določenem času."</string>
     <string name="waex_ui_start_hour" formatted="false">"Začetna ura"</string>
     <string name="waex_ui_status" formatted="false">"Status"</string>
     <string name="waex_ui_status_download" formatted="false">"Prenesi status"</string>
     <string name="waex_ui_status_forward" formatted="false">"Posreduj status"</string>
-    <string name="waex_ui_status_saved_to_gallery_waex" formatted="false">"Status shranjen v galerijo (WAEX)"</string>
+    <string name="waex_ui_status_saved_to_gallery_waex" formatted="false">"Status shranjen v galerijo (Yamikaze)"</string>
     <string name="waex_ui_status_splitter" formatted="false">"Razdelilec statusa"</string>
     <string name="waex_ui_status_text" formatted="false">"Besedilo statusa"</string>
     <string name="waex_ui_stickers" formatted="false">"Nalepke"</string>
@@ -727,7 +727,7 @@ Tapnite »Dodaj pravilo«, da izberete neprepoznano aplikacijo in samodejno regi
     <string name="waex_ui_test" formatted="false">"Test"</string>
     <string name="waex_ui_text_deleted" formatted="false">"Besedilo \"Izbrisano\""</string>
     <string name="waex_ui_text_size" formatted="false">"Velikost besedila"</string>
-    <string name="waex_ui_thank_you_for_being_a_pro_subscriber_a" formatted="false">"Hvala, ker ste naročnik Pro in opazujete WaEnhancerX!"</string>
+    <string name="waex_ui_thank_you_for_being_a_pro_subscriber_a" formatted="false">"Hvala, ker ste naročnik Pro in opazujete Yamikaze!"</string>
     <string name="waex_ui_the_full_quality_image_could_not_be_de" formatted="false">"Celotne kakovosti slike ni bilo mogoče dekodirati"</string>
     <string name="waex_ui_theme_custom_styles" formatted="false">"Tema in prilagojeni stili"</string>
     <string name="waex_ui_this_behavior_requires_pro_license" formatted="false">"To vedenje zahteva licenco Pro."</string>
@@ -736,7 +736,7 @@ Tapnite »Dodaj pravilo«, da izberete neprepoznano aplikacijo in samodejno regi
     <string name="waex_ui_this_is_a_local_configuration_audit_no" formatted="false">"To je lokalni pregled konfiguracije, ne sodba Googla Play Integrity v živo."</string>
     <string name="waex_ui_this_message_was_sent_via_a_linked_dev" formatted="false">"To sporočilo je bilo poslano preko Povezane naprave (Namizje/Telefon)"</string>
     <string name="waex_ui_this_will_disconnect_1_s_from_your_lic">"To bo odklopilo '%1$s' od vaše licenčne ključnice in sprostilo mesto za napravo."</string>
-    <string name="waex_ui_this_will_unlink_this_device_remove_th" formatted="false">"To bo odvezalo to napravo, odstranilo shranjeno licenco in vrnilo WAEX v Brezplačni paket."</string>
+    <string name="waex_ui_this_will_unlink_this_device_remove_th" formatted="false">"To bo odvezalo to napravo, odstranilo shranjeno licenco in vrnilo Yamikaze v Brezplačni paket."</string>
     <string name="waex_ui_today_1_40_pm" formatted="false">"Danes, 13:40"</string>
     <string name="waex_ui_today_2_15_pm" formatted="false">"Danes, 14:15"</string>
     <string name="waex_ui_today_9_00_am" formatted="false">"Danes, 9:00"</string>
@@ -814,16 +814,16 @@ Posodobljeno: %1$s"</string>
     <string name="waex_ui_voice_note_ai_rules" formatted="false">"Pravila za glasovne zapiske AI"</string>
     <string name="waex_ui_voice_transcription" formatted="false">"Prepis glasovnih posnetkov"</string>
     <string name="waex_ui_wa_enhancer_settings" formatted="false">"Nastavitve WA izboljevalnika"</string>
-    <string name="waex_ui_waenhancer_x_could_not_finish_loading" formatted="false">"WaEnhancer X ni mogel dokončati nalaganja svojih vtičnikov."</string>
-    <string name="waex_ui_waenhancer_x_injection_error" formatted="false">"Napaka pri vbrizgu WaEnhancer X"</string>
-    <string name="waex_ui_waenhancer_x_injection_failed" formatted="false">"Vbrizg WaEnhancer X ni uspel"</string>
-    <string name="waex_ui_waenhancerx_settings_placement" formatted="false">"NAMESTITEV NASTAVITEV WAENHANCERX"</string>
-    <string name="waex_ui_waenhancerx_supports_rooted_devices_wi" formatted="false">"WaEnhancerX podpira samo naprave z root dostopom s potrjenim Xposed okvirjem. Aplikacija ne more nadaljevati, dokler root dostop ni na voljo."</string>
-    <string name="waex_ui_waex_1_s_is_available">"WAEX %1$s je na voljo"</string>
-    <string name="waex_ui_waex_compatibility_notice" formatted="false">"Obvestilo o združljivosti WAEX"</string>
-    <string name="waex_ui_waex_features_are_temporarily_paused_f" formatted="false">"Funkcije WAEX so začasno ustavljene zaradi varnosti, da se prepreči nestabilnost aplikacije."</string>
-    <string name="waex_ui_waex_hooks_injected" formatted="false">"Vtičniki WAEX so vbrizgani"</string>
-    <string name="waex_ui_waex_managed_keybox" formatted="false">"WAEX upravljana škatla s ključi"</string>
+    <string name="waex_ui_waenhancer_x_could_not_finish_loading" formatted="false">"Yamikaze ni mogel dokončati nalaganja svojih vtičnikov."</string>
+    <string name="waex_ui_waenhancer_x_injection_error" formatted="false">"Napaka pri vbrizgu Yamikaze"</string>
+    <string name="waex_ui_waenhancer_x_injection_failed" formatted="false">"Vbrizg Yamikaze ni uspel"</string>
+    <string name="waex_ui_waenhancerx_settings_placement" formatted="false">"NAMESTITEV NASTAVITEV Yamikaze"</string>
+    <string name="waex_ui_waenhancerx_supports_rooted_devices_wi" formatted="false">"Yamikaze podpira samo naprave z root dostopom s potrjenim Xposed okvirjem. Aplikacija ne more nadaljevati, dokler root dostop ni na voljo."</string>
+    <string name="waex_ui_waex_1_s_is_available">"Yamikaze %1$s je na voljo"</string>
+    <string name="waex_ui_waex_compatibility_notice" formatted="false">"Obvestilo o združljivosti Yamikaze"</string>
+    <string name="waex_ui_waex_features_are_temporarily_paused_f" formatted="false">"Funkcije Yamikaze so začasno ustavljene zaradi varnosti, da se prepreči nestabilnost aplikacije."</string>
+    <string name="waex_ui_waex_hooks_injected" formatted="false">"Vtičniki Yamikaze so vbrizgani"</string>
+    <string name="waex_ui_waex_managed_keybox" formatted="false">"Yamikaze upravljana škatla s ključi"</string>
     <string name="waex_ui_wait_until_a_newer_release_is_availabl" formatted="false">"Počakajte, da bo na voljo novejša različica"</string>
     <string name="waex_ui_want_to_see_yourself_here" formatted="false">"Si želite videti sebe tukaj?"</string>
     <string name="waex_ui_we_couldn_t_load_the_supporters_right" formatted="false">"Trenutno nismo mogli naložiti podpornikov."</string>
@@ -844,7 +844,7 @@ Znova zaženite WhatsApp, da uporabite spremembe?"</string>
     <string name="waex_ui_year" formatted="false">"/ leto"</string>
     <string name="waex_ui_yes" formatted="false">"Da"</string>
     <string name="waex_ui_you" formatted="false">"Vi:"</string>
-    <string name="waex_ui_you_can_manage_supported_versions_in_w" formatted="false">"Podprte različice lahko upravljate v nastavitvah WAEX."</string>
+    <string name="waex_ui_you_can_manage_supported_versions_in_w" formatted="false">"Podprte različice lahko upravljate v nastavitvah Yamikaze."</string>
     <string name="waex_ui_you_can_unlink_inactive_devices_here_t" formatted="false">"Neaktivne naprave lahko tukaj odklopite, da sprostite mesta za nove namestitve. Odklop trenutne naprave bo deaktiviral Pro na tem telefonu."</string>
     <string name="waex_ui_your_license_period_has_ended_pro_feat" formatted="false">"Vaše licenčno obdobje se je končalo. Funkcije Pro so trenutno zaklenjene."</string>
     <string name="waex_ui_your_previous_license_has_expired_ente" formatted="false">"Vaša prejšnja licenca je potekla. Vnesite nov ključ za podaljšanje."</string>
@@ -930,7 +930,7 @@ Znova zaženite WhatsApp, da uporabite spremembe?"</string>
     <string name="waex_ui_mute_all_incoming_notifications" formatted="false">"Utišaj vsa dohodna obvestila"</string>
     <string name="waex_ui_hide_online_status_typing_read_receipt" formatted="false">"Skrij status na spletu, tipkanje in potrdila o prebranem"</string>
     <string name="waex_ui_force_close_and_relaunch_whatsapp" formatted="false">"Prisili zapiranje in ponovno zagnanje WhatsApp"</string>
-    <string name="waex_ui_open_waex_settings_and_preferences" formatted="false">"Odpri nastavitve in preference WAEX"</string>
+    <string name="waex_ui_open_waex_settings_and_preferences" formatted="false">"Odpri nastavitve in preference Yamikaze"</string>
     <string name="waex_ui_deleted" formatted="false">"Izbrisano •"</string>
     <string name="waex_ui_contact" formatted="false">"Kontakt:"</string>
     <string name="waex_ui_number" formatted="false">"Številka:"</string>
@@ -955,13 +955,13 @@ Znova zaženite WhatsApp, da uporabite spremembe?"</string>
     <string name="waex_ui_could_not_reopen_whatsapp" formatted="false">"Ni bilo mogoče znova odpreti WhatsApp"</string>
     <string name="waex_ui_unable_to_restart_whatsapp" formatted="false">"Ni mogoče ponovno zagnati WhatsApp"</string>
     <string name="waex_ui_restart_operation_unavailable" formatted="false">"Operacija ponovnega zagona ni na voljo"</string>
-    <string name="waex_ui_restarting_whatsapp_and_waex" formatted="false">"Ponovni zagon WhatsApp in WAEX..."</string>
+    <string name="waex_ui_restarting_whatsapp_and_waex" formatted="false">"Ponovni zagon WhatsApp in Yamikaze..."</string>
     <string name="waex_ui_unable_to_restart_apps" formatted="false">"Ne morem znova zagnati aplikacij"</string>
-    <string name="waex_ui_unable_to_relaunch_waex" formatted="false">"Ne morem znova zagnati WAEX"</string>
+    <string name="waex_ui_unable_to_relaunch_waex" formatted="false">"Ne morem znova zagnati Yamikaze"</string>
     <string name="waex_ui_a_contact" formatted="false">"Stik"</string>
     <string name="waex_ui_no_internet" formatted="false">"Brez interneta"</string>
     <string name="waex_ui_ended" formatted="false">"Končano"</string>
-    <string name="waex_ui_your_wa_enhancer_preferences_changed_r" formatted="false">"Vaše nastavitve WA Enhancer so se spremenile. Ponovno zaženite WhatsApp, da jih uporabite."</string>
+    <string name="waex_ui_your_wa_enhancer_preferences_changed_r" formatted="false">"Vaše nastavitve Yamikaze so se spremenile. Ponovno zaženite WhatsApp, da jih uporabite."</string>
     <string name="waex_ui_restart_whatsapp_to_apply" formatted="false">"Ponovno zaženite WhatsApp, da uporabite:"</string>
     <string name="waex_ui_more" formatted="false">"več"</string>
     <string name="waex_ui_setting_1_s">"Nastavitev: %1$s"</string>
@@ -969,10 +969,10 @@ Znova zaženite WhatsApp, da uporabite spremembe?"</string>
     <string name="waex_ui_channel_recommendations_filter" formatted="false">"Filter priporočil kanalov"</string>
     <string name="waex_ui_anti_edit" formatted="false">"Anti urejanje"</string>
     <string name="waex_ui_media_status" formatted="false">"Status medijev"</string>
-    <string name="waex_ui_media_saved_v30" formatted="false">"Mediji shranjeni (WAEX)"</string>
+    <string name="waex_ui_media_saved_v30" formatted="false">"Mediji shranjeni (Yamikaze)"</string>
     <string name="waex_ui_media_save_failed_v30" formatted="false">"Ne morem shraniti te medijske datoteke"</string>
     <string name="waex_ui_media_export_in_progress_v36" formatted="false">"Izvoz medijev je že v teku"</string>
-    <string name="waex_ui_audio_saved_v36" formatted="false">"Zvočni posnetek shranjen (WAEX)"</string>
+    <string name="waex_ui_audio_saved_v36" formatted="false">"Zvočni posnetek shranjen (Yamikaze)"</string>
     <string name="waex_ui_audio_save_failed_v36" formatted="false">"Ni mogoče shraniti te zvočne datoteke"</string>
     <string name="waex_ui_call_audio_v36" formatted="false">"Klicni zvočni posnetek"</string>
     <string name="waex_ui_call_audio_if_supported_v36" formatted="false">"Če je podprto"</string>
@@ -988,11 +988,11 @@ Znova zaženite WhatsApp, da uporabite spremembe?"</string>
     <string name="waex_l10n_version_check_unavailable">"Preverjanje različice ni na voljo"</string>
     <string name="waex_l10n_recipient_unconfirmed">"Ni mogoče preveriti prejemnika klepeta"</string>
     <string name="waex_l10n_guard_unsupported">"Vaša različica WhatsApp (%1$s) ne ustreza konfiguriranim pravilom različic."</string>
-    <string name="waex_l10n_guard_rules_unavailable">"WAEX ni mogel prebrati svojih pravil različic iz tega procesa WhatsApp. Preverite, ali lahko WhatsApp dostopa do paketa WAEX in njegovih virov."</string>
-    <string name="waex_l10n_guard_prefs_unavailable">"WAEX ni mogel prebrati nastavitev združljivosti. Preverite most nastavitev in znova zaženite WhatsApp."</string>
-    <string name="waex_l10n_guard_version_unknown">"WAEX ni mogel določiti nameščene različice WhatsApp."</string>
-    <string name="waex_l10n_guard_paused">"Funkcije WAEX so za varnost začasno ustavljene. To ni potrditev funkcionalne združljivosti."</string>
-    <string name="waex_l10n_guard_review">"Odprite nastavitve WAEX za pregled težave. Ne omogočite zaobidenja različice samo zato, da bi prikrili napako dostopa."</string>
+    <string name="waex_l10n_guard_rules_unavailable">"Yamikaze ni mogel prebrati svojih pravil različic iz tega procesa WhatsApp. Preverite, ali lahko WhatsApp dostopa do paketa Yamikaze in njegovih virov."</string>
+    <string name="waex_l10n_guard_prefs_unavailable">"Yamikaze ni mogel prebrati nastavitev združljivosti. Preverite most nastavitev in znova zaženite WhatsApp."</string>
+    <string name="waex_l10n_guard_version_unknown">"Yamikaze ni mogel določiti nameščene različice WhatsApp."</string>
+    <string name="waex_l10n_guard_paused">"Funkcije Yamikaze so za varnost začasno ustavljene. To ni potrditev funkcionalne združljivosti."</string>
+    <string name="waex_l10n_guard_review">"Odprite nastavitve Yamikaze za pregled težave. Ne omogočite zaobidenja različice samo zato, da bi prikrili napako dostopa."</string>
     <string name="waex_l10n_last_report">"Zadnje poročilo (ni trenutno): %1$s"</string>
     <string name="waex_l10n_detail_active">"Vbrizgano in aktivno (%1$d/%2$d aktivnih ključev)"</string>
     <string name="waex_l10n_detail_init">"Vbrizgano • Inicijalizacija: %1$s"</string>
@@ -1083,7 +1083,7 @@ Znova zaženite WhatsApp, da uporabite spremembe?"</string>
     <string name="waex_ui_uses_the_openai_audio_transcriptions_r" formatted="false">"Uporablja obliko zahteve OpenAI /audio/transcriptions."</string>
     <string name="waex_ui_voice_note_is_too_long_to_transcribe" formatted="false">"Glasovni zapis je predolg za prepis."</string>
     <string name="waex_ui_voice_note_transcript" formatted="false">"Prepis glasovne opombe"</string>
-    <string name="waex_ui_waex_voice_transcripts" formatted="false">"WAEX glasovni prepisi"</string>
+    <string name="waex_ui_waex_voice_transcripts" formatted="false">"Yamikaze glasovni prepisi"</string>
     <string name="waex_ui_whatsapp_needs_microphone_access_to_di" formatted="false">"WhatsApp potrebuje dostop do mikrofona za narekovanje."</string>
     <string name="waex_ui_balanced_speed_and_accuracy" formatted="false">"Uravnotežena hitrost in natančnost"</string>
     <string name="waex_ui_cancel" formatted="false">"Prekliči"</string>

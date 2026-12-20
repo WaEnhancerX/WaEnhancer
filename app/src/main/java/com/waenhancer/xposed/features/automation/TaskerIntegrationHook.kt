@@ -1,3 +1,4 @@
+ // Modified for Yamikaze
 package com.waenhancer.xposed.features.automation
 
 import android.content.ActivityNotFoundException
@@ -165,7 +166,7 @@ class TaskerIntegrationHook(
     }
 
     companion object {
-        const val ACTION_SEND_MESSAGE = "com.waenhancer.MESSAGE_SENT"
-        const val ACTION_MESSAGE_RECEIVED = "com.waenhancer.MESSAGE_RECEIVED"
+        const val ACTION_SEND_MESSAGE = "com.yamikaze.MESSAGE_SENT"
+        const val ACTION_MESSAGE_RECEIVED = "com.yamikaze.MESSAGE_RECEIVED"
     }
 }

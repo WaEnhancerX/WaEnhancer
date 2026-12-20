@@ -1,0 +1,21 @@
+Yamikaze
+Copyright 2026 Nikhil Yadav (yadavnikhil03) (https://github.com/yadavnikhil03/Yamikaze)
+
+This product is a fork of and contains software originally developed by:
+WaEnhancerX (https://github.com/WaEnhancerX/WaEnhancerX)
+Copyright 2026 MubasharDev
+
+Licensed under the Apache License, Version 2.0 (the "License"); you may not
+use this file except in compliance with the License. You may obtain a copy of
+the License at http://www.apache.org/licenses/LICENSE-2.0.
+
+Summary of modifications in Yamikaze:
+- Rebranded application identity, UI labels, resources, and repository/update
+  links from WaEnhancerX (com.waenhancer) to Yamikaze (com.yamikaze).
+- Decoupled the build from the closed-source waex-licensing submodule and
+  removed upstream signing certificate restrictions so the project builds from
+  open-source code with standard Android/custom release keystores.
+- Provided open-source in-app equivalents for hooking engine/mode policies,
+  lazy hook coordination, custom AB property overrides, and UI item filters.
+- Retired upstream server-backed licensing, Telegram reporting, remote notice
+  fetching, and closed-source Pro-only stubs.

@@ -1,10 +1,18 @@
-package com.waenhancer.ui.screens.media
+ package com.waenhancer.ui.screens.media
 
+import com.waenhancer.ui.components.YamikazeBentoTile
+import com.waenhancer.ui.components.YamikazeCategoryJumpRow
+import com.waenhancer.ui.components.YamikazeMotion
+import com.waenhancer.ui.components.YamikazeQuickFilterBar
+import com.waenhancer.ui.components.YamikazeSegmentedCardRow
+import com.waenhancer.ui.components.YamikazeSurfaceCard
+import com.waenhancer.ui.components.neumorphicInset
+import kotlinx.coroutines.launch
+import androidx.compose.runtime.rememberCoroutineScope
 import com.waenhancer.utils.UiText
 
 import com.waenhancer.app.R
 import androidx.compose.ui.res.stringResource
-import com.waenhancer.ui.components.WaexProChip
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.relocation.BringIntoViewRequester
@@ -78,8 +86,6 @@ import com.waenhancer.ui.navigation.LocalWaexNavController
 import com.waenhancer.utils.LocalizationHelper
 import kotlinx.coroutines.delay
 import androidx.compose.foundation.BorderStroke
-import com.waenhancer.ui.navigation.LocalIsPro
-import com.waenhancer.ui.navigation.LocalOnActivatePro
 import com.waenhancer.ui.navigation.LocalWaexPreferenceManager
 import com.waenhancer.ui.navigation.Screen
 
@@ -94,20 +100,20 @@ fun MediaStatusHubScreen(targetEpoch: Int = 0) {
 
     val navController = LocalWaexNavController.current
     val listState = rememberLazyListState()
+    val coroutineScope = rememberCoroutineScope()
+    var activeJumpId by remember { mutableStateOf<String?>(null) }
 
     val preferenceManager = LocalWaexPreferenceManager.current
     val mediaKeys = remember {
         listOf(
             "statusdowload", "status_downloader", "videoquality", "imagequality",
-            "media_upload_quality", "send_audio_as_voice_status", "status_video_splitter", "file_size_spoofer",
+            "media_upload_quality",
             "download_profile", "download_video_note",
             "downloadviewonce", "download_view_once", "media_preview", "enable_media_preview",
             "parallel_downloading"
         )
     }
 
-    val isPro = LocalIsPro.current
-    val onActivatePro = LocalOnActivatePro.current
     val expandedSections = remember { mutableStateMapOf<String, Boolean>() }
 
     val mediaGroups = remember {
@@ -156,10 +162,7 @@ fun MediaStatusHubScreen(targetEpoch: Int = 0) {
                 preferenceManager.getBoolean(storedKey, false)
             }
         }
-        val fallback = if (key == "send_audio_as_voice_status") {
-            preferenceManager.getBoolean("voice_status_enhancement", false)
-        } else false
-        return preferenceManager.getBoolean(key, fallback)
+        return preferenceManager.getBoolean(key, false)
     }
 
     val settingsState = remember(preferenceManager, targetEpoch) {
@@ -204,76 +207,79 @@ fun MediaStatusHubScreen(targetEpoch: Int = 0) {
         }
     }
 
+    var filterQuery by remember { mutableStateOf("") }
+
     LazyColumn(
         state = listState,
         modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(top = 16.dp, bottom = 100.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp)
+        contentPadding = PaddingValues(top = 16.dp, bottom = 112.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        // Quick Card for Advanced Call Recording
-        item(key = "card_call_recording") {
-            Surface(
-                shape = radius.cardShape,
-                color = colors.surfaceDim,
-                border = BorderStroke(1.dp, colors.outlineVariant.copy(alpha = 0.5f)),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = spacing.pageMargin)
-                    .clickable { navController.navigateTo(Screen.CallRecordingSettings) }
+        item(key = "filter_bar") {
+            Column(
+                modifier = Modifier.padding(horizontal = spacing.pageMargin),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
-                Row(
-                    modifier = Modifier.padding(16.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Box(
-                        modifier = Modifier
-                            .size(36.dp)
-                            .clip(radius.defaultShape)
-                            .background(colors.primary.copy(alpha = 0.1f)),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Icon(
-                            imageVector = WaexIcons.Mic,
-                            contentDescription = null,
-                            tint = colors.primary,
-                            modifier = Modifier.size(18.dp)
-                        )
-                    }
-                    Spacer(modifier = Modifier.width(12.dp))
-                    Column(
-                        modifier = Modifier.weight(1f),
-                        verticalArrangement = Arrangement.spacedBy(4.dp)
-                    ) {
-                        Text(
-                            text = stringResource(R.string.call_recording_config_title),
-                            style = typography.bodyLg,
-                            fontWeight = FontWeight.SemiBold,
-                            color = colors.onSurface
-                        )
-                        Text(
-                            text = stringResource(R.string.call_recording_config_desc),
-                            style = typography.bodyMd,
-                            color = colors.onSurfaceVariant
-                        )
-                    }
-                    Icon(
-                        imageVector = WaexIcons.ChevronRight,
-                        contentDescription = null,
-                        tint = colors.onSurfaceVariant,
-                        modifier = Modifier.size(16.dp)
+                YamikazeQuickFilterBar(
+                    query = filterQuery,
+                    onQueryChange = { filterQuery = it },
+                    placeholder = "Filter media & download tools..."
+                )
+                if (filterQuery.isBlank() && mediaGroups.size > 1) {
+                    YamikazeCategoryJumpRow(
+                        categories = mediaGroups.map {
+                            it.title to LocalizationHelper.getLocalizedSectionTitle(context, it.title)
+                        },
+                        activeId = activeJumpId,
+                        onSelect = { groupId ->
+                            activeJumpId = groupId
+                            expandedSections[groupId] = true
+                            val idx = mediaGroups.indexOfFirst { it.title == groupId }
+                            if (idx >= 0) {
+                                coroutineScope.launch { listState.animateScrollToItem(2 + (idx * 2)) }
+                            }
+                        }
                     )
                 }
             }
         }
 
-        // Media setting cards with sticky headers
+        if (filterQuery.isBlank()) {
+            item(key = "card_call_recording") {
+                YamikazeBentoTile(
+                    title = stringResource(R.string.call_recording_config_title),
+                    subtitle = stringResource(R.string.call_recording_config_desc),
+                    icon = WaexIcons.Mic,
+                    badge = "STUDIO",
+                    darkSpotlight = true,
+                    onClick = { navController.navigateTo(Screen.CallRecordingSettings) },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = spacing.pageMargin)
+                )
+            }
+        }
+
+        val normalizedQuery = filterQuery.trim()
         mediaGroups.forEach { group ->
-            val isExpanded = expandedSections[group.title] ?: true
+            val filteredItems = if (normalizedQuery.isEmpty()) {
+                group.items
+            } else {
+                group.items.filter { item ->
+                    LocalizationHelper.getTitle(context, item).contains(normalizedQuery, ignoreCase = true) ||
+                        LocalizationHelper.getDesc(context, item).contains(normalizedQuery, ignoreCase = true)
+                }
+            }
+            if (filteredItems.isEmpty()) return@forEach
+            val isExpanded = if (normalizedQuery.isNotEmpty()) true else (expandedSections[group.title] ?: true)
+            val activeCount = filteredItems.count { settingsState[it.key] == true }
             stickyHeader(key = "header_${group.title}") {
                 WaexCategoryHeader(
                     title = LocalizationHelper.getLocalizedSectionTitle(context, group.title),
                     icon = group.icon,
                     isExpanded = isExpanded,
+                    activeCount = activeCount,
+                    totalCount = filteredItems.size,
                     onToggleExpand = {
                         expandedSections[group.title] = !isExpanded
                     }
@@ -283,20 +289,16 @@ fun MediaStatusHubScreen(targetEpoch: Int = 0) {
             item(key = "card_${group.title}") {
                 AnimatedVisibility(
                     visible = isExpanded,
-                    enter = expandVertically(tween(250)) + fadeIn(tween(250)),
-                    exit = shrinkVertically(tween(250)) + fadeOut(tween(200))
+                    enter = expandVertically(YamikazeMotion.defaultSpatial()) + fadeIn(YamikazeMotion.fastEffects()),
+                    exit = shrinkVertically(YamikazeMotion.defaultSpatial()) + fadeOut(YamikazeMotion.fastEffects())
                 ) {
-                    Surface(
-                        shape = radius.cardShape,
-                        color = colors.surfaceDim,
-                        border = BorderStroke(1.dp, colors.outlineVariant.copy(alpha = 0.5f)),
+                    Column(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(horizontal = spacing.pageMargin)
+                            .padding(horizontal = spacing.pageMargin),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                    Column {
-                        group.items.forEachIndexed { index, item ->
-                            val isLocked = item.isPro && !isPro
+                        filteredItems.forEachIndexed { index, item ->
                             val isHighlighted = navController.highlightTargetKey == item.key
                             val bringIntoViewRequester = remember { BringIntoViewRequester() }
                             if (isHighlighted) {
@@ -312,25 +314,25 @@ fun MediaStatusHubScreen(targetEpoch: Int = 0) {
                             )
                             val locTitle = LocalizationHelper.getTitle(context, item)
                             val locDesc = LocalizationHelper.getDesc(context, item)
+                            YamikazeSegmentedCardRow(
+                                index = index,
+                                count = filteredItems.size,
+                                isActive = settingsState[item.key] == true,
+                                onClick = {
+                                    val currentVal = settingsState[item.key] ?: false
+                                    updatePreference(item.key, !currentVal)
+                                }
+                            ) {
                             Box(
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .bringIntoViewRequester(bringIntoViewRequester)
                                     .background(highlightBgColor)
-                                    .clickable {
-                                        if (isLocked) {
-                                            onActivatePro()
-                                        } else {
-                                            val currentVal = settingsState[item.key] ?: false
-                                            updatePreference(item.key, !currentVal)
-                                        }
-                                    }
                             ) {
                                 Row(
                                     modifier = Modifier
                                         .fillMaxWidth()
-                                        .padding(horizontal = 16.dp, vertical = 14.dp)
-                                        .then(if (isLocked) Modifier.alpha(0.6f) else Modifier),
+                                        .padding(horizontal = 16.dp, vertical = 14.dp),
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
                                     Column(
@@ -343,24 +345,17 @@ fun MediaStatusHubScreen(targetEpoch: Int = 0) {
                                             fontWeight = FontWeight.Medium,
                                             color = colors.onSurface
                                         )
-                                        val reqPro = stringResource(R.string.requires_pro_label)
                                         Text(
-                                            text = if (isLocked) "$locDesc • $reqPro" else locDesc,
+                                            text = locDesc,
                                             style = typography.bodyMd,
                                             color = colors.onSurfaceVariant,
                                             fontSize = 12.sp
                                         )
                                     }
                                     StitchSwitch(
-                                        checked = if (isLocked) false else (settingsState[item.key] ?: false),
-                                        onCheckedChange = if (isLocked) null else { isChecked -> updatePreference(item.key, isChecked) },
-                                        enabled = !isLocked
-                                    )
-                                }
-                                if (item.isPro) {
-                                    WaexProChip(
-                                        isUnlocked = isPro,
-                                        modifier = Modifier.align(Alignment.TopEnd)
+                                        checked = settingsState[item.key] ?: false,
+                                        onCheckedChange = { isChecked -> updatePreference(item.key, isChecked) },
+                                        enabled = true
                                     )
                                 }
                             }
@@ -368,8 +363,8 @@ fun MediaStatusHubScreen(targetEpoch: Int = 0) {
                                 Column(
                                     modifier = Modifier
                                         .fillMaxWidth()
-                                        .padding(horizontal = 16.dp, vertical = 6.dp)
-                                        .background(colors.surfaceContainerLow.copy(alpha = 0.6f), radius.defaultShape)
+                                        .padding(start = 16.dp, end = 16.dp, bottom = 12.dp)
+                                        .neumorphicInset(cornerRadius = 14.dp, depth = 3.5.dp)
                                         .padding(12.dp),
                                     verticalArrangement = Arrangement.spacedBy(8.dp)
                                 ) {
@@ -418,8 +413,8 @@ fun MediaStatusHubScreen(targetEpoch: Int = 0) {
                                 Column(
                                     modifier = Modifier
                                         .fillMaxWidth()
-                                        .padding(horizontal = 16.dp, vertical = 6.dp)
-                                        .background(colors.surfaceContainerLow.copy(alpha = 0.6f), radius.defaultShape)
+                                        .padding(start = 16.dp, end = 16.dp, bottom = 12.dp)
+                                        .neumorphicInset(cornerRadius = 14.dp, depth = 3.5.dp)
                                         .padding(12.dp),
                                     verticalArrangement = Arrangement.spacedBy(8.dp)
                                 ) {
@@ -468,8 +463,8 @@ fun MediaStatusHubScreen(targetEpoch: Int = 0) {
                                 Column(
                                     modifier = Modifier
                                         .fillMaxWidth()
-                                        .padding(horizontal = 16.dp, vertical = 6.dp)
-                                        .background(colors.surfaceContainerLow.copy(alpha = 0.6f), radius.defaultShape)
+                                        .padding(start = 16.dp, end = 16.dp, bottom = 12.dp)
+                                        .neumorphicInset(cornerRadius = 14.dp, depth = 3.5.dp)
                                         .padding(12.dp),
                                     verticalArrangement = Arrangement.spacedBy(8.dp)
                                 ) {
@@ -547,12 +542,9 @@ fun MediaStatusHubScreen(targetEpoch: Int = 0) {
                                     }
                                 }
                             }
-                            if (index < group.items.lastIndex) {
-                                HorizontalDivider(thickness = 0.8.dp, color = colors.outlineVariant.copy(alpha = 0.4f), modifier = Modifier.padding(horizontal = 16.dp))
                             }
                         }
                     }
-                }
                 }
             }
         }

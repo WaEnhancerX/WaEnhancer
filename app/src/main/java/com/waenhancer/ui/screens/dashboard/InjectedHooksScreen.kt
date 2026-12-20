@@ -195,8 +195,8 @@ fun InjectedHooksScreen(
                             modifier = Modifier
                                 .size(32.dp)
                                 .clip(CircleShape)
-                                .background(colors.surfaceDim)
-                                .border(1.dp, colors.outlineVariant, CircleShape)
+                                .background(colors.surfaceContainer)
+                                .border(0.85.dp, colors.outlineVariant.copy(alpha = 0.65f), CircleShape)
                                 .clickable {
                                     TargetAppManager.syncHooks(context, listOf(packageName))
                                     refreshTrigger++
@@ -250,10 +250,10 @@ fun InjectedHooksScreen(
                     singleLine = true,
                     shape = radius.defaultShape,
                     colors = OutlinedTextFieldDefaults.colors(
-                        focusedContainerColor = colors.surfaceDim,
-                        unfocusedContainerColor = colors.surfaceDim,
+                        focusedContainerColor = colors.surfaceContainer,
+                        unfocusedContainerColor = colors.surfaceContainer,
                         focusedBorderColor = colors.primary,
-                        unfocusedBorderColor = colors.outlineVariant
+                        unfocusedBorderColor = colors.outlineVariant.copy(alpha = 0.7f)
                     )
                 )
             }
@@ -270,10 +270,10 @@ fun InjectedHooksScreen(
                         Box(
                             modifier = Modifier
                                 .clip(radius.smShape)
-                                .background(if (isSelected) colors.primary else colors.surfaceDim)
+                                .background(if (isSelected) colors.primaryContainer else colors.surfaceContainer)
                                 .border(
-                                    1.dp,
-                                    if (isSelected) colors.primary else colors.outlineVariant,
+                                    0.85.dp,
+                                    if (isSelected) colors.primary else colors.outlineVariant.copy(alpha = 0.65f),
                                     radius.smShape
                                 )
                                 .clickable { selectedCategory = category }
@@ -283,7 +283,7 @@ fun InjectedHooksScreen(
                                 text = InternalLabels.text(category),
                                 style = typography.labelSm,
                                 fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
-                                color = if (isSelected) colors.onPrimary else colors.onSurface,
+                                color = if (isSelected) colors.onPrimaryContainer else colors.onSurfaceVariant,
                                 fontSize = 12.sp
                             )
                         }

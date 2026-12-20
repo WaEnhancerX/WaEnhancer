@@ -1,3 +1,4 @@
+// Modified for Yamikaze
 package com.waenhancer.ui.screens.settings
 
 import com.waenhancer.app.R
@@ -179,7 +180,7 @@ fun ChangelogScreen() {
                 activeDownload = release to asset
             } else if (release.downloadUrl != null) {
                 activeDownload = release to WaexAsset(
-                    name = "WaEnhancerX-${release.tagName}.apk",
+                    name = "Yamikaze-${release.tagName}.apk",
                     downloadUrl = release.downloadUrl!!,
                     size = release.downloadSize
                 )

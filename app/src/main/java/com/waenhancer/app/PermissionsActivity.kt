@@ -1,3 +1,4 @@
+// Modified for Yamikaze
 package com.waenhancer.app
 
 import com.waenhancer.app.R
@@ -486,7 +487,7 @@ fun PermissionsScreen(
                             horizontalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
                             Text(
-                                text = UiText.get(R.string.waex_ui_continue_to_waenhancerx, "Continue to WaEnhancerX"),
+                                text = UiText.get(R.string.waex_ui_continue_to_waenhancerx, "Continue to Yamikaze"),
                                 style = typography.bodyLg,
                                 fontWeight = FontWeight.Bold
                             )

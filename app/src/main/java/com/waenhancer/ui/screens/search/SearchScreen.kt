@@ -1,6 +1,7 @@
-package com.waenhancer.ui.screens.search
+ package com.waenhancer.ui.screens.search
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -18,7 +19,10 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import com.waenhancer.ui.components.YamikazeSectionLabel
+import com.waenhancer.ui.components.neumorphicRaised
+import com.waenhancer.ui.components.yamikazePressable
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -68,12 +72,75 @@ private data class SearchableDestination(
 
 private val screenDestinations = listOf(
     SearchableDestination(
+        title = "Module Settings & Appearance",
+        description = "Theme (Light, Dark, Monet), interface size, language, and hooking mode",
+        tabLabel = "Module",
+        keywords = "theme monet dark light system color appearance interface size font language hooking mode module",
+        screen = Screen.ModuleSettings
+    ),
+    SearchableDestination(
         title = "Backup app settings",
         description = "Export one WhatsApp's settings and restore them into another clone or reinstall",
         tabLabel = "Module",
         keywords = "backup restore export import settings preferences shared prefs migrate transfer " +
             "clone reinstall appearance data usage auto download move copy savefile waexprefs",
         screen = Screen.TargetPrefsBackup
+    ),
+    SearchableDestination(
+        title = "Update settings",
+        description = "Release channel (Stable, Beta, Nightly), auto-check frequency, and update behavior",
+        tabLabel = "Updates",
+        keywords = "update updates release channel stable beta nightly check frequency downgrade",
+        screen = Screen.UpdateSettings
+    ),
+    SearchableDestination(
+        title = "Supported WhatsApp versions",
+        description = "Compatibility rules, version checks, and WhatsApp APK downloader/installer",
+        tabLabel = "System",
+        keywords = "supported versions compatibility bypass rules apk install whatsapp version",
+        screen = Screen.SupportedVersions
+    ),
+    SearchableDestination(
+        title = "Deleted messages vault",
+        description = "Browse preserved anti-revoke messages and restored chats",
+        tabLabel = "Privacy",
+        keywords = "deleted messages anti revoke vault preserved chats history",
+        screen = Screen.DeletedMessages
+    ),
+    SearchableDestination(
+        title = "System health & diagnostics",
+        description = "Inspect LSPosed scope, framework status, Hide My Applist, and DenyList",
+        tabLabel = "System",
+        keywords = "system health diagnostics root lsposed hma hide my applist denylist zygisk",
+        screen = Screen.SystemHealth
+    ),
+    SearchableDestination(
+        title = "Custom AB props",
+        description = "Override WhatsApp A/B experiment properties",
+        tabLabel = "Module",
+        keywords = "custom ab props flags experiments overrides",
+        screen = Screen.CustomAbProps
+    ),
+    SearchableDestination(
+        title = "Changelog",
+        description = "Browse Yamikaze release notes and version history",
+        tabLabel = "Updates",
+        keywords = "changelog release notes history version",
+        screen = Screen.Changelog
+    ),
+    SearchableDestination(
+        title = "Report an issue",
+        description = "Copy environment details, export redacted diagnostics, and open GitHub Issues",
+        tabLabel = "Support",
+        keywords = "report issue bug diagnostics logs support github",
+        screen = Screen.ReportIssue
+    ),
+    SearchableDestination(
+        title = "About & Credits",
+        description = "Maintainer info, upstream attribution, contributors, and Apache 2.0 license",
+        tabLabel = "About",
+        keywords = "about credits maintainer contributor nikhil yadav yadavnikhil03 mubashar license github",
+        screen = Screen.About
     )
 )
 
@@ -144,22 +211,23 @@ fun SearchScreen() {
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(72.dp)
+                            .height(64.dp)
                             .padding(horizontal = spacing.pageMargin),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        IconButton(
-                            onClick = navController::popBack,
+                        Box(
                             modifier = Modifier
-                                .size(44.dp)
-                                .clip(CircleShape)
-                                .background(colors.surfaceContainerHigh)
+                                .size(40.dp)
+                                .neumorphicRaised(cornerRadius = 13.dp, elevation = 4.dp)
+                                .clip(RoundedCornerShape(13.dp))
+                                .yamikazePressable(onClick = navController::popBack),
+                            contentAlignment = Alignment.Center
                         ) {
                             Icon(
                                 imageVector = WaexIcons.Back,
                                 contentDescription = UiText.get(R.string.action_back, "Back"),
                                 tint = colors.onSurface,
-                                modifier = Modifier.size(20.dp)
+                                modifier = Modifier.size(19.dp)
                             )
                         }
                         Spacer(modifier = Modifier.width(10.dp))
@@ -170,6 +238,10 @@ fun SearchScreen() {
                             modifier = Modifier.weight(1f)
                         )
                     }
+                    HorizontalDivider(
+                        thickness = 0.5.dp,
+                        color = colors.outlineVariant.copy(alpha = 0.55f)
+                    )
                 }
             }
         },
@@ -211,18 +283,11 @@ fun SearchScreen() {
                             SearchResultRow(
                                 preference = preference,
                                 onClick = {
-                                    if (
-                                        preference.key == "pro_features_unlock" ||
-                                        preference.key == "license_verification"
-                                    ) {
-                                        navController.navigateTo(Screen.LicenseActivation)
-                                    } else {
-                                        navController.navigateToPreference(
-                                            tabIndex = preference.tabIndex,
-                                            subTabId = preference.subTabId,
-                                            preferenceKey = preference.key
-                                        )
-                                    }
+                                    navController.navigateToPreference(
+                                        tabIndex = preference.tabIndex,
+                                        subTabId = preference.subTabId,
+                                        preferenceKey = preference.key
+                                    )
                                 }
                             )
                         }
@@ -237,30 +302,14 @@ fun SearchScreen() {
 private fun SearchSectionHeader(section: String) {
     val colors = WaexTheme.colors
     val spacing = WaexTheme.spacing
-    val typography = WaexTheme.typography
 
-    Column(
+    Box(
         modifier = Modifier
             .fillMaxWidth()
             .background(colors.background)
-            .padding(top = 12.dp)
+            .padding(horizontal = spacing.pageMargin, vertical = 10.dp)
     ) {
-        Text(
-            text = section,
-            style = typography.labelLg,
-            fontWeight = FontWeight.SemiBold,
-            color = colors.primary,
-            modifier = Modifier.padding(
-                start = spacing.pageMargin,
-                end = spacing.pageMargin,
-                bottom = 10.dp
-            )
-        )
-        HorizontalDivider(
-            color = colors.outlineVariant,
-            thickness = 1.dp,
-            modifier = Modifier.padding(horizontal = spacing.pageMargin)
-        )
+        YamikazeSectionLabel(title = section)
     }
 }
 

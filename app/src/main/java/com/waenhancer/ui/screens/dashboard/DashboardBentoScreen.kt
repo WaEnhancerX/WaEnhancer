@@ -1,3 +1,4 @@
+ // Modified for Yamikaze
 package com.waenhancer.ui.screens.dashboard
 
 import com.waenhancer.app.R
@@ -100,7 +101,7 @@ fun DashboardBentoScreen() {
                         )
                         Spacer(modifier = Modifier.width(spacing.stackSm))
                         Text(
-                            text = "WaEnhancerX",
+                            text = "Yamikaze",
                             style = typography.headlineMd,
                             fontWeight = FontWeight.SemiBold,
                             color = colors.onSurface,
@@ -184,7 +185,7 @@ fun DashboardBentoScreen() {
                     }
                     Column(
                         horizontalAlignment = Alignment.CenterHorizontally,
-                        modifier = Modifier.clickable { navController.navigateTo(Screen.LicenseActivation) }
+                        modifier = Modifier.clickable { navController.navigateTo(Screen.ReportIssue) }
                     ) {
                         Icon(
                             imageVector = WaexIcons.ContactSupport,
@@ -233,7 +234,7 @@ fun DashboardBentoScreen() {
                                     .fillMaxSize()
                                     .alpha(alphaAnim)
                                     .background(colors.success, CircleShape)
-                                    .border(2.dp, Color.White, CircleShape)
+                                    .border(2.dp, colors.surface, CircleShape)
                             )
                         }
                         Spacer(modifier = Modifier.width(10.dp))
@@ -484,7 +485,7 @@ fun DashboardBentoScreen() {
                 WaexBentoItemMobile(
                     title = UiText.get(R.string.catalog_tab_media, "Media"),
                     icon = WaexIcons.Image,
-                    chips = listOf(UiText.get(R.string.waex_ui_hd_upload, "HD Upload"), UiText.get(R.string.waex_ui_status_download, "Status Download"), UiText.get(R.string.feat_anti_view_once_title, "Unlimited View Once"), UiText.get(R.string.feat_send_audio_as_voice_status_title, "Audio to Voice Status")),
+                    chips = listOf(UiText.get(R.string.waex_ui_hd_upload, "HD Upload"), UiText.get(R.string.waex_ui_status_download, "Status Download"), UiText.get(R.string.feat_anti_view_once_title, "Unlimited View Once")),
                     onManageClick = { navController.navigateTo(Screen.MediaStatusHub) }
                 )
 

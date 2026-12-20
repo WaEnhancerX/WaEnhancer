@@ -48,7 +48,7 @@ jobs:
         shell: bash
         env:
           GITHUB_TOKEN: ${{ github.token }}
-          CONTRIBUTORS_API_URL: ${{ vars.WAEX_CONTRIBUTORS_API_URL }}
+          CONTRIBUTORS_API_URL: ${{ vars.YAMIKAZE_CONTRIBUTORS_API_URL }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
           PR_AUTHOR_ID: ${{ github.event.pull_request.user.id }}
           PR_AUTHOR_TYPE: ${{ github.event.pull_request.user.type }}
@@ -91,7 +91,6 @@ jobs:
     if: needs.gate.outputs.decision == 'proceed'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
-    environment: ai-review
     permissions:
       contents: read
       pull-requests: write
@@ -124,11 +123,11 @@ jobs:
         shell: bash
         env:
           GITHUB_TOKEN: ${{ github.token }}
-          REVIEW_PROVIDER: ${{ vars.WAEX_REVIEW_PROVIDER }}
+          REVIEW_PROVIDER: ${{ vars.YAMIKAZE_REVIEW_PROVIDER }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          REVIEW_MODEL: ${{ vars.WAEX_REVIEW_MODEL }}
-          REVIEW_MIN_CONFIDENCE: ${{ vars.WAEX_REVIEW_MIN_CONFIDENCE }}
+          REVIEW_MODEL: ${{ vars.YAMIKAZE_REVIEW_MODEL }}
+          REVIEW_MIN_CONFIDENCE: ${{ vars.YAMIKAZE_REVIEW_MIN_CONFIDENCE }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
           PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           REVIEW_COMMENT_FILE: ${{ runner.temp }}/review-comment.md
@@ -145,8 +144,8 @@ jobs:
           COMMENT_FILE: ${{ runner.temp }}/review-comment.md
           PAYLOAD_FILE: ${{ runner.temp }}/review-payload.json
           CHECK_FILE: ${{ runner.temp }}/review-check.json
-          # Optional: reviews and review comments are posted as this account (for example waex-bot).
-          REVIEW_TOKEN: ${{ secrets.WAEX_BOT_TOKEN }}
+          # Optional: reviews and review comments are posted as this account (for example yamikaze-bot).
+          REVIEW_TOKEN: ${{ secrets.YAMIKAZE_BOT_TOKEN }}
         run: bash scripts/release/publish_review.sh
 
   merge:
@@ -155,6 +154,8 @@ jobs:
     if: needs.review.outputs.verdict == 'approve'
     runs-on: ubuntu-24.04
     timeout-minutes: 35
+    env:
+      YAMIKAZE_APP_ID: ${{ secrets.YAMIKAZE_APP_ID }}
     permissions:
       contents: read
       pull-requests: write
@@ -176,10 +177,11 @@ jobs:
 
       - name: Create a short-lived token for the merge app
         id: app-token
+        if: env.YAMIKAZE_APP_ID != ''
         uses: actions/create-github-app-token@v1
         with:
-          app-id: ${{ secrets.WAEX_APP_ID }}
-          private-key: ${{ secrets.WAEX_APP_PRIVATE_KEY }}
+          app-id: ${{ env.YAMIKAZE_APP_ID }}
+          private-key: ${{ secrets.YAMIKAZE_APP_PRIVATE_KEY }}
           permission-contents: write
           permission-pull-requests: write
 
@@ -187,10 +189,10 @@ jobs:
         id: merge
         shell: bash
         env:
-          MERGE_TOKEN: ${{ steps.app-token.outputs.token }}
+          MERGE_TOKEN: ${{ steps.app-token.outputs.token || github.token }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
           REVIEWED_SHA: ${{ needs.review.outputs.reviewed_sha }}
-          REQUIRED_CHECK: ${{ vars.WAEX_QA_CHECK_NAME }}
+          REQUIRED_CHECK: ${{ vars.YAMIKAZE_QA_CHECK_NAME }}
         run: python3 scripts/release/merge_pr.py
 
       - name: Hold the PR for a maintainer

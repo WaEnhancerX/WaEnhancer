@@ -1,3 +1,4 @@
+ // Modified for Yamikaze
 package com.waenhancer.xposed.core;
 
 import android.app.Activity;
@@ -12,16 +13,6 @@ import com.waenhancer.hooking.HookingEngine.Installation;
 import com.waenhancer.hooking.LazyHookCoordinator;
 import com.waenhancer.hooking.ScreenScopedFeature;
 import com.waenhancer.licensing.customprops.CustomAbPropsRuntime;
-import com.waenhancer.licensing.features.AudioToVoiceStatusFeature;
-import com.waenhancer.licensing.features.BootloaderSpooferFeature;
-import com.waenhancer.licensing.features.CustomEmojisFeature;
-import com.waenhancer.licensing.features.DeviceDefaultEmojisFeature;
-import com.waenhancer.licensing.features.FileSizeSpooferFeature;
-import com.waenhancer.licensing.features.MessageBomberFeature;
-import com.waenhancer.licensing.features.NewChatFeature;
-import com.waenhancer.licensing.features.PlayIntegrityBypassHook;
-import com.waenhancer.licensing.features.StatusSplitterFeature;
-import com.waenhancer.licensing.features.UnlockWaPlusFeature;
 import com.waenhancer.xposed.core.devkit.DexCacheManager;
 import com.waenhancer.xposed.core.devkit.DexSearchEngine;
 import com.waenhancer.xposed.bridge.client.HookProviderIpc;
@@ -187,12 +178,8 @@ public final class FeatureRegistry {
         this.reportingContext = context.getApplicationContext() != null
                 ? context.getApplicationContext() : context;
         this.reportingPackage = this.reportingContext.getPackageName();
-        // The provider resolves entitlement in the module process. Never ask LicenseManager
-        // with the injected WhatsApp context: that would read WhatsApp's unrelated private
-        // preferences and incorrectly downgrade Lightweight to Maximum.
-        final boolean isProActive = prefs.getBoolean("waex_pro_active", false);
         String storedHookingMode = prefs.getString(HookingModePolicy.KEY, HookingModePolicy.BALANCED);
-        this.hookingMode = HookingModePolicy.normalize(storedHookingMode, isProActive);
+        this.hookingMode = HookingModePolicy.normalize(storedHookingMode, true);
         if (HookingModePolicy.CUSTOMIZED.equals(this.hookingMode)) {
             try {
                 JSONObject custom = new JSONObject(prefs.getString(
@@ -204,26 +191,6 @@ public final class FeatureRegistry {
                 }
             } catch (Throwable ignored) { HookErrors.swallowed("FeatureRegistry", ignored); }
         }
-        try {
-            BootloaderSpooferFeature.install(context, classLoader, prefs);
-            features.add(new FeatureEntry("Bootloader Spoofing & Integrity", "BootloaderSpooferFeature", "Licensing", "ACTIVE"));
-        } catch (Throwable t) {
-            FeatureEntry entry = new FeatureEntry("Bootloader Spoofing & Integrity", "BootloaderSpooferFeature", "Licensing", "FAILED");
-            entry.error = t.getMessage();
-            features.add(entry);
-        }
-
-        try {
-            if (prefs.getBoolean(BootloaderSpooferFeature.ENABLED, true)) {
-                PlayIntegrityBypassHook.install(context, classLoader, prefs);
-                features.add(new FeatureEntry("Play Integrity & Roadblock Bypass", "PlayIntegrityBypassHook", "Licensing", "ACTIVE"));
-            }
-        } catch (Throwable t) {
-            FeatureEntry entry = new FeatureEntry("Play Integrity & Roadblock Bypass", "PlayIntegrityBypassHook", "Licensing", "FAILED");
-            entry.error = t.getMessage();
-            features.add(entry);
-        }
-
         // ==========================================
         // Unified Global Feature & Policy Registry
         // (Every hook/feature, its mode policies, activation condition, and factory defined in one place)
@@ -368,39 +335,6 @@ public final class FeatureRegistry {
                 () -> true,
                 () -> new ChatLimitsBypassHook(context, classLoader, prefs));
 
-        try {
-            boolean deviceEmojis = prefs.getBoolean("disable_defemojis", false)
-                    || prefs.getBoolean(context.getPackageName() + ":disable_defemojis", false);
-            if (deviceEmojis) {
-                DeviceDefaultEmojisFeature.install(context, classLoader, prefs,
-                        (cacheKey, query) -> DexSearchEngine.getInstance().findClassWithCache(
-                                context, classLoader, cacheKey, query::execute));
-                features.add(new FeatureEntry("Device Default Emojis", "DeviceDefaultEmojisFeature", "Conversation", "ACTIVE"));
-            } else {
-                features.add(new FeatureEntry("Device Default Emojis", "DeviceDefaultEmojisFeature", "Conversation", "DISABLED"));
-            }
-
-            // Custom Emojis requires device emojis to be turned off
-            String pkg = context.getPackageName();
-            boolean customEmojis = !deviceEmojis && (
-                    prefs.getBoolean("custom_emojis", false)
-                    || prefs.getBoolean("custom_emoji_enabled", false)
-                    || prefs.getBoolean(pkg + ":custom_emojis", false)
-                    || prefs.getBoolean(pkg + ":custom_emoji_enabled", false));
-            if (customEmojis) {
-                CustomEmojisFeature.install(context, classLoader, prefs,
-                        (cacheKey, query) -> DexSearchEngine.getInstance().findClassWithCache(
-                                context, classLoader, cacheKey, query::execute));
-                features.add(new FeatureEntry("Custom Emojis", "CustomEmojisFeature", "Conversation", "ACTIVE"));
-            } else {
-                features.add(new FeatureEntry("Custom Emojis", "CustomEmojisFeature", "Conversation", "DISABLED"));
-            }
-        } catch (Throwable t) {
-            FeatureEntry entry = new FeatureEntry("Custom Emojis", "CustomEmojisFeature", "Conversation", "FAILED");
-            entry.error = t.getMessage();
-            features.add(entry);
-        }
-
         registerFeature(DoubleTapReactionHook.class, "Conversation",
                 () -> prefs.getBoolean("doubletap2like", false),
                 () -> new DoubleTapReactionHook(context, classLoader, prefs));
@@ -415,24 +349,6 @@ public final class FeatureRegistry {
 
         registerFeature(MinorFixesHook.class, "Conversation",
                 () -> new MinorFixesHook(context, classLoader, prefs));
-
-        try {
-            boolean installed = NewChatFeature.install(classLoader, prefs);
-            features.add(new FeatureEntry("New Chat", "NewChatFeature", "Conversation",
-                    installed ? "ACTIVE" : "DISABLED"));
-        } catch (Throwable t) {
-            FeatureEntry entry = new FeatureEntry("New Chat", "NewChatFeature", "Conversation", "FAILED");
-            entry.error = t.getMessage();
-            features.add(entry);
-        }
-        try {
-            MessageBomberFeature.install(context, classLoader, prefs);
-            features.add(new FeatureEntry("Message Bomber", "MessageBomberFeature", "Conversation", "ACTIVE"));
-        } catch (Throwable t) {
-            FeatureEntry entry = new FeatureEntry("Message Bomber", "MessageBomberFeature", "Conversation", "FAILED");
-            entry.error = t.getMessage();
-            features.add(entry);
-        }
 
         // Homescreen & Layout Controls
         registerFeature(HomeScreenHeaderActionsHook.class, "Customization",
@@ -494,31 +410,6 @@ public final class FeatureRegistry {
 
         registerFeature(VoiceDictationHook.class, "Media",
                 () -> new VoiceDictationHook(context, classLoader, prefs));
-
-        try {
-            AudioToVoiceStatusFeature.install(context, classLoader, prefs);
-            features.add(new FeatureEntry("Audio to Voice Status", "AudioToVoiceStatusFeature", "Media", "ACTIVE"));
-        } catch (Throwable t) {
-            FeatureEntry entry = new FeatureEntry("Audio to Voice Status", "AudioToVoiceStatusFeature", "Media", "FAILED");
-            entry.error = t.getMessage();
-            features.add(entry);
-        }
-        try {
-            StatusSplitterFeature.install(context, classLoader, prefs);
-            features.add(new FeatureEntry("Status Splitter", "StatusSplitterFeature", "Media", "ACTIVE"));
-        } catch (Throwable t) {
-            FeatureEntry entry = new FeatureEntry("Status Splitter", "StatusSplitterFeature", "Media", "FAILED");
-            entry.error = t.getMessage();
-            features.add(entry);
-        }
-        try {
-            FileSizeSpooferFeature.install(context, classLoader, prefs);
-            features.add(new FeatureEntry("File Size Spoofer", "FileSizeSpooferFeature", "Media", "ACTIVE"));
-        } catch (Throwable t) {
-            FeatureEntry entry = new FeatureEntry("File Size Spoofer", "FileSizeSpooferFeature", "Media", "FAILED");
-            entry.error = t.getMessage();
-            features.add(entry);
-        }
 
         // Automation & Notification Controls
         registerFeature(PresenceToastsHook.class, "Automation",
@@ -592,14 +483,6 @@ public final class FeatureRegistry {
                 },
                 () -> new FilterItemsHook(context, classLoader, prefs));
 
-        try {
-            UnlockWaPlusFeature.install(context, classLoader, prefs);
-            features.add(new FeatureEntry("Unlock WA Plus", "UnlockWaPlusFeature", "Customization", "ACTIVE"));
-        } catch (Throwable t) {
-            FeatureEntry entry = new FeatureEntry("Unlock WA Plus", "UnlockWaPlusFeature", "Customization", "FAILED");
-            entry.error = t.getMessage();
-            features.add(entry);
-        }
     }
 
     /**

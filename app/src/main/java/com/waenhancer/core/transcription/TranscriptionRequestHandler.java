@@ -64,7 +64,7 @@ public final class TranscriptionRequestHandler {
     public static Bundle handle(@NonNull Context context, @NonNull Bundle extras, @Nullable String target) {
         Bundle result = new Bundle();
         if (!readBoolean(context, "voice_transcription", true, target)) {
-            result.putString(RESULT_ERROR, "Audio transcription is turned off in WAEX");
+            result.putString(RESULT_ERROR, "Audio transcription is turned off in Yamikaze");
             return result;
         }
         byte[] audio = extras.getByteArray(EXTRA_AUDIO);

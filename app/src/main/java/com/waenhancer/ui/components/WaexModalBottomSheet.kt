@@ -27,19 +27,18 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.waenhancer.ui.designsystem.WaexTheme
 
-/** The green every sheet uses for its main action and for positive states. */
+/** Primary accent color shared across sheets. */
 @Composable
-fun waexSheetAccent(): Color = if (WaexTheme.colors.isLight) Color(0xFF1DAA61) else Color(0xFF21C063)
+fun waexSheetAccent(): Color = WaexTheme.colors.primary
 
 /** Text and icons on the accent, matching the primary sheet button. */
 @Composable
-fun waexSheetOnAccent(): Color = if (WaexTheme.colors.isLight) Color.White else Color(0xFF0A1014)
+fun waexSheetOnAccent(): Color = WaexTheme.colors.onPrimary
 
 /** Horizontal content margin shared by every bottom sheet. */
 val WaexSheetHorizontalMargin = 22.dp
 
 private val SheetShape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)
-private val SheetHandleColor = Color(0xFF8D9599)
 
 /**
  * Shared bottom sheet shell for every Compose sheet in WAEX.
@@ -63,11 +62,10 @@ fun WaexModalBottomSheet(
         modifier = modifier.statusBarsPadding(),
         sheetState = sheetState,
         shape = SheetShape,
-        // Light: white. Dark: the #12181C menu-card token.
-        containerColor = if (colors.isLight) Color(0xFFFFFFFF) else Color(0xFF12181C),
+        containerColor = colors.surfaceContainerLow,
         contentColor = colors.onSurface,
         tonalElevation = 0.dp,
-        scrimColor = Color.Black.copy(alpha = if (colors.isLight) 0.32f else 0.30f),
+        scrimColor = Color.Black.copy(alpha = if (colors.isLight) 0.32f else 0.42f),
         dragHandle = { WaexSheetHandle() },
         contentWindowInsets = contentWindowInsets,
         content = content
@@ -100,8 +98,8 @@ fun WaexSheetPrimaryButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    containerColor: Color = if (WaexTheme.colors.isLight) Color(0xFF1DAA61) else Color(0xFF21C063),
-    contentColor: Color = if (WaexTheme.colors.isLight) Color.White else Color(0xFF0A1014),
+    containerColor: Color = WaexTheme.colors.primary,
+    contentColor: Color = WaexTheme.colors.onPrimary,
     content: (@Composable () -> Unit)? = null
 ) {
     Button(
@@ -127,7 +125,7 @@ fun WaexSheetTextButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    color: Color = if (WaexTheme.colors.isLight) Color(0xFF1B8755) else Color(0xFF21C063)
+    color: Color = WaexTheme.colors.primary
 ) {
     TextButton(
         onClick = onClick,
@@ -146,6 +144,6 @@ private fun WaexSheetHandle() {
             .padding(top = 10.dp, bottom = 10.dp)
             .size(width = 32.dp, height = 4.dp)
             .clip(RoundedCornerShape(2.dp))
-            .background(SheetHandleColor)
+            .background(WaexTheme.colors.onSurfaceVariant.copy(alpha = 0.4f))
     )
 }

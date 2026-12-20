@@ -227,11 +227,11 @@ fun ApkInstallSheet(
                     VerificationRows(verification)
                     Text(
                         text = if (verification.passed) {
-                            UiText.get(R.string.waex_ui_verify_passed_hint, "All checks passed. WAEX will install this file with root.")
+                            UiText.get(R.string.waex_ui_verify_passed_hint, "All checks passed. Yamikaze will install this file with root.")
                         } else {
                             UiText.get(
                                 R.string.waex_ui_verify_failed_hint,
-                                "Rejected: this file failed verification and will not be installed. WAEX only installs official WhatsApp files."
+                                "Rejected: this file failed verification and will not be installed. Yamikaze only installs official WhatsApp files."
                             )
                         },
                         style = typography.bodyMd,

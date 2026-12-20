@@ -95,7 +95,6 @@
     "subTabId": "conversation",
     "tabId": "conversation",
     "keys": [
-      "message_bomber",
       "anti_edit_messages",
       "message_device_source",
       "revokeallmessages",
@@ -105,12 +104,7 @@
       "remove_sticker_white_outline",
       "removeseemore",
       "stamp_copied_message",
-      "doubletap2like",
-      "disable_defemojis",
-      "custom_emojis"
-    ],
-    "proKeys": [
-      "message_bomber"
+      "doubletap2like"
     ]
   },
   {
@@ -144,15 +138,7 @@
     "tabId": "media",
     "keys": [
       "status_downloader",
-      "media_upload_quality",
-      "send_audio_as_voice_status",
-      "status_video_splitter",
-      "file_size_spoofer"
-    ],
-    "proKeys": [
-      "send_audio_as_voice_status",
-      "status_video_splitter",
-      "file_size_spoofer"
+      "media_upload_quality"
     ]
   },
   {
@@ -198,12 +184,8 @@
       "seen_tick_customization",
       "floating_bottom_bar",
       "native_floating_navigation",
-      "unlock_premium_customization",
       "custom_filters",
       "custom_ab_props"
-    ],
-    "proKeys": [
-      "unlock_premium_customization"
     ]
   },
   {
@@ -252,17 +234,7 @@
       "show_hook_toast",
       "show_restart_sheet",
       "supported_versions",
-      "bypass_version_check",
-      "bootloader_spoofer"
-    ]
-  },
-  {
-    "id": "premium",
-    "tabIndex": -1,
-    "tabId": "premium",
-    "keys": [
-      "license_verification",
-      "pro_features_unlock"
+      "bypass_version_check"
     ]
   }
 ]

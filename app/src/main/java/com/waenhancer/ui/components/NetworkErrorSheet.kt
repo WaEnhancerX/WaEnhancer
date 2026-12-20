@@ -82,7 +82,7 @@ object NetworkErrorCenter {
             message = if (timedOut) {
                 UiText.get(R.string.waex_ui_network_timeout_message, "The request took too long. Check your connection and try again.")
             } else {
-                UiText.get(R.string.waex_ui_network_unreachable_message, "WAEX couldn't reach the service. Check your connection and try again.")
+                UiText.get(R.string.waex_ui_network_unreachable_message, "Yamikaze couldn't reach the service. Check your connection and try again.")
             },
             retry = retry
         )

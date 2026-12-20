@@ -1,3 +1,4 @@
+ // Modified for Yamikaze
 package com.waenhancer.ui.screens.conversation
 
 import com.waenhancer.app.R
@@ -35,8 +36,6 @@ import com.waenhancer.ui.components.WaexSwitchPreference
 import com.waenhancer.ui.components.WaexTopBar
 import com.waenhancer.ui.designsystem.WaexIcons
 import com.waenhancer.ui.designsystem.WaexTheme
-import com.waenhancer.ui.navigation.LocalIsPro
-import com.waenhancer.ui.navigation.LocalOnActivatePro
 import com.waenhancer.ui.navigation.LocalWaexNavController
 import com.waenhancer.ui.navigation.LocalWaexPreferenceManager
 import com.waenhancer.ui.navigation.Screen
@@ -56,8 +55,6 @@ import com.waenhancer.ui.components.WaexPreferenceItem
 fun ConversationEnhancementsScreen(targetEpoch: Int = 0) {
     val navController = LocalWaexNavController.current
     val preferenceManager = LocalWaexPreferenceManager.current
-    val isPro = LocalIsPro.current
-    val onActivatePro = LocalOnActivatePro.current
     val colors = WaexTheme.colors
     val typography = WaexTheme.typography
     val spacing = WaexTheme.spacing
@@ -148,28 +145,6 @@ fun ConversationEnhancementsScreen(targetEpoch: Int = 0) {
 
             WaexCard(modifier = Modifier.fillMaxWidth()) {
                 Column {
-                    val bomberHighlighted = navController.highlightTargetKey == "message_bomber"
-                    val bomberHighlightBg by animateColorAsState(
-                        targetValue = if (bomberHighlighted) colors.primary.copy(alpha = 0.15f) else Color.Transparent,
-                        animationSpec = tween(durationMillis = 300),
-                        label = "bomber_highlight_bg"
-                    )
-                    WaexSwitchPreference(
-                        title = UiText.get(R.string.waex_ui_message_bomber_pro, "Message Bomber · Pro"),
-                        description = UiText.get(R.string.feat_message_bomber_desc, "Send a short, delayed sequence of messages from inside a WhatsApp chat"),
-                        checked = isPro && (stateMap["message_bomber"] ?: false),
-                        onCheckedChange = { enabled ->
-                            if (isPro) onToggle("message_bomber", enabled) else onActivatePro()
-                        },
-                        icon = WaexIcons.AutoAwesome,
-                        showDivider = true,
-                        modifier = Modifier
-                            .background(bomberHighlightBg)
-                            .onGloballyPositioned { coordinates ->
-                                val y = coordinates.positionInRoot().y - containerY + scrollState.value
-                                itemCoordinates["message_bomber"] = y
-                            }
-                    )
                     val aeHighlighted = navController.highlightTargetKey == "anti_edit_messages"
                     val aeHighlightBg by animateColorAsState(
                         targetValue = if (aeHighlighted) colors.primary.copy(alpha = 0.15f) else Color.Transparent,
@@ -322,47 +297,6 @@ fun ConversationEnhancementsScreen(targetEpoch: Int = 0) {
                             )
                         }
                     }
-
-                    val deviceEmojisEnabled = stateMap["disable_defemojis"] ?: false
-                    val customEmojiEnabled = (stateMap["custom_emojis"] ?: false) || (stateMap["custom_emoji_enabled"] ?: false)
-                    val activeEmojiStyle = when {
-                        deviceEmojisEnabled -> UiText.get(R.string.custom_emojis_device_title, "Device System Emojis")
-                        customEmojiEnabled && customEmojiFont.isNotEmpty() -> customEmojiFont.removeSuffix(".ttf")
-                        else -> UiText.get(R.string.custom_emojis_default_title, "WhatsApp Default")
-                    }
-
-                    WaexPreferenceItem(
-                        title = UiText.get(R.string.custom_emojis_screen_title, "Emoji Style"),
-                        description = UiText.get(R.string.feat_custom_emojis_active_desc, "Active: %1\$s", activeEmojiStyle),
-                        icon = WaexIcons.Mood,
-                        onClick = { navController.navigateTo(Screen.CustomEmojis) },
-                        showDivider = false,
-                        trailing = {
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(6.dp)
-                            ) {
-                                Surface(
-                                    shape = WaexTheme.radius.fullShape,
-                                    color = colors.primary.copy(alpha = 0.12f)
-                                ) {
-                                    Text(
-                                        text = activeEmojiStyle,
-                                        style = typography.labelSm,
-                                        fontWeight = FontWeight.SemiBold,
-                                        color = colors.primary,
-                                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
-                                    )
-                                }
-                                Icon(
-                                    imageVector = WaexIcons.ChevronRight,
-                                    contentDescription = null,
-                                    tint = colors.onSurfaceVariant,
-                                    modifier = Modifier.size(20.dp)
-                                )
-                            }
-                        }
-                    )
                 }
             }
 

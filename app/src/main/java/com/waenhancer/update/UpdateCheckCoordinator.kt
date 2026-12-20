@@ -1,3 +1,4 @@
+// Modified for Yamikaze
 package com.waenhancer.update
 
 import com.waenhancer.utils.UiText
@@ -123,7 +124,7 @@ object UpdateCheckCoordinator {
         val manager = NotificationManagerCompat.from(context)
         if (Build.VERSION.SDK_INT >= 26) {
             manager.createNotificationChannel(NotificationChannel(
-                CHANNEL_ID, "WaEnhancerX updates", NotificationManager.IMPORTANCE_DEFAULT))
+                CHANNEL_ID, "Yamikaze updates", NotificationManager.IMPORTANCE_DEFAULT))
         }
         val intent = Intent(context, MainActivity::class.java)
             .putExtra("release_tag", release.tagName)
@@ -136,7 +137,7 @@ object UpdateCheckCoordinator {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
         manager.notify(NOTIFICATION_ID, NotificationCompat.Builder(context, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_waex_download)
-            .setContentTitle(UiText.get(R.string.waex_ui_waex_1_s_is_available, "WAEX %1\$s is available", release.version))
+            .setContentTitle(UiText.get(R.string.waex_ui_waex_1_s_is_available, "Yamikaze %1\$s is available", release.version))
             .setContentText(release.name)
             .setStyle(NotificationCompat.BigTextStyle().bigText(release.body.take(500)))
             .setContentIntent(pending)

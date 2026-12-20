@@ -1,3 +1,4 @@
+ // Modified for Yamikaze
 package com.waenhancer.app
 
 import android.content.Intent
@@ -19,7 +20,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import com.waenhancer.core.preferences.WaexPreferenceManager
-import com.waenhancer.licensing.LicenseManager
 import com.waenhancer.ui.designsystem.LocalThemeMode
 import com.waenhancer.ui.designsystem.LocalThemeModeUpdater
 import com.waenhancer.ui.designsystem.InterfaceSize
@@ -79,20 +79,6 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    override fun onResume() {
-        super.onResume()
-        if ("ACTIVE".equals(LicenseManager.getProStatus(this), ignoreCase = true)) {
-            val wasPro = true
-            LicenseManager.silentCheck(this) {
-                val isProNow = "ACTIVE".equals(
-                    LicenseManager.getProStatus(this),
-                    ignoreCase = true
-                )
-                if (wasPro != isProNow && !isFinishing && !isDestroyed) recreate()
-            }
-        }
-    }
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val initialRootResult = StartupRootAccess.consume()
@@ -103,10 +89,10 @@ class MainActivity : ComponentActivity() {
         }
         enableEdgeToEdge()
         setContent {
-            val initialTheme = remember { preferenceManager.getString("app_theme_mode", "System") }
+            val initialTheme = remember { preferenceManager.getString("app_theme_mode", "System") ?: "System" }
             var themeMode by remember { mutableStateOf(initialTheme) }
             val initialInterfaceSize = remember {
-                InterfaceSize.fromStorage(preferenceManager.getString("app_interface_size", "Compact"))
+                InterfaceSize.fromStorage(preferenceManager.getString("app_interface_size", "Compact") ?: "Compact")
             }
             var interfaceSize by remember { mutableStateOf(initialInterfaceSize) }
             val isDark = when (themeMode) {

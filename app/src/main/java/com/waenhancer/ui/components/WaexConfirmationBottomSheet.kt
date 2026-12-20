@@ -73,8 +73,7 @@ fun WaexConfirmationBottomSheet(
                     onClick = onConfirm,
                     enabled = confirmEnabled,
                     containerColor = actionColor,
-                    // Red buttons use the theme's onError: white in light mode, near-black in dark mode.
-                    contentColor = if (destructive) colors.onError else if (colors.isLight) Color.White else Color(0xFF0A1014),
+                    contentColor = if (destructive) colors.onError else colors.onPrimary,
                     content = confirmContent
                 )
                 WaexSheetTextButton(

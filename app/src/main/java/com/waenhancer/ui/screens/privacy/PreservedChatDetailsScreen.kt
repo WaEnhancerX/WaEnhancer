@@ -124,7 +124,7 @@ fun PreservedChatDetailsScreen(
                                 overflow = TextOverflow.Ellipsis
                             )
                             Text(
-                                text = if (chat.isGroup) UiText.get(R.string.waex_ui_group_1_s_preserved, "Group • %1\$s preserved", chat.messages.size) else UiText.get(R.string.waex_ui_1_s_preserved_messages, "%1\$s preserved messages", chat.messages.size),
+                                text = if (chat.isGroup) UiText.get(R.string.waex_ui_group_1_s_preserved, "Group | %1\$s preserved", chat.messages.size) else UiText.get(R.string.waex_ui_1_s_preserved_messages, "%1\$s preserved messages", chat.messages.size),
                                 style = typography.labelSm,
                                 color = colors.onSurfaceVariant
                             )

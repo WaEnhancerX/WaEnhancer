@@ -23,42 +23,42 @@ data class WaexTypography(
     val displayLg: TextStyle = TextStyle(
         fontFamily = OutfitFontFamily,
         fontWeight = FontWeight.Bold,
-        fontSize = (26f * scale).sp,
-        lineHeight = (32f * scale).sp,
-        letterSpacing = (-0.03).sp
+        fontSize = (28f * scale).sp,
+        lineHeight = (33f * scale).sp,
+        letterSpacing = (-0.7).sp
     ),
     val displayLgMobile: TextStyle = TextStyle(
         fontFamily = OutfitFontFamily,
         fontWeight = FontWeight.Bold,
-        fontSize = (22f * scale).sp,
+        fontSize = (23f * scale).sp,
         lineHeight = (28f * scale).sp,
-        letterSpacing = (-0.03).sp
+        letterSpacing = (-0.5).sp
     ),
     val headlineMd: TextStyle = TextStyle(
         fontFamily = OutfitFontFamily,
         fontWeight = FontWeight.Bold,
         fontSize = (20f * scale).sp,
-        lineHeight = (26f * scale).sp,
-        letterSpacing = (-0.02).sp
+        lineHeight = (25f * scale).sp,
+        letterSpacing = (-0.4).sp
     ),
     val titleLg: TextStyle = TextStyle(
         fontFamily = OutfitFontFamily,
         fontWeight = FontWeight.Bold,
         fontSize = (18f * scale).sp,
-        lineHeight = (24f * scale).sp,
-        letterSpacing = (-0.01).sp
+        lineHeight = (23f * scale).sp,
+        letterSpacing = (-0.25).sp
     ),
     val titleMd: TextStyle = TextStyle(
         fontFamily = OutfitFontFamily,
         fontWeight = FontWeight.SemiBold,
         fontSize = (16f * scale).sp,
         lineHeight = (22f * scale).sp,
-        letterSpacing = 0.sp
+        letterSpacing = (-0.1).sp
     ),
     val bodyLg: TextStyle = TextStyle(
         fontFamily = OutfitFontFamily,
         fontWeight = FontWeight.Normal,
-        fontSize = (16f * scale).sp,
+        fontSize = (15.5f * scale).sp,
         lineHeight = (22f * scale).sp,
         letterSpacing = 0.sp
     ),
@@ -79,16 +79,18 @@ data class WaexTypography(
     val labelLg: TextStyle = TextStyle(
         fontFamily = OutfitFontFamily,
         fontWeight = FontWeight.Medium,
-        fontSize = (14f * scale).sp,
-        lineHeight = (19f * scale).sp,
-        letterSpacing = 0.01.sp
+        fontSize = (13.5f * scale).sp,
+        lineHeight = (18f * scale).sp,
+        letterSpacing = 0.1.sp,
+        fontFeatureSettings = "tnum"
     ),
     val labelSm: TextStyle = TextStyle(
         fontFamily = OutfitFontFamily,
         fontWeight = FontWeight.Medium,
-        fontSize = (12f * scale).sp,
-        lineHeight = (16f * scale).sp,
-        letterSpacing = 0.02.sp
+        fontSize = (11.5f * scale).sp,
+        lineHeight = (15f * scale).sp,
+        letterSpacing = 0.2.sp,
+        fontFeatureSettings = "tnum"
     )
 )
 

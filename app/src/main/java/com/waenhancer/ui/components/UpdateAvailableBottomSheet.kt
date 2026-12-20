@@ -127,8 +127,8 @@ fun UpdateAvailableBottomSheet(
             // Clean Native-Styled Changelog Sections Container
             Surface(
                 shape = radius.bentoCardShape,
-                color = colors.surfaceDim,
-                border = BorderStroke(1.dp, colors.outlineVariant.copy(alpha = 0.5f)),
+                color = colors.surfaceContainerLow,
+                border = BorderStroke(0.85.dp, colors.outlineVariant.copy(alpha = 0.7f)),
                 modifier = Modifier
                     .fillMaxWidth()
                     .heightIn(min = 120.dp, max = 280.dp)

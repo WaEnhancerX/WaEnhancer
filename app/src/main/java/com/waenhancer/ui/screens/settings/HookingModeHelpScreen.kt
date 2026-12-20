@@ -1,3 +1,4 @@
+ // Modified for Yamikaze
 package com.waenhancer.ui.screens.settings
 
 import androidx.compose.animation.AnimatedVisibility
@@ -56,14 +57,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.waenhancer.config.HookingModePolicy
 import com.waenhancer.hooking.HookingEngine
-import com.waenhancer.ui.components.WaexProChip
 import com.waenhancer.ui.components.StitchSwitch
 import com.waenhancer.ui.components.WaexTopBar
 import com.waenhancer.ui.designsystem.WaexIcons
 import com.waenhancer.ui.designsystem.WaexTheme
 import com.waenhancer.ui.components.WaexLinearProgressIndicator
-import com.waenhancer.ui.navigation.LocalIsPro
-import com.waenhancer.ui.navigation.LocalOnActivatePro
 import com.waenhancer.ui.navigation.LocalWaexNavController
 import com.waenhancer.ui.navigation.LocalWaexPreferenceManager
 import org.json.JSONObject
@@ -72,8 +70,6 @@ import org.json.JSONObject
 fun HookingModeHelpScreen() {
     val nav = LocalWaexNavController.current
     val prefs = LocalWaexPreferenceManager.current
-    val isPro = LocalIsPro.current
-    val onActivatePro = LocalOnActivatePro.current
     val colors = WaexTheme.colors
     val spacing = WaexTheme.spacing
     val typography = WaexTheme.typography
@@ -82,7 +78,7 @@ fun HookingModeHelpScreen() {
     val currentMode = remember(prefs) {
         prefs.getString(HookingModePolicy.KEY, HookingModePolicy.BALANCED)
     }
-    var activeMode by remember { mutableStateOf(HookingModePolicy.normalize(currentMode, isPro)) }
+    var activeMode by remember { mutableStateOf(HookingModePolicy.normalize(currentMode, true)) }
     var customInstallations by remember {
         mutableStateOf(readCustomInstallations(prefs.getString(HookingModePolicy.CUSTOMIZATIONS_KEY, "{}")))
     }
@@ -212,14 +208,12 @@ fun HookingModeHelpScreen() {
                 )
             }
 
-            // 1. Lightweight (Pro)
+            // 1. Lightweight
             HookingProfileCard(
                 modeKey = HookingModePolicy.LIGHTWEIGHT,
                 title = "Lightweight",
-                badgeText = "Pro · Lowest memory",
+                badgeText = "Lowest memory",
                 isRecommended = false,
-                isPro = true,
-                isProUnlocked = isPro,
                 isSelected = activeMode == HookingModePolicy.LIGHTWEIGHT,
                 icon = Icons.Rounded.Bolt,
                 ramUsage = "<80 MB",
@@ -232,12 +226,8 @@ fun HookingModeHelpScreen() {
                 ),
                 tradeoff = "First navigation to customized screens may exhibit a brief initial setup pause.",
                 onSelect = {
-                    if (isPro) {
-                        activeMode = HookingModePolicy.LIGHTWEIGHT
-                        prefs.putString(HookingModePolicy.KEY, HookingModePolicy.LIGHTWEIGHT)
-                    } else {
-                        onActivatePro()
-                    }
+                    activeMode = HookingModePolicy.LIGHTWEIGHT
+                    prefs.putString(HookingModePolicy.KEY, HookingModePolicy.LIGHTWEIGHT)
                 }
             )
 
@@ -247,8 +237,6 @@ fun HookingModeHelpScreen() {
                 title = "Balanced",
                 badgeText = "Recommended",
                 isRecommended = true,
-                isPro = false,
-                isProUnlocked = true,
                 isSelected = activeMode == HookingModePolicy.BALANCED,
                 icon = Icons.Rounded.Speed,
                 ramUsage = "~180 MB",
@@ -272,8 +260,6 @@ fun HookingModeHelpScreen() {
                 title = "Maximum Compatibility",
                 badgeText = "Deep Injection",
                 isRecommended = false,
-                isPro = false,
-                isProUnlocked = true,
                 isSelected = activeMode == HookingModePolicy.COMPATIBILITY,
                 icon = Icons.Rounded.Memory,
                 ramUsage = "~500 MB+",
@@ -294,10 +280,8 @@ fun HookingModeHelpScreen() {
             HookingProfileCard(
                 modeKey = HookingModePolicy.CUSTOMIZED,
                 title = "Customized",
-                badgeText = "Pro · Per-feature control",
+                badgeText = "Per-feature control",
                 isRecommended = false,
-                isPro = true,
-                isProUnlocked = isPro,
                 isSelected = activeMode == HookingModePolicy.CUSTOMIZED,
                 icon = Icons.Rounded.Tune,
                 ramUsage = "Varies",
@@ -310,12 +294,8 @@ fun HookingModeHelpScreen() {
                 ),
                 tradeoff = "Lazy background-sensitive hooks can miss events until their target screen is opened. Restart WhatsApp after changes.",
                 onSelect = {
-                    if (isPro) {
-                        activeMode = HookingModePolicy.CUSTOMIZED
-                        prefs.putString(HookingModePolicy.KEY, HookingModePolicy.CUSTOMIZED)
-                    } else {
-                        onActivatePro()
-                    }
+                    activeMode = HookingModePolicy.CUSTOMIZED
+                    prefs.putString(HookingModePolicy.KEY, HookingModePolicy.CUSTOMIZED)
                 }
             )
 
@@ -776,8 +756,6 @@ private fun HookingProfileCard(
     title: String,
     badgeText: String,
     isRecommended: Boolean,
-    isPro: Boolean = false,
-    isProUnlocked: Boolean = true,
     isSelected: Boolean,
     icon: ImageVector,
     ramUsage: String,
@@ -801,15 +779,9 @@ private fun HookingProfileCard(
         label = "chevronRotation"
     )
 
-    val locked = isPro && !isProUnlocked
-
     Surface(
         shape = radius.bentoCardShape,
-        color = when {
-            isSelected -> colors.primary.copy(alpha = 0.05f)
-            locked -> colors.surfaceContainerLow.copy(alpha = 0.6f)
-            else -> colors.surfaceContainerLow
-        },
+        color = if (isSelected) colors.primary.copy(alpha = 0.05f) else colors.surfaceContainerLow,
         border = BorderStroke(if (isSelected) 1.8.dp else 1.dp, borderColor),
         modifier = Modifier
             .fillMaxWidth()
@@ -834,8 +806,8 @@ private fun HookingProfileCard(
                         .size(42.dp)
                         .clip(CircleShape)
                         .background(
-                            if (isSelected) colors.primary.copy(alpha = 0.15f)
-                            else colors.surfaceDim
+                            if (isSelected) colors.primaryContainer
+                            else colors.surfaceContainer
                         ),
                     contentAlignment = Alignment.Center
                 ) {
@@ -856,10 +828,9 @@ private fun HookingProfileCard(
                             text = title,
                             style = typography.titleMd,
                             fontWeight = FontWeight.Bold,
-                            color = if (locked) colors.onSurface.copy(alpha = 0.55f) else colors.onSurface,
+                            color = colors.onSurface,
                             modifier = Modifier.weight(1f, fill = false)
                         )
-                        if (isPro) WaexProChip(isUnlocked = isProUnlocked)
                     }
 
                     Row(
@@ -1012,13 +983,12 @@ private fun HookingProfileCard(
                         }
                     }
 
-                    // Trade-off / Note
                     Row(
                         verticalAlignment = Alignment.Top,
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                         modifier = Modifier
                             .clip(radius.defaultShape)
-                            .background(colors.surfaceDim)
+                            .background(colors.surfaceContainer)
                             .padding(horizontal = 10.dp, vertical = 8.dp)
                     ) {
                         Text(

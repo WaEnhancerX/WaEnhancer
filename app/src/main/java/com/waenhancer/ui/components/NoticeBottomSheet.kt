@@ -149,8 +149,8 @@ fun NoticeBottomSheet(
                         modifier = Modifier
                             .size(32.dp)
                             .clip(CircleShape)
-                            .background(colors.surfaceDim)
-                            .border(1.dp, colors.outlineVariant.copy(alpha = 0.5f), CircleShape)
+                            .background(colors.surfaceContainer)
+                            .border(0.85.dp, colors.outlineVariant.copy(alpha = 0.65f), CircleShape)
                             .clickable(onClick = onDismiss),
                         contentAlignment = Alignment.Center
                     ) {

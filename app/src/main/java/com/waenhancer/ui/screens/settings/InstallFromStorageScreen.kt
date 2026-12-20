@@ -1,3 +1,4 @@
+// Modified for Yamikaze 
 package com.waenhancer.ui.screens.settings
 
 import android.widget.Toast
@@ -48,6 +49,8 @@ import androidx.compose.ui.unit.sp
 import com.waenhancer.app.R
 import com.waenhancer.ui.components.WaexCircularProgressIndicator
 import com.waenhancer.ui.components.WaexTopBar
+import com.waenhancer.ui.components.YamikazeSectionLabel
+import com.waenhancer.ui.components.YamikazeSurfaceCard
 import com.waenhancer.ui.components.waexSheetAccent
 import com.waenhancer.ui.designsystem.WaexTheme
 import com.waenhancer.ui.navigation.LocalWaexNavController
@@ -155,10 +158,13 @@ fun InstallFromStorageScreen(packageName: String, filePath: String? = null) {
             contentPadding = PaddingValues(horizontal = spacing.pageMargin, vertical = 16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            // 1. The strict-verification promise.
             item {
-                InfoCard(borderColor = colors.success.copy(alpha = 0.55f)) {
-                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.Top) {
+                YamikazeSurfaceCard(borderColor = colors.success.copy(alpha = 0.55f)) {
+                    Row(
+                        modifier = Modifier.padding(16.dp),
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        verticalAlignment = Alignment.Top
+                    ) {
                         Icon(
                             imageVector = Icons.Rounded.Security,
                             contentDescription = null,
@@ -175,7 +181,7 @@ fun InstallFromStorageScreen(packageName: String, filePath: String? = null) {
                             Text(
                                 text = UiText.get(
                                     R.string.waex_ui_install_storage_official_body,
-                                    "WAEX strictly checks the signature of every file before installing. Only an official, unmodified WhatsApp file signed by WhatsApp is installed. Any modified, patched, cloned or repacked APK is rejected."
+                                    "Yamikaze strictly checks the signature of every file before installing. Only an official, unmodified WhatsApp file signed by WhatsApp is installed. Any modified, patched, cloned or repacked APK is rejected."
                                 ),
                                 style = typography.labelSm,
                                 color = colors.onSurfaceVariant
@@ -185,11 +191,13 @@ fun InstallFromStorageScreen(packageName: String, filePath: String? = null) {
                 }
             }
 
-            // 2. Target app and accepted ranges.
             item {
-                InfoCard {
-                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        SectionLabel(UiText.get(R.string.waex_ui_install_storage_target, "TARGET APP"))
+                YamikazeSurfaceCard {
+                    Column(
+                        modifier = Modifier.padding(16.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        YamikazeSectionLabel(UiText.get(R.string.waex_ui_install_storage_target, "TARGET APP"))
                         Text(
                             text = app?.appName ?: packageName,
                             style = typography.bodyMd,
@@ -203,7 +211,7 @@ fun InstallFromStorageScreen(packageName: String, filePath: String? = null) {
                             color = colors.onSurfaceVariant
                         )
                         Spacer(modifier = Modifier.height(6.dp))
-                        SectionLabel(UiText.get(R.string.waex_ui_install_storage_ranges, "ACCEPTED VERSION RANGES"))
+                        YamikazeSectionLabel(UiText.get(R.string.waex_ui_install_storage_ranges, "ACCEPTED VERSION RANGES"))
                         Text(
                             text = rules.joinToString("  ·  "),
                             style = typography.labelSm,
@@ -213,15 +221,17 @@ fun InstallFromStorageScreen(packageName: String, filePath: String? = null) {
                 }
             }
 
-            // 3. How it works.
             item {
-                InfoCard {
-                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        SectionLabel(UiText.get(R.string.waex_ui_install_storage_steps_title, "HOW IT WORKS"))
+                YamikazeSurfaceCard {
+                    Column(
+                        modifier = Modifier.padding(16.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        YamikazeSectionLabel(UiText.get(R.string.waex_ui_install_storage_steps_title, "HOW IT WORKS"))
                         listOf(
                             UiText.get(R.string.waex_ui_install_storage_step1, "Download the APK, APKM or XAPK in your browser from a source you trust."),
                             UiText.get(R.string.waex_ui_install_storage_step2, "Choose the file here."),
-                            UiText.get(R.string.waex_ui_install_storage_step3, "WAEX verifies the package, the version range and WhatsApp's signature."),
+                            UiText.get(R.string.waex_ui_install_storage_step3, "Yamikaze verifies the package, the version range and WhatsApp's signature."),
                             UiText.get(R.string.waex_ui_install_storage_step4, "If everything matches, it installs with root. Upgrading and downgrading both work.")
                         ).forEachIndexed { index, step ->
                             Text(
@@ -287,9 +297,12 @@ private fun VerificationResult(
     val radius = WaexTheme.radius
     val info = check.info
 
-    InfoCard(borderColor = if (check.passed) colors.success.copy(alpha = 0.55f) else colors.error.copy(alpha = 0.6f)) {
-        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            SectionLabel(UiText.get(R.string.waex_ui_verify_apk_title, "VERIFY APK"))
+    YamikazeSurfaceCard(borderColor = if (check.passed) colors.success.copy(alpha = 0.55f) else colors.error.copy(alpha = 0.6f)) {
+        Column(
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            YamikazeSectionLabel(UiText.get(R.string.waex_ui_verify_apk_title, "VERIFY APK"))
             VerifyCheckRow(
                 label = UiText.get(R.string.waex_ui_verify_check_package, "Package"),
                 ok = check.packageMatches,
@@ -317,8 +330,8 @@ private fun VerificationResult(
                 )
             }
             Text(
-                text = if (check.passed) UiText.get(R.string.waex_ui_verify_passed_hint, "All checks passed. WAEX will install this file with root.")
-                else UiText.get(R.string.waex_ui_verify_failed_hint, "Rejected: this file failed verification and will not be installed. WAEX only installs official WhatsApp files."),
+                text = if (check.passed) UiText.get(R.string.waex_ui_verify_passed_hint, "All checks passed. Yamikaze will install this file with root.")
+                else UiText.get(R.string.waex_ui_verify_failed_hint, "Rejected: this file failed verification and will not be installed. Yamikaze only installs official WhatsApp files."),
                 style = typography.bodyMd,
                 fontWeight = FontWeight.SemiBold,
                 color = if (check.passed) colors.success else colors.error
@@ -376,32 +389,6 @@ internal fun BusyRow(text: String) {
         Spacer(modifier = Modifier.width(10.dp))
         Text(text = text, style = WaexTheme.typography.bodyMd, color = WaexTheme.colors.onSurfaceVariant)
     }
-}
-
-@Composable
-private fun InfoCard(
-    borderColor: Color = WaexTheme.colors.outlineVariant,
-    content: @Composable () -> Unit
-) {
-    Surface(
-        shape = WaexTheme.radius.mdShape,
-        color = WaexTheme.colors.surfaceDim,
-        border = BorderStroke(1.dp, borderColor),
-        modifier = Modifier.fillMaxWidth()
-    ) {
-        Column(modifier = Modifier.padding(16.dp)) { content() }
-    }
-}
-
-@Composable
-private fun SectionLabel(text: String) {
-    Text(
-        text = text,
-        style = WaexTheme.typography.labelSm,
-        color = WaexTheme.colors.primary,
-        fontWeight = FontWeight.Bold,
-        letterSpacing = 1.sp
-    )
 }
 
 @Composable

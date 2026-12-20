@@ -1,26 +1,26 @@
 <resources>
-    <string name="app_name">Wa Enhancer X</string>
+    <string name="app_name">Yamikaze</string>
     <string name="xposed_description">Kerangka kerja peningkatan modular untuk WhatsApp dan WhatsApp Business.</string>
     <string name="about_title">Tentang &amp; Kredit</string>
-    <string name="maintainer">mubashardev</string>
-    <string name="developer">Dikembangkan oleh Mubashar Dev</string>
+    <string name="maintainer">Nikhil Yadav (@yadavnikhil03)</string>
+    <string name="developer">Dikembangkan oleh yadavnikhil03 (fork of WaEnhancerX by Mubashar Dev)</string>
     <string name="about_section_title">Tentang</string>
-    <string name="about_info">WaEnhancer X adalah modul Xpose canggih yang dirancang dan dikembangkan oleh Mubashar Dev yang meningkatkan pengalaman WhatsApp Anda dengan fitur privasi mutakhir, penyesuaian estetika, dan alat canggih.</string>
+    <string name="about_info">Yamikaze adalah modul Xpose canggih yang dirancang dan dikembangkan oleh yadavnikhil03 (fork of WaEnhancerX by Mubashar Dev) yang meningkatkan pengalaman WhatsApp Anda dengan fitur privasi mutakhir, penyesuaian estetika, dan alat canggih.</string>
     <string name="installation">Instalasi</string>
-    <string name="installation_desc">1. Pastikan perangkat Anda telah di-root.\n2. Instal Xgged Framework di perangkat Anda.\n3. Unduh WaEnhancer X dari bagian Tindakan.\n4. Instal APK WaEnhancer X.\n5. Aktifkan modul WaEnhancer X di aplikasi Xpose Installer.</string>
+    <string name="installation_desc">1. Pastikan perangkat Anda telah di-root.\n2. Instal Xgged Framework di perangkat Anda.\n3. Unduh Yamikaze dari bagian Tindakan.\n4. Instal APK Yamikaze.\n5. Aktifkan modul Yamikaze di aplikasi Xpose Installer.</string>
     <string name="community">Komunitas</string>
     <string name="go_to_telegram">Saluran Telegram</string>
     <string name="go_to_github">Masalah GitHub</string>
     <string name="contributors">Kontributor</string>
     <string name="contributor">Kontributor</string>
     <string name="stargazers_title">Pendukung Kami</string>
-    <string name="stargazers_thank_you">Terima kasih telah mendukung WaEnhancerX</string>
+    <string name="stargazers_thank_you">Terima kasih telah mendukung Yamikaze</string>
     <string name="stargazers_message">Setiap bintang membantu lebih banyak orang menemukan proyek ini. Tembok ini untuk semua orang yang telah menunjukkan dukungannya.</string>
     <string name="stargazers_last_updated">Terakhir diperbarui: %1$s</string>
     <string name="support">Dukungan</string>
-    <string name="support_desc">Jika Anda mengalami masalah atau memiliki pertanyaan tentang WaEnhancer X, silakan kunjungi Telegram.</string>
+    <string name="support_desc">Jika Anda mengalami masalah atau memiliki pertanyaan tentang Yamikaze, silakan kunjungi Telegram.</string>
     <string name="license">Lisensi</string>
-    <string name="license_desc">Proyek ini dilisensikan di bawah Lisensi Apache 2.0 - lihat file LISENSI untuk detailnya.\n\nWaEnhancer X dikembangkan secara independen oleh Mubashar Dev. Ini tidak berafiliasi dengan, didukung oleh, atau dengan cara apa pun terkait dengan WhatsApp Inc. atau Meta Platforms, Inc. Proyek ini disediakan \"apa adanya\" untuk tujuan penelitian dan pendidikan. Gunakan dengan risiko Anda sendiri. Penyalahgunaan alat ini dapat menimbulkan konsekuensi hukum.</string>
+    <string name="license_desc">Proyek ini dilisensikan di bawah Lisensi Apache 2.0 - lihat file LISENSI untuk detailnya.\n\nYamikaze dikembangkan secara independen oleh yadavnikhil03 (fork of WaEnhancerX by Mubashar Dev). Ini tidak berafiliasi dengan, didukung oleh, atau dengan cara apa pun terkait dengan WhatsApp Inc. atau Meta Platforms, Inc. Proyek ini disediakan \"apa adanya\" untuk tujuan penelitian dan pendidikan. Gunakan dengan risiko Anda sendiri. Penyalahgunaan alat ini dapat menimbulkan konsekuensi hukum.</string>
     <string name="show_message_device_source">Tampilkan Sumber Perangkat Pesan</string>
     <string name="show_message_device_source_sum">Menunjukkan apakah pesan dikirim dari perangkat utama atau perangkat tertaut</string>
     <string name="message_sent_via_phone">Pesan ini dikirim melalui Telepon</string>
@@ -33,7 +33,7 @@
     <string name="nav_search">Cari</string>
     <string name="module_settings_title">Pengaturan Modul</string>
     <string name="app_theme_title">Tema Aplikasi</string>
-    <string name="app_theme_desc">Pilih tampilan WAEX</string>
+    <string name="app_theme_desc">Pilih tampilan Yamikaze</string>
     <string name="choose_app_theme">Pilih tema aplikasi</string>
     <string name="theme_follow_system">Ikuti sistem</string>
     <string name="theme_light">Ringan</string>
@@ -61,7 +61,7 @@
     <string name="filter_all">Semua</string>
     <string name="requires_pro">Membutuhkan Pro</string>
     <string name="pro_feature_tag">Pro</string>
-    <string name="dashboard_title">WaEnhancerX</string>
+    <string name="dashboard_title">Yamikaze</string>
     <string name="module_active">Modul Aktif</string>
     <string name="module_inactive">Modul Tidak Aktif</string>
     <string name="module_active_version">Modul Aktif • v%s</string>
@@ -154,8 +154,8 @@
     <string name="feat_show_dndmode_desc">Tampilkan tombol untuk Mode DND pada toolbar layar beranda</string>
     <string name="feat_restartbutton_title">Aktifkan Tombol Mulai Ulang</string>
     <string name="feat_restartbutton_desc">Tombol Tambah di Layar Beranda untuk Memulai Ulang Aplikasi</string>
-    <string name="feat_open_wae_title">Aktifkan Tombol WAEX</string>
-    <string name="feat_open_wae_desc">Tombol Tambah di Layar Utama atau Pengaturan WhatsApp untuk membuka Wa Enhancer</string>
+    <string name="feat_open_wae_title">Aktifkan Tombol Yamikaze</string>
+    <string name="feat_open_wae_desc">Tombol Tambah di Layar Utama atau Pengaturan WhatsApp untuk membuka Yamikaze</string>
     <string name="feat_message_bomber_title">Pembom Pesan</string>
     <string name="feat_message_bomber_desc">Kirim rangkaian pesan singkat dan tertunda dari dalam obrolan WhatsApp</string>
     <string name="feat_anti_edit_messages_title">Tampilkan riwayat pengeditan</string>
@@ -440,7 +440,7 @@
     <string name="waex_ui_github_rate_limited_desc" formatted="false">Batas API GitHub tercapai. Tarik untuk menyegarkan atau coba lagi dalam beberapa menit.</string>
     <string name="waex_ui_native_igstatus" formatted="false">IGStatus Asli</string>
     <string name="waex_ui_network_timeout_message" formatted="false">Permintaan memakan waktu terlalu lama. Periksa koneksi Anda dan coba lagi.</string>
-    <string name="waex_ui_network_unreachable_message" formatted="false">WAEX tidak dapat menjangkau layanan. Periksa koneksi Anda dan coba lagi.</string>
+    <string name="waex_ui_network_unreachable_message" formatted="false">Yamikaze tidak dapat menjangkau layanan. Periksa koneksi Anda dan coba lagi.</string>
     <string name="waex_ui_show_as_deleted" formatted="false">Tampilkan sebagai Pesan Dihapus</string>
     <string name="waex_ui_show_as_deleted_desc" formatted="false">Tampilkan pesan yang dihapus menggunakan tata letak pesan dihapus asli WhatsApp</string>
 </resources>

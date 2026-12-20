@@ -86,7 +86,7 @@ fun ReleaseKindChip(versionName: String, modifier: Modifier = Modifier) {
     val colors = WaexTheme.colors
     val channel = UpdateChannel.fromVersionName(versionName)
     val (background, content) = when (channel) {
-        UpdateChannel.STABLE -> colors.surfaceDim to colors.onSurfaceVariant
+        UpdateChannel.STABLE -> colors.surfaceContainer to colors.onSurfaceVariant
         UpdateChannel.BETA -> colors.warningContainer to colors.onWarningContainer
         UpdateChannel.NIGHTLY -> colors.primaryContainer to colors.primary
     }
@@ -109,7 +109,6 @@ fun ReleaseKindChip(versionName: String, modifier: Modifier = Modifier) {
     }
 }
 
-/** iOS-style segmented control: a sliding raised thumb behind equally sized labels. */
 @Composable
 fun WaexSegmentedTabs(
     labels: List<String>,
@@ -117,55 +116,15 @@ fun WaexSegmentedTabs(
     onSelect: (Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val colors = WaexTheme.colors
-    val typography = WaexTheme.typography
-    val radius = WaexTheme.radius
-    Surface(
-        shape = radius.mdShape,
-        color = colors.surfaceDim,
-        border = BorderStroke(1.dp, colors.outlineVariant.copy(alpha = 0.5f)),
-        modifier = modifier.fillMaxWidth().height(44.dp)
-    ) {
-        BoxWithConstraints(Modifier.fillMaxSize().padding(4.dp)) {
-            val tabWidth = maxWidth / labels.size
-            val offset by animateDpAsState(
-                targetValue = tabWidth * selectedIndex,
-                animationSpec = spring(dampingRatio = Spring.DampingRatioLowBouncy, stiffness = Spring.StiffnessLow),
-                label = "segment_offset"
-            )
-            Box(
-                Modifier
-                    .offset(x = offset)
-                    .width(tabWidth)
-                    .fillMaxHeight()
-                    .clip(radius.defaultShape)
-                    .background(colors.surface)
-                    .border(1.dp, colors.outlineVariant, radius.defaultShape)
-            )
-            Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.SpaceAround) {
-                labels.forEachIndexed { index, label ->
-                    val selected = index == selectedIndex
-                    val textColor by animateColorAsState(
-                        targetValue = if (selected) colors.primary else colors.onSurfaceVariant,
-                        animationSpec = tween(150),
-                        label = "segment_text"
-                    )
-                    Box(
-                        Modifier
-                            .fillMaxHeight()
-                            .weight(1f)
-                            .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) { onSelect(index) },
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text(
-                            text = label,
-                            style = typography.bodyMd,
-                            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
-                            color = textColor
-                        )
-                    }
-                }
-            }
-        }
+    if (labels.isEmpty()) return
+    val clampedIndex = selectedIndex.coerceIn(0, labels.lastIndex)
+    val options = remember(labels) {
+        labels.mapIndexed { index, label -> index.toString() to label }
     }
+    YamikazeSegmentedTabs(
+        options = options,
+        selectedId = clampedIndex.toString(),
+        onSelect = { id -> id.toIntOrNull()?.let(onSelect) },
+        modifier = modifier,
+    )
 }

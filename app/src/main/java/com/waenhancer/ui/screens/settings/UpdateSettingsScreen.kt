@@ -81,10 +81,10 @@ fun UpdateSettingsScreen() {
     var autoCheckUpdates by remember(prefManager.targetEpoch) { mutableStateOf(prefManager.getBoolean("update_auto_check", true)) }
     var allowDowngrades by remember(prefManager.targetEpoch) { mutableStateOf(prefManager.getBoolean("downgrades_enabled", false)) }
     var rootAutoInstall by remember(prefManager.targetEpoch) { mutableStateOf(prefManager.getBoolean("root_auto_install", false)) }
-    var updateFrequency by remember(prefManager.targetEpoch) { mutableStateOf(prefManager.getString("update_frequency", "daily")) }
+    var updateFrequency by remember(prefManager.targetEpoch) { mutableStateOf(prefManager.getString("update_frequency", "daily") ?: "daily") }
     var checkModuleOpen by remember(prefManager.targetEpoch) { mutableStateOf(prefManager.getBoolean("update_check_module_open", true)) }
     var checkWhatsAppOpen by remember(prefManager.targetEpoch) { mutableStateOf(prefManager.getBoolean("update_check_whatsapp_open", true)) }
-    var ignoredBehavior by remember(prefManager.targetEpoch) { mutableStateOf(prefManager.getString("update_ignored_behavior", "next_release")) }
+    var ignoredBehavior by remember(prefManager.targetEpoch) { mutableStateOf(prefManager.getString("update_ignored_behavior", "next_release") ?: "next_release") }
     var selector by remember { mutableStateOf<String?>(null) }
     var updateChannel by remember(prefManager.targetEpoch) {
         mutableStateOf(UpdateChannel.resolveSelected(prefManager.getString(UpdateChannel.PREF_KEY, ""), InstalledBuild.read(context).versionName))
@@ -116,11 +116,10 @@ fun UpdateSettingsScreen() {
                 .padding(horizontal = spacing.pageMargin, vertical = 20.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            // General Update Behaviors Card
             Surface(
                 shape = radius.bentoCardShape,
-                color = colors.surfaceDim,
-                border = BorderStroke(1.dp, colors.outlineVariant),
+                color = colors.surfaceContainerLow,
+                border = BorderStroke(0.85.dp, colors.outlineVariant.copy(alpha = 0.7f)),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Column(modifier = Modifier.padding(20.dp)) {
@@ -158,7 +157,7 @@ fun UpdateSettingsScreen() {
                                 color = colors.onSurface
                             )
                             Text(
-                                text = UiText.get(R.string.waex_ui_periodically_check_the_waenhancerx_rel, "Periodically check the WaEnhancerX release service"),
+                                text = UiText.get(R.string.waex_ui_periodically_check_the_waenhancerx_rel, "Periodically check the Yamikaze release service"),
                                 style = typography.bodyMd,
                                 color = colors.onSurfaceVariant,
                                 fontSize = 12.sp
@@ -177,7 +176,7 @@ fun UpdateSettingsScreen() {
 
                     UpdateSwitchRow(
                         title = UiText.get(R.string.waex_ui_check_when_module_opens, "Check when module opens"),
-                        description = UiText.get(R.string.waex_ui_run_an_eligible_update_check_when_waen, "Run an eligible update check when WaEnhancerX opens"),
+                        description = UiText.get(R.string.waex_ui_run_an_eligible_update_check_when_waen, "Run an eligible update check when Yamikaze opens"),
                         checked = checkModuleOpen,
                         onCheckedChange = {
                             checkModuleOpen = it
@@ -353,8 +352,8 @@ fun UpdateSettingsScreen() {
                     val selected = selectedValue == value
                     Surface(
                         shape = radius.cardShape,
-                        color = if (selected) colors.primary.copy(alpha = 0.10f) else colors.surfaceDim,
-                        border = BorderStroke(if (selected) 1.5.dp else 1.dp, if (selected) colors.primary else colors.outlineVariant),
+                        color = if (selected) colors.primaryContainer.copy(alpha = 0.42f) else colors.surfaceContainerLow,
+                        border = BorderStroke(if (selected) 1.5.dp else 0.85.dp, if (selected) colors.primary else colors.outlineVariant.copy(alpha = 0.7f)),
                         modifier = Modifier.fillMaxWidth().clickable {
                             if (isChannel) {
                                 val chosen = UpdateChannel.fromId(value)

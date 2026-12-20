@@ -1,26 +1,26 @@
 <resources>
-    <string name="app_name">Wa Enhancer X</string>
+    <string name="app_name">Yamikaze</string>
     <string name="xposed_description">व्हाट्सएप और व्हाट्सएप बिजनेस के लिए मॉड्यूलर एन्हांसमेंट फ्रेमवर्क।</string>
     <string name="about_title">परिचय और श्रेय</string>
-    <string name="maintainer">mubashardev</string>
+    <string name="maintainer">Nikhil Yadav (@yadavnikhil03)</string>
     <string name="developer">मुबाशर देव द्वारा विकसित</string>
     <string name="about_section_title">के बारे में</string>
-    <string name="about_info">WaEnhancer X एक उन्नत एक्सपोज़ड मॉड्यूल है जिसे मुबाशर देव द्वारा डिज़ाइन और विकसित किया गया है जो अत्याधुनिक गोपनीयता सुविधाओं, सौंदर्य अनुकूलन और शक्तिशाली टूल के साथ आपके व्हाट्सएप अनुभव को बेहतर बनाता है।</string>
+    <string name="about_info">Yamikaze एक उन्नत एक्सपोज़ड मॉड्यूल है जिसे मुबाशर देव द्वारा डिज़ाइन और विकसित किया गया है जो अत्याधुनिक गोपनीयता सुविधाओं, सौंदर्य अनुकूलन और शक्तिशाली टूल के साथ आपके व्हाट्सएप अनुभव को बेहतर बनाता है।</string>
     <string name="installation">स्थापना</string>
-    <string name="installation_desc">1. सुनिश्चित करें कि आपका डिवाइस रूट है।\n2. अपने डिवाइस पर एक्सपोज़ड फ्रेमवर्क इंस्टॉल करें।\n3. एक्शन सेक्शन से WaEnhancer X डाउनलोड करें।\n4. WaEnhancer X APK इंस्टॉल करें.\n5. एक्सपोज़ड इंस्टालर ऐप में WaEnhancer X मॉड्यूल सक्षम करें।</string>
+    <string name="installation_desc">1. सुनिश्चित करें कि आपका डिवाइस रूट है।\n2. अपने डिवाइस पर एक्सपोज़ड फ्रेमवर्क इंस्टॉल करें।\n3. एक्शन सेक्शन से Yamikaze डाउनलोड करें।\n4. Yamikaze APK इंस्टॉल करें.\n5. एक्सपोज़ड इंस्टालर ऐप में Yamikaze मॉड्यूल सक्षम करें।</string>
     <string name="community">समुदाय</string>
     <string name="go_to_telegram">टेलीग्राम चैनल</string>
     <string name="go_to_github">गिटहब मुद्दे</string>
     <string name="contributors">योगदानकर्ता</string>
     <string name="contributor">योगदानकर्ता</string>
     <string name="stargazers_title">हमारे समर्थक</string>
-    <string name="stargazers_thank_you">WaEnhancerX का समर्थन करने के लिए धन्यवाद</string>
+    <string name="stargazers_thank_you">Yamikaze का समर्थन करने के लिए धन्यवाद</string>
     <string name="stargazers_message">प्रत्येक सितारा अधिक लोगों को प्रोजेक्ट खोजने में मदद करता है। यह दीवार उन सभी के लिए है जिन्होंने अपना समर्थन दिखाया है।</string>
     <string name="stargazers_last_updated">अंतिम बार अपडेट किया गया: %1$s</string>
     <string name="support">समर्थन</string>
-    <string name="support_desc">यदि आपको WaEnhancer X के बारे में कोई समस्या आती है या आपके कोई प्रश्न हैं, तो कृपया टेलीग्राम पर जाएँ।</string>
+    <string name="support_desc">यदि आपको Yamikaze के बारे में कोई समस्या आती है या आपके कोई प्रश्न हैं, तो कृपया टेलीग्राम पर जाएँ।</string>
     <string name="license">लाइसेंस</string>
-    <string name="license_desc">इस परियोजना को अपाचे लाइसेंस 2.0 के तहत लाइसेंस प्राप्त है - विवरण के लिए लाइसेंस फ़ाइल देखें।\n\nWaEnhancer X को मुबाशर देव द्वारा स्वतंत्र रूप से विकसित किया गया है। यह व्हाट्सएप इंक या मेटा प्लेटफ़ॉर्म इंक से संबद्ध, समर्थित या किसी भी तरह से संबद्ध नहीं है। यह प्रोजेक्ट अनुसंधान और शैक्षिक उद्देश्यों के लिए \"जैसा है\" प्रदान किया गया है। अपने जोखिम पर उपयोग करें। इस उपकरण के दुरुपयोग से कानूनी परिणाम हो सकते हैं।</string>
+    <string name="license_desc">इस परियोजना को अपाचे लाइसेंस 2.0 के तहत लाइसेंस प्राप्त है - विवरण के लिए लाइसेंस फ़ाइल देखें।\n\nYamikaze को मुबाशर देव द्वारा स्वतंत्र रूप से विकसित किया गया है। यह व्हाट्सएप इंक या मेटा प्लेटफ़ॉर्म इंक से संबद्ध, समर्थित या किसी भी तरह से संबद्ध नहीं है। यह प्रोजेक्ट अनुसंधान और शैक्षिक उद्देश्यों के लिए \"जैसा है\" प्रदान किया गया है। अपने जोखिम पर उपयोग करें। इस उपकरण के दुरुपयोग से कानूनी परिणाम हो सकते हैं।</string>
     <string name="show_message_device_source">संदेश डिवाइस स्रोत दिखाएँ</string>
     <string name="show_message_device_source_sum">दिखाता है कि कोई संदेश प्राथमिक डिवाइस से भेजा गया था या किसी लिंक किए गए डिवाइस से</string>
     <string name="message_sent_via_phone">यह संदेश फ़ोन के माध्यम से भेजा गया था</string>
@@ -33,7 +33,7 @@
     <string name="nav_search">खोजें</string>
     <string name="module_settings_title">मॉड्यूल सेटिंग्स</string>
     <string name="app_theme_title">ऐप थीम</string>
-    <string name="app_theme_desc">चुनें कि WAEX कैसा दिखेगा</string>
+    <string name="app_theme_desc">चुनें कि Yamikaze कैसा दिखेगा</string>
     <string name="choose_app_theme">ऐप थीम चुनें</string>
     <string name="theme_follow_system">सिस्टम का पालन करें</string>
     <string name="theme_light">प्रकाश</string>
@@ -61,7 +61,7 @@
     <string name="filter_all">सभी</string>
     <string name="requires_pro">प्रो की आवश्यकता है</string>
     <string name="pro_feature_tag">प्रो</string>
-    <string name="dashboard_title">WaEnhancerX</string>
+    <string name="dashboard_title">Yamikaze</string>
     <string name="module_active">मॉड्यूल सक्रिय</string>
     <string name="module_inactive">मॉड्यूल निष्क्रिय</string>
     <string name="module_active_version">मॉड्यूल सक्रिय • v%s</string>
@@ -154,7 +154,7 @@
     <string name="feat_show_dndmode_desc">होम स्क्रीन टूलबार पर डीएनडी मोड के लिए बटन दिखाएं</string>
     <string name="feat_restartbutton_title">रीस्टार्ट बटन सक्षम करें</string>
     <string name="feat_restartbutton_desc">ऐप को रीस्टार्ट करने के लिए होम स्क्रीन में बटन जोड़ें</string>
-    <string name="feat_open_wae_title">WAEX बटन सक्षम करें</string>
+    <string name="feat_open_wae_title">Yamikaze बटन सक्षम करें</string>
     <string name="feat_open_wae_desc">वा एन्हांसर खोलने के लिए होम स्क्रीन या व्हाट्सएप सेटिंग्स में बटन जोड़ें</string>
     <string name="feat_message_bomber_title">संदेश बॉम्बर</string>
     <string name="feat_message_bomber_desc">व्हाट्सएप चैट के अंदर से संदेशों का एक संक्षिप्त, विलंबित क्रम भेजें</string>
@@ -440,7 +440,7 @@
     <string name="waex_ui_github_rate_limited_desc" formatted="false">GitHub API सीमा समाप्त हो गई। ताज़ा करने के लिए नीचे खींचें या कुछ मिनटों बाद पुनः प्रयास करें।</string>
     <string name="waex_ui_native_igstatus" formatted="false">Native IGStatus</string>
     <string name="waex_ui_network_timeout_message" formatted="false">अनुरोध में बहुत अधिक समय लगा। अपना कनेक्शन जांचें और पुनः प्रयास करें।</string>
-    <string name="waex_ui_network_unreachable_message" formatted="false">WAEX सेवा तक नहीं पहुंच सका। अपना कनेक्शन जांचें और पुनः प्रयास करें।</string>
+    <string name="waex_ui_network_unreachable_message" formatted="false">Yamikaze सेवा तक नहीं पहुंच सका। अपना कनेक्शन जांचें और पुनः प्रयास करें।</string>
     <string name="waex_ui_show_as_deleted" formatted="false">हटाए गए संदेश के रूप में दिखाएं</string>
     <string name="waex_ui_show_as_deleted_desc" formatted="false">हटाए गए संदेशों को WhatsApp के मूल लेआउट के साथ प्रदर्शित करें</string>
 </resources>

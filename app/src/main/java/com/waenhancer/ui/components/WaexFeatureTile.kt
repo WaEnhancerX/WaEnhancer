@@ -56,11 +56,13 @@ fun WaexFeatureTile(
                 ) {
                     Box(
                         modifier = Modifier
-                            .size(width = 64.dp, height = 32.dp)
+                            .size(40.dp)
+                            .clip(radius.mdShape)
+                            .background(colors.primaryContainer.copy(alpha = 0.72f))
                             .border(
-                                width = 1.dp,
-                                color = if (colors.isLight) Color(0xFFD4D6D8) else Color(0xFF3E474D),
-                                shape = radius.fullShape
+                                width = 0.85.dp,
+                                color = colors.outlineVariant.copy(alpha = 0.6f),
+                                shape = radius.mdShape
                             ),
                         contentAlignment = Alignment.Center
                     ) {
@@ -94,11 +96,13 @@ fun WaexFeatureTile(
                 ) {
                     Box(
                         modifier = Modifier
-                            .size(width = 64.dp, height = 32.dp)
+                            .size(40.dp)
+                            .clip(radius.mdShape)
+                            .background(colors.primaryContainer.copy(alpha = 0.72f))
                             .border(
-                                width = 1.dp,
-                                color = if (colors.isLight) Color(0xFFD4D6D8) else Color(0xFF3E474D),
-                                shape = radius.fullShape
+                                width = 0.85.dp,
+                                color = colors.outlineVariant.copy(alpha = 0.6f),
+                                shape = radius.mdShape
                             ),
                         contentAlignment = Alignment.Center
                     ) {

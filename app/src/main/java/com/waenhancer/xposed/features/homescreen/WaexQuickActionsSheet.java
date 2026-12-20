@@ -180,7 +180,7 @@ final class WaexQuickActionsSheet {
 
         // ── Title ────────────────────────────────────────────────────────────
         TextView title = createWdsTextView(activity);
-        title.setText("WAEX");
+        title.setText("Yamikaze");
         title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 18);
         title.setTypeface(Typeface.DEFAULT_BOLD);
         title.setTextColor(finalPrimaryText);
@@ -293,8 +293,8 @@ final class WaexQuickActionsSheet {
 
             if (prefs.getBoolean("open_wae", false)) {
                 addTileRow(content, activity,
-                        UiText.get(R.string.waex_ui_wa_enhancer_settings, "WA Enhancer Settings"),
-                        UiText.get(R.string.waex_ui_open_waex_settings_and_preferences, "Open WAEX settings and preferences"),
+                        UiText.get(R.string.waex_ui_wa_enhancer_settings, "Yamikaze Settings"),
+                        UiText.get(R.string.waex_ui_open_waex_settings_and_preferences, "Open Yamikaze settings and preferences"),
                         finalPrimaryText, finalSecondaryText,
                         () -> {
                             dialog.dismiss();

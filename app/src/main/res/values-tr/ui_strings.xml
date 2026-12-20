@@ -108,7 +108,7 @@
     <string name="waex_ui_base_translation_dictionary_42_mb" formatted="false">"Temel çeviri sözlüğü: 42 MB"</string>
     <string name="waex_ui_basic" formatted="false">"Temel"</string>
     <string name="waex_ui_basic_integrity_supported" formatted="false">"Temel bütünlük destekleniyor"</string>
-    <string name="waex_ui_be_the_first_supporter_featured_here_b" formatted="false">"Burada öne çıkan ilk destekçi olun, GitHub üzerinde WaEnhancerX'ı yıldızlayarak."</string>
+    <string name="waex_ui_be_the_first_supporter_featured_here_b" formatted="false">"Burada öne çıkan ilk destekçi olun, GitHub üzerinde Yamikaze'ı yıldızlayarak."</string>
     <string name="waex_ui_become_a_supporter" formatted="false">"Destekçi olun"</string>
     <string name="waex_ui_behavior_change_color" formatted="false">"Davranış: Renk Değiştir"</string>
     <string name="waex_ui_behavior" formatted="false">"Davranış"</string>
@@ -157,7 +157,7 @@
     <string name="waex_ui_check_when_whatsapp_opens" formatted="false">"WhatsApp açıldığında kontrol et"</string>
     <string name="waex_ui_checking_root_access" formatted="false">"Root erişimi kontrol ediliyor"</string>
     <string name="waex_ui_choose_color" formatted="false">"Renk Seç"</string>
-    <string name="waex_ui_choose_where_to_show_the_waex_settings" formatted="false">"WAEX ayarlar giriş noktasını nerede göstereceğini seç"</string>
+    <string name="waex_ui_choose_where_to_show_the_waex_settings" formatted="false">"Yamikaze ayarlar giriş noktasını nerede göstereceğini seç"</string>
     <string name="waex_ui_classic_regular" formatted="false">"Klasik (Normal)"</string>
     <string name="waex_ui_clear_all_custom_rules" formatted="false">"Tüm Özel Kurallar Temizlensin mi?"</string>
     <string name="waex_ui_clear_all" formatted="false">"Tümünü Temizle"</string>
@@ -189,7 +189,7 @@
     <string name="waex_ui_contact_rules" formatted="false">"İletişim Kuralları"</string>
     <string name="waex_ui_contacts_access" formatted="false">"Kişi Erişimi"</string>
     <string name="waex_ui_contacts_with_custom_privacy_rules_wil" formatted="false">"Özel gizlilik kurallarına sahip kişiler burada görünecektir. Kurallar, bir WhatsApp konuşmasının içinden ayarlanabilir."</string>
-    <string name="waex_ui_continue_to_waenhancerx" formatted="false">"WaEnhancerX'a devam et"</string>
+    <string name="waex_ui_continue_to_waenhancerx" formatted="false">"Yamikaze'a devam et"</string>
     <string name="waex_ui_convert_received_voice_notes_to_readab" formatted="false">"Alınan sesli notları okunabilir sohbet balonlarına dönüştür."</string>
     <string name="waex_ui_copied_1_s_to_clipboard">"%1$s panoya kopyalandı"</string>
     <string name="waex_ui_copied_status_text_to_clipboard" formatted="false">"Durum metni panoya kopyalandı"</string>
@@ -255,7 +255,7 @@ Değişiklikleri uygulamak için WhatsApp yeniden başlatılsın mı?"</string>
     <string name="waex_ui_dismiss" formatted="false">"Kapat"</string>
     <string name="waex_ui_display_over_other_apps" formatted="false">"Diğer Uygulamaların Üzerinde Göster"</string>
     <string name="waex_ui_displays_the_custom_privacy_shortcut_i" formatted="false">"Özel gizlilik kısayolunu her iki yerde de gösterir"</string>
-    <string name="waex_ui_dissociating_your_current_phone_will_r" formatted="false">"Mevcut telefonun bağlantısını kesmek, WAEX öğesini Ücretsiz seviyeye düşürecek ve uygulamayı yeniden başlatacaktır."</string>
+    <string name="waex_ui_dissociating_your_current_phone_will_r" formatted="false">"Mevcut telefonun bağlantısını kesmek, Yamikaze öğesini Ücretsiz seviyeye düşürecek ve uygulamayı yeniden başlatacaktır."</string>
     <string name="waex_ui_dnd_off" formatted="false">"Rahatsız Etme: KAPALI"</string>
     <string name="waex_ui_dnd_on" formatted="false">"Rahatsız Etme: AÇIK"</string>
     <string name="waex_ui_do_you_want_to_send_this_sticker_to_th" formatted="false">"Bu çıkartmayı sohbete göndermek istiyor musunuz?"</string>
@@ -298,7 +298,7 @@ Değişiklikleri uygulamak için WhatsApp yeniden başlatılsın mı?"</string>
     <string name="waex_ui_event_message_received" formatted="false">"Etkinlik: Mesaj Alındı"</string>
     <string name="waex_ui_every_eligible_app_open" formatted="false">"Her uygun uygulama açıldığında"</string>
     <string name="waex_ui_everyone_no_block" formatted="false">"Herkes (Engel Yok)"</string>
-    <string name="waex_ui_exit_waenhancerx" formatted="false">"Çıkış WaEnhancerX"</string>
+    <string name="waex_ui_exit_waenhancerx" formatted="false">"Çıkış Yamikaze"</string>
     <string name="waex_ui_expand" formatted="false">"Genişlet"</string>
     <string name="waex_ui_expand_1_s">"Genişlet %1$s"</string>
     <string name="waex_ui_expires" formatted="false">"Süresi Doluyor"</string>
@@ -317,7 +317,7 @@ Ekstra: mesaj:Otomatik cevabınız burada"</string>
     <string name="waex_ui_features" formatted="false">"Özellikler"</string>
     <string name="waex_ui_filter_items" formatted="false">"Öğe Filtrele"</string>
     <string name="waex_ui_filter_view_id" formatted="false">"Görünüm ID'sini Filtrele"</string>
-    <string name="waex_ui_force_waex_hooks_to_run_on_any_version" formatted="false">"Herhangi bir sürümde WAEX kancalarını çalıştırmak için kontrol etmeden zorla (Gelişmiş)"</string>
+    <string name="waex_ui_force_waex_hooks_to_run_on_any_version" formatted="false">"Herhangi bir sürümde Yamikaze kancalarını çalıştırmak için kontrol etmeden zorla (Gelişmiş)"</string>
     <string name="waex_ui_framework_package" formatted="false">"Çerçeve paketi"</string>
     <string name="waex_ui_framework_version" formatted="false">"Çerçeve sürümü"</string>
     <string name="waex_ui_free" formatted="false">"Ücretsiz"</string>
@@ -335,7 +335,7 @@ Ekstra: mesaj:Otomatik cevabınız burada"</string>
     <string name="waex_ui_general" formatted="false">"Genel"</string>
     <string name="waex_ui_general_stability_improvements_and_bug" formatted="false">"Genel kararlılık iyileştirmeleri ve hata düzeltmeleri."</string>
     <string name="waex_ui_geometry_spacing" formatted="false">"Geometri &amp; Boşluk"</string>
-    <string name="waex_ui_get_or_manage_license_via_waenhancerx" formatted="false">"Lisansı @waenhancerx_bot üzerinden alın veya yönetin"</string>
+    <string name="waex_ui_get_or_manage_license_via_waenhancerx" formatted="false">"Lisansı @Yamikaze_bot üzerinden alın veya yönetin"</string>
     <string name="waex_ui_get_whisper_models_over_wi_fi_automati" formatted="false">"Whisper modellerini Wi-Fi üzerinden otomatik olarak alın."</string>
     <string name="waex_ui_ghost_mode" formatted="false">"Hayalet Modu"</string>
     <string name="waex_ui_ghost_mode_activated" formatted="false">"Hayalet Modu Etkinleştirildi"</string>
@@ -352,7 +352,7 @@ Değişiklikleri uygulamak için WhatsApp yeniden başlatılsın mı?"</string>
     <string name="waex_ui_groq_api_key" formatted="false">"Groq API Anahtarı"</string>
     <string name="waex_ui_group_1_s_preserved">"Grup • %1$s korundu"</string>
     <string name="waex_ui_grouped" formatted="false">"Gruplandırıldı"</string>
-    <string name="waex_ui_grouped_under_waex" formatted="false">"WAEX altında gruplanmış"</string>
+    <string name="waex_ui_grouped_under_waex" formatted="false">"Yamikaze altında gruplanmış"</string>
     <string name="waex_ui_groups" formatted="false">"Gruplar"</string>
     <string name="waex_ui_hardware_locked_feature_activation" formatted="false">"Donanım kilitli özellik aktivasyonu"</string>
     <string name="waex_ui_hd_upload" formatted="false">"HD Yükleme"</string>
@@ -384,7 +384,7 @@ Değişiklikleri uygulamak için WhatsApp yeniden başlatılsın mı?"</string>
     <string name="waex_ui_horizontal_margin" formatted="false">"Yatay Kenar Boşluğu"</string>
     <string name="waex_ui_horizontal_inner_padding" formatted="false">"Yatay İç Dolgu"</string>
     <string name="waex_ui_how_to_configure_rules" formatted="false">"Kurallar Nasıl Yapılandırılır"</string>
-    <string name="waex_ui_how_waex_items_appear_in_whatsapp_s_ho" formatted="false">"WAEX öğelerinin WhatsApp'in ana menüsünde nasıl göründüğü"</string>
+    <string name="waex_ui_how_waex_items_appear_in_whatsapp_s_ho" formatted="false">"Yamikaze öğelerinin WhatsApp'in ana menüsünde nasıl göründüğü"</string>
     <string name="waex_ui_hue" formatted="false">"Renk Tonu"</string>
     <string name="waex_ui_icon_label_spacing" formatted="false">"Simge &amp; Etiket Aralığı"</string>
     <string name="waex_ui_icon_size" formatted="false">"Simge Boyutu"</string>
@@ -427,7 +427,7 @@ Değişiklikleri uygulamak için WhatsApp yeniden başlatılsın mı?"</string>
     <string name="waex_ui_instant_automated_delivery_via_telegra" formatted="false">"Anında otomatik teslimat Telegram botu ile"</string>
     <string name="waex_ui_instantly_rejects_and_shows_call_decli" formatted="false">"Hemen reddeder ve aramanın reddedildiğini gösterir"</string>
     <string name="waex_ui_integrity_estimate" formatted="false">"Bütünlük Tahmini"</string>
-    <string name="waex_ui_invalid_key_format_expected_waex_xxxx" formatted="false">"Geçersiz anahtar formatı. Beklenen: WAEX-XXXX-XXXX-XXXX"</string>
+    <string name="waex_ui_invalid_key_format_expected_waex_xxxx" formatted="false">"Geçersiz anahtar formatı. Beklenen: Yamikaze-XXXX-XXXX-XXXX"</string>
     <string name="waex_ui_invalid_keybox_1_s">"Geçersiz keybox: %1$s"</string>
     <string name="waex_ui_invalid_value" formatted="false">"Geçersiz değer"</string>
     <string name="waex_ui_ios_frosted_glass" formatted="false">"iOS Buzlu Cam"</string>
@@ -468,7 +468,7 @@ Değişiklikleri uygulamak için WhatsApp yeniden başlatılsın mı?"</string>
     <string name="waex_ui_manage_1_s">"%1$s yönet"</string>
     <string name="waex_ui_manage_automation" formatted="false">"Otomasyonu Yönet"</string>
     <string name="waex_ui_manage_connected_devices" formatted="false">"Bağlı Cihazları Yönet"</string>
-    <string name="waex_ui_manage_license_via_telegram_waenhancer" formatted="false">"Telegram @waenhancerx_bot aracılığıyla lisansı yönet"</string>
+    <string name="waex_ui_manage_license_via_telegram_waenhancer" formatted="false">"Telegram @Yamikaze_bot aracılığıyla lisansı yönet"</string>
     <string name="waex_ui_manage_privacy_settings" formatted="false">"Gizlilik Ayarlarını Yönet"</string>
     <string name="waex_ui_managed_keybox_ready" formatted="false">"Yönetilen anahtar kutusu hazır"</string>
     <string name="waex_ui_managed_keybox_unavailable" formatted="false">"Yönetilen anahtar kutusu kullanılamıyor"</string>
@@ -543,7 +543,7 @@ Desteklenmeyen bir uygulamayı seçmek ve sürüm dalını otomatik olarak kayde
     <string name="waex_ui_open_locked_chats_uppercase" formatted="false">"KİLİTLİ SOHBETLERİ AÇ"</string>
     <string name="waex_ui_open_locked_chats_label" formatted="false">"Kilidi açılmış sohbetleri aç"</string>
     <string name="waex_ui_open_to_hire" formatted="false">"İşe aç"</string>
-    <string name="waex_ui_open_waex_settings" formatted="false">"WAEX Ayarlarını aç"</string>
+    <string name="waex_ui_open_waex_settings" formatted="false">"Yamikaze Ayarlarını aç"</string>
     <string name="waex_ui_open_your_github_profile" formatted="false">"GitHub profilinizi aç"</string>
     <string name="waex_ui_optional_permissions" formatted="false">"İsteğe Bağlı İzinler"</string>
     <string name="waex_ui_opus_opus" formatted="false">"Opus (.opus)"</string>
@@ -555,7 +555,7 @@ Desteklenmeyen bir uygulamayı seçmek ve sürüm dalını otomatik olarak kayde
     <string name="waex_ui_pending" formatted="false">"BEKLEMEDE"</string>
     <string name="waex_ui_per_contact_privacy" formatted="false">"Kişiye Özel Gizlilik"</string>
     <string name="waex_ui_per_contact_privacy_is_currently_disab" formatted="false">"Kişiye Özel Gizlilik şu anda Yapılandırmada devre dışı."</string>
-    <string name="waex_ui_periodically_check_the_waenhancerx_rel" formatted="false">"WaEnhancerX sürüm hizmetini periyodik olarak kontrol et"</string>
+    <string name="waex_ui_periodically_check_the_waenhancerx_rel" formatted="false">"Yamikaze sürüm hizmetini periyodik olarak kontrol et"</string>
     <string name="waex_ui_permissive" formatted="false">"Hoşgörülü"</string>
     <string name="waex_ui_photos_media_storage" formatted="false">"Fotoğraflar ve Medya Depolama"</string>
     <string name="waex_ui_pill_design" formatted="false">"Tablet Tasarımı"</string>
@@ -563,7 +563,7 @@ Desteklenmeyen bir uygulamayı seçmek ve sürüm dalını otomatik olarak kayde
     <string name="waex_ui_plan" formatted="false">"Plan"</string>
     <string name="waex_ui_play" formatted="false">"Oynat"</string>
     <string name="waex_ui_playback_error_1_s">"Oynatma hatası: %1$s"</string>
-    <string name="waex_ui_please_allow_waenhancer_x_to_install_a" formatted="false">"Lütfen WaEnhancer X'in uygulama yüklemesine izin verin"</string>
+    <string name="waex_ui_please_allow_waenhancer_x_to_install_a" formatted="false">"Lütfen Yamikaze'in uygulama yüklemesine izin verin"</string>
     <string name="waex_ui_please_enter_your_license_key" formatted="false">"Lütfen lisans anahtarınızı girin."</string>
     <string name="waex_ui_please_wait_until_the_status_finishes" formatted="false">"Durumun indirilmesi bitene kadar lütfen bekleyin, sonra tekrar deneyin"</string>
     <string name="waex_ui_popular_reactions" formatted="false">"Popüler Tepkiler"</string>
@@ -585,7 +585,7 @@ Desteklenmeyen bir uygulamayı seçmek ve sürüm dalını otomatik olarak kayde
     <string name="waex_ui_pro_yearly" formatted="false">"Pro Yıllık"</string>
     <string name="waex_ui_profile_photo_download" formatted="false">"Profil Fotoğrafı İndir"</string>
     <string name="waex_ui_profile_photo_is_not_ready_yet" formatted="false">"Profil fotoğrafı henüz hazır değil"</string>
-    <string name="waex_ui_profile_photo_saved_to_pictures_waex_p" formatted="false">"Profil fotoğrafı Pictures/WAEX/Profile Photos klasörüne kaydedildi"</string>
+    <string name="waex_ui_profile_photo_saved_to_pictures_waex_p" formatted="false">"Profil fotoğrafı Pictures/Yamikaze/Profile Photos klasörüne kaydedildi"</string>
     <string name="waex_ui_purchase_license_key" formatted="false">"Lisans Anahtarı Satın Al"</string>
     <string name="waex_ui_ready" formatted="false">"Hazır"</string>
     <string name="waex_ui_real_time_preview_of_how_whatsapp_bott" formatted="false">"WhatsApp alt gezinti butonunun gerçek zamanlı önizlemesi"</string>
@@ -638,13 +638,13 @@ Desteklenmeyen bir uygulamayı seçmek ve sürüm dalını otomatik olarak kayde
     <string name="waex_ui_root_allowed" formatted="false">"Root izinli"</string>
     <string name="waex_ui_root_direct" formatted="false">"Root / Doğrudan"</string>
     <string name="waex_ui_root_installation_failed_1_s">"Root kurulumu başarısız: %1$s"</string>
-    <string name="waex_ui_root_lets_waenhancerx_verify_the_modul" formatted="false">"Root, WAEnhancerX'in modül kapsamını ve desteklenen çalışma zamanı ortamını doğrulamasına izin verir. LSPatch ve Shizuku tabanlı alternatifler gibi root olmayan enjeksiyon yöntemleri desteklenmemektedir."</string>
+    <string name="waex_ui_root_lets_waenhancerx_verify_the_modul" formatted="false">"Root, Yamikaze'in modül kapsamını ve desteklenen çalışma zamanı ortamını doğrulamasına izin verir. LSPatch ve Shizuku tabanlı alternatifler gibi root olmayan enjeksiyon yöntemleri desteklenmemektedir."</string>
     <string name="waex_ui_rsa_attestation_chain" formatted="false">"RSA Doğrulama Zinciri"</string>
     <string name="waex_ui_ec_only_keybox" formatted="false">"Sadece EC keybox"</string>
     <string name="waex_ui_rsa_not_applicable" formatted="false">"RSA geçerli değil"</string>
     <string name="waex_ui_rule_scope" formatted="false">"KURAL KAPSAMI"</string>
     <string name="waex_ui_rules_apply_at_all_times" formatted="false">"Kurallar her zaman geçerlidir"</string>
-    <string name="waex_ui_run_an_eligible_update_check_when_waen" formatted="false">"WaEnhancerX açıldığında uygun bir güncelleme denetimi çalıştır"</string>
+    <string name="waex_ui_run_an_eligible_update_check_when_waen" formatted="false">"Yamikaze açıldığında uygun bir güncelleme denetimi çalıştır"</string>
     <string name="waex_ui_runtime_api_captured" formatted="false">"Çalışma zamanı API yakalandı"</string>
     <string name="waex_ui_saturation" formatted="false">"Doygunluk"</string>
     <string name="waex_ui_save_33_with_full_pro_access_for_365_d" formatted="false">"Tam Pro erişimi ile 365 gün boyunca %33 tasarruf edin"</string>
@@ -681,7 +681,7 @@ Desteklenmeyen bir uygulamayı seçmek ve sürüm dalını otomatik olarak kayde
     <string name="waex_ui_share_selected" formatted="false">"Seçilenleri paylaş"</string>
     <string name="waex_ui_shield_heart" formatted="false">"Kalkan Kalp"</string>
     <string name="waex_ui_show_hook_injection_toast" formatted="false">"Kanca enjeksiyon toast'ını göster"</string>
-    <string name="waex_ui_show_in_3_dots_waex_menu" formatted="false">"3 nokta / WAEX menüsünde göster"</string>
+    <string name="waex_ui_show_in_3_dots_waex_menu" formatted="false">"3 nokta / Yamikaze menüsünde göster"</string>
     <string name="waex_ui_show_it_again_on_the_next_check" formatted="false">"Bir sonraki kontrolde tekrar göster"</string>
     <string name="waex_ui_show_restart_sheet_after_changes" formatted="false">"Değişikliklerden sonra yeniden başlat sayfasını göster"</string>
     <string name="waex_ui_show_the_injecting_hooks_notification" formatted="false">"WhatsApp açıldığında enjeksiyon kancaları bildirimini göster"</string>
@@ -694,12 +694,12 @@ Desteklenmeyen bir uygulamayı seçmek ve sürüm dalını otomatik olarak kayde
     <string name="waex_ui_spoofer_runtime" formatted="false">"Taklitçi Çalışma Zamanı"</string>
     <string name="waex_ui_stable" formatted="false">"Kararlı"</string>
     <string name="waex_ui_standard_mic" formatted="false">"Standart Mikrofon"</string>
-    <string name="waex_ui_star_waenhancerx_on_github_and_your_pr" formatted="false">"Yıldız WaEnhancerX verin GitHub üzerinde ve profiliniz bu destekçiler listesine katılabilir. Ücretsizdir, sadece bir an alır ve daha fazla kişinin projeyi keşfetmesine yardımcı olur. Yeni yıldızların görünmesi biraz zaman alabilir."</string>
+    <string name="waex_ui_star_waenhancerx_on_github_and_your_pr" formatted="false">"Yıldız Yamikaze verin GitHub üzerinde ve profiliniz bu destekçiler listesine katılabilir. Ücretsizdir, sadece bir an alır ve daha fazla kişinin projeyi keşfetmesine yardımcı olur. Yeni yıldızların görünmesi biraz zaman alabilir."</string>
     <string name="waex_ui_start_hour" formatted="false">"Başlangıç Saati"</string>
     <string name="waex_ui_status" formatted="false">"Durum"</string>
     <string name="waex_ui_status_download" formatted="false">"Durum İndir"</string>
     <string name="waex_ui_status_forward" formatted="false">"Durum İlet"</string>
-    <string name="waex_ui_status_saved_to_gallery_waex" formatted="false">"Durum Galeriye kaydedildi (WAEX)"</string>
+    <string name="waex_ui_status_saved_to_gallery_waex" formatted="false">"Durum Galeriye kaydedildi (Yamikaze)"</string>
     <string name="waex_ui_status_splitter" formatted="false">"Durum Bölücü"</string>
     <string name="waex_ui_status_text" formatted="false">"Durum Metni"</string>
     <string name="waex_ui_stickers" formatted="false">"Çıkartmalar"</string>
@@ -727,7 +727,7 @@ Desteklenmeyen bir uygulamayı seçmek ve sürüm dalını otomatik olarak kayde
     <string name="waex_ui_test" formatted="false">"Test"</string>
     <string name="waex_ui_text_deleted" formatted="false">"\"Silindi\" Metni"</string>
     <string name="waex_ui_text_size" formatted="false">"Yazı Boyutu"</string>
-    <string name="waex_ui_thank_you_for_being_a_pro_subscriber_a" formatted="false">"Bir Pro abonesi ve bir WaEnhancerX yıldız izleyicisi olduğunuz için teşekkürler!"</string>
+    <string name="waex_ui_thank_you_for_being_a_pro_subscriber_a" formatted="false">"Bir Pro abonesi ve bir Yamikaze yıldız izleyicisi olduğunuz için teşekkürler!"</string>
     <string name="waex_ui_the_full_quality_image_could_not_be_de" formatted="false">"Tam kaliteli görüntü çözümlenemedi"</string>
     <string name="waex_ui_theme_custom_styles" formatted="false">"Tema ve Özel Stiller"</string>
     <string name="waex_ui_this_behavior_requires_pro_license" formatted="false">"Bu davranış Pro lisansı gerektirir."</string>
@@ -736,7 +736,7 @@ Desteklenmeyen bir uygulamayı seçmek ve sürüm dalını otomatik olarak kayde
     <string name="waex_ui_this_is_a_local_configuration_audit_no" formatted="false">"Bu yerel bir yapılandırma denetimidir, canlı bir Google Play Bütünlük kararı değildir."</string>
     <string name="waex_ui_this_message_was_sent_via_a_linked_dev" formatted="false">"Bu mesaj, Bağlı Bir Cihaz (Masaüstü/Telefon) aracılığıyla gönderildi"</string>
     <string name="waex_ui_this_will_disconnect_1_s_from_your_lic">"Bu, '%1$s' cihazını lisans anahtarınızdan ayıracak ve bir cihaz yuvasını boşaltacaktır."</string>
-    <string name="waex_ui_this_will_unlink_this_device_remove_th" formatted="false">"Bu, bu cihazın bağlantısını kesecek, kaydedilmiş lisansı kaldıracak ve WAEX'i Ücretsiz seviyeye döndürecektir."</string>
+    <string name="waex_ui_this_will_unlink_this_device_remove_th" formatted="false">"Bu, bu cihazın bağlantısını kesecek, kaydedilmiş lisansı kaldıracak ve Yamikaze'i Ücretsiz seviyeye döndürecektir."</string>
     <string name="waex_ui_today_1_40_pm" formatted="false">"Bugün, 13:40"</string>
     <string name="waex_ui_today_2_15_pm" formatted="false">"Bugün, 14:15"</string>
     <string name="waex_ui_today_9_00_am" formatted="false">"Bugün, 09:00"</string>
@@ -814,16 +814,16 @@ Güncellendi: %1$s"</string>
     <string name="waex_ui_voice_note_ai_rules" formatted="false">"Sesli Not AI Kuralları"</string>
     <string name="waex_ui_voice_transcription" formatted="false">"Ses Transkripsiyonu"</string>
     <string name="waex_ui_wa_enhancer_settings" formatted="false">"WA Geliştirici Ayarları"</string>
-    <string name="waex_ui_waenhancer_x_could_not_finish_loading" formatted="false">"WaEnhancer X kancalarını yüklemeyi tamamlayamadı."</string>
-    <string name="waex_ui_waenhancer_x_injection_error" formatted="false">"WaEnhancer X enjeksiyon hatası"</string>
-    <string name="waex_ui_waenhancer_x_injection_failed" formatted="false">"WaEnhancer X enjeksiyonu başarısız oldu"</string>
-    <string name="waex_ui_waenhancerx_settings_placement" formatted="false">"WAENHANCERX AYAR YERLEŞİMİ"</string>
-    <string name="waex_ui_waenhancerx_supports_rooted_devices_wi" formatted="false">"WaEnhancerX yalnızca onaylı Xposed çerçevesine sahip rootlu cihazları destekler. Root erişimi sağlanana kadar uygulama devam edemez."</string>
-    <string name="waex_ui_waex_1_s_is_available">"WAEX %1$s kullanılabilir"</string>
-    <string name="waex_ui_waex_compatibility_notice" formatted="false">"WAEX Uyumluluk Bildirimi"</string>
-    <string name="waex_ui_waex_features_are_temporarily_paused_f" formatted="false">"WAEX özellikleri, uygulama kararsızlığını önlemek için güvenlik amacıyla geçici olarak duraklatıldı."</string>
-    <string name="waex_ui_waex_hooks_injected" formatted="false">"WAEX kancaları enjekte edildi"</string>
-    <string name="waex_ui_waex_managed_keybox" formatted="false">"WAEX yönetilen anahtar kutusu"</string>
+    <string name="waex_ui_waenhancer_x_could_not_finish_loading" formatted="false">"Yamikaze kancalarını yüklemeyi tamamlayamadı."</string>
+    <string name="waex_ui_waenhancer_x_injection_error" formatted="false">"Yamikaze enjeksiyon hatası"</string>
+    <string name="waex_ui_waenhancer_x_injection_failed" formatted="false">"Yamikaze enjeksiyonu başarısız oldu"</string>
+    <string name="waex_ui_waenhancerx_settings_placement" formatted="false">"Yamikaze AYAR YERLEŞİMİ"</string>
+    <string name="waex_ui_waenhancerx_supports_rooted_devices_wi" formatted="false">"Yamikaze yalnızca onaylı Xposed çerçevesine sahip rootlu cihazları destekler. Root erişimi sağlanana kadar uygulama devam edemez."</string>
+    <string name="waex_ui_waex_1_s_is_available">"Yamikaze %1$s kullanılabilir"</string>
+    <string name="waex_ui_waex_compatibility_notice" formatted="false">"Yamikaze Uyumluluk Bildirimi"</string>
+    <string name="waex_ui_waex_features_are_temporarily_paused_f" formatted="false">"Yamikaze özellikleri, uygulama kararsızlığını önlemek için güvenlik amacıyla geçici olarak duraklatıldı."</string>
+    <string name="waex_ui_waex_hooks_injected" formatted="false">"Yamikaze kancaları enjekte edildi"</string>
+    <string name="waex_ui_waex_managed_keybox" formatted="false">"Yamikaze yönetilen anahtar kutusu"</string>
     <string name="waex_ui_wait_until_a_newer_release_is_availabl" formatted="false">"Daha yeni bir sürüm mevcut olana kadar bekleyin"</string>
     <string name="waex_ui_want_to_see_yourself_here" formatted="false">"Kendinizi burada görmek ister misiniz?"</string>
     <string name="waex_ui_we_couldn_t_load_the_supporters_right" formatted="false">"Şu anda destekçileri yükleyemedik."</string>
@@ -844,7 +844,7 @@ Değişiklikleri uygulamak için WhatsApp yeniden başlatılsın mı?"</string>
     <string name="waex_ui_year" formatted="false">"/ Yıl"</string>
     <string name="waex_ui_yes" formatted="false">"Evet"</string>
     <string name="waex_ui_you" formatted="false">"Sen:"</string>
-    <string name="waex_ui_you_can_manage_supported_versions_in_w" formatted="false">"Desteklenen sürümleri WAEX ayarlarından yönetebilirsiniz."</string>
+    <string name="waex_ui_you_can_manage_supported_versions_in_w" formatted="false">"Desteklenen sürümleri Yamikaze ayarlarından yönetebilirsiniz."</string>
     <string name="waex_ui_you_can_unlink_inactive_devices_here_t" formatted="false">"Yeni kurulumlar için yer açmak amacıyla burada aktif olmayan cihazların bağlantısını kaldırabilirsiniz. Mevcut cihazınızın bağlantısını kaldırmak, bu telefonda Pro’yu devre dışı bırakacaktır."</string>
     <string name="waex_ui_your_license_period_has_ended_pro_feat" formatted="false">"Lisans süreniz sona erdi. Pro özellikleri şu anda kilitli."</string>
     <string name="waex_ui_your_previous_license_has_expired_ente" formatted="false">"Önceki lisansınız süresi doldu. Yenilemek için yeni bir anahtar girin."</string>
@@ -928,7 +928,7 @@ Değişiklikleri uygulamak için WhatsApp yeniden başlatılsın mı?"</string>
     <string name="waex_ui_mute_all_incoming_notifications" formatted="false">"Tüm gelen bildirimleri sustur"</string>
     <string name="waex_ui_hide_online_status_typing_read_receipt" formatted="false">"Çevrimiçi durumu, yazı yazma ve okuma makbuzlarını gizle"</string>
     <string name="waex_ui_force_close_and_relaunch_whatsapp" formatted="false">"Kapatmaya zorla ve yeniden başlat WhatsApp"</string>
-    <string name="waex_ui_open_waex_settings_and_preferences" formatted="false">"WAEX ayarlarını ve tercihlerini aç"</string>
+    <string name="waex_ui_open_waex_settings_and_preferences" formatted="false">"Yamikaze ayarlarını ve tercihlerini aç"</string>
     <string name="waex_ui_deleted" formatted="false">"Sildi •"</string>
     <string name="waex_ui_contact" formatted="false">"İletişim:"</string>
     <string name="waex_ui_number" formatted="false">"Sayı:"</string>
@@ -953,13 +953,13 @@ Değişiklikleri uygulamak için WhatsApp yeniden başlatılsın mı?"</string>
     <string name="waex_ui_could_not_reopen_whatsapp" formatted="false">"WhatsApp tekrar açılamadı"</string>
     <string name="waex_ui_unable_to_restart_whatsapp" formatted="false">"WhatsApp yeniden başlatılamıyor"</string>
     <string name="waex_ui_restart_operation_unavailable" formatted="false">"Yeniden başlatma işlemi mevcut değil"</string>
-    <string name="waex_ui_restarting_whatsapp_and_waex" formatted="false">"WhatsApp ve WAEX yeniden başlatılıyor..."</string>
+    <string name="waex_ui_restarting_whatsapp_and_waex" formatted="false">"WhatsApp ve Yamikaze yeniden başlatılıyor..."</string>
     <string name="waex_ui_unable_to_restart_apps" formatted="false">"Uygulamalar yeniden başlatılamıyor"</string>
-    <string name="waex_ui_unable_to_relaunch_waex" formatted="false">"WAEX yeniden açılamıyor"</string>
+    <string name="waex_ui_unable_to_relaunch_waex" formatted="false">"Yamikaze yeniden açılamıyor"</string>
     <string name="waex_ui_a_contact" formatted="false">"Bir kişi"</string>
     <string name="waex_ui_no_internet" formatted="false">"İnternet yok"</string>
     <string name="waex_ui_ended" formatted="false">"Sonlandırıldı"</string>
-    <string name="waex_ui_your_wa_enhancer_preferences_changed_r" formatted="false">"WA Enhancer tercihlerin değişti. Bunları uygulamak için WhatsApp yeniden başlat."</string>
+    <string name="waex_ui_your_wa_enhancer_preferences_changed_r" formatted="false">"Yamikaze tercihlerin değişti. Bunları uygulamak için WhatsApp yeniden başlat."</string>
     <string name="waex_ui_restart_whatsapp_to_apply" formatted="false">"Uygulamak için WhatsApp yeniden başlat:"</string>
     <string name="waex_ui_more" formatted="false">"daha fazla"</string>
     <string name="waex_ui_setting_1_s">"Ayar: %1$s"</string>
@@ -967,10 +967,10 @@ Değişiklikleri uygulamak için WhatsApp yeniden başlatılsın mı?"</string>
     <string name="waex_ui_channel_recommendations_filter" formatted="false">"Kanal Önerileri Filtresi"</string>
     <string name="waex_ui_anti_edit" formatted="false">"Düzenlemeye Karşı"</string>
     <string name="waex_ui_media_status" formatted="false">"Medya Durumu"</string>
-    <string name="waex_ui_media_saved_v30" formatted="false">"Medya kaydedildi (WAEX)"</string>
+    <string name="waex_ui_media_saved_v30" formatted="false">"Medya kaydedildi (Yamikaze)"</string>
     <string name="waex_ui_media_save_failed_v30" formatted="false">"Bu medya dosyası kaydedilemiyor"</string>
     <string name="waex_ui_media_export_in_progress_v36" formatted="false">"Bir medya ihracı zaten ilerliyor"</string>
-    <string name="waex_ui_audio_saved_v36" formatted="false">"Ses kaydedildi (WAEX)"</string>
+    <string name="waex_ui_audio_saved_v36" formatted="false">"Ses kaydedildi (Yamikaze)"</string>
     <string name="waex_ui_audio_save_failed_v36" formatted="false">"Bu ses dosyası kaydedilemiyor"</string>
     <string name="waex_ui_call_audio_v36" formatted="false">"Arama sesi"</string>
     <string name="waex_ui_call_audio_if_supported_v36" formatted="false">"Destekleniyorsa"</string>
@@ -986,11 +986,11 @@ Değişiklikleri uygulamak için WhatsApp yeniden başlatılsın mı?"</string>
     <string name="waex_l10n_version_check_unavailable">"Sürüm kontrolü yapılamıyor"</string>
     <string name="waex_l10n_recipient_unconfirmed">"Sohbet alıcısı doğrulanamıyor"</string>
     <string name="waex_l10n_guard_unsupported">"Sizin WhatsApp sürümünüz (%1$s) yapılandırılmış sürüm kurallarıyla eşleşmiyor."</string>
-    <string name="waex_l10n_guard_rules_unavailable">"WAEX, bu WhatsApp işleminden sürüm kurallarını okuyamadı. WhatsApp'nin WAEX paketine ve kaynaklarına erişebildiğini kontrol edin."</string>
-    <string name="waex_l10n_guard_prefs_unavailable">"WAEX, uyumluluk ayarlarını okuyamadı. Tercih köprüsünü kontrol edin ve WhatsApp'i yeniden başlatın."</string>
-    <string name="waex_l10n_guard_version_unknown">"WAEX, yüklü WhatsApp sürümünü belirleyemedi."</string>
-    <string name="waex_l10n_guard_paused">"WAEX özellikleri güvenlik nedeniyle duraklatıldı. Bu, işlevsel uyumluluk doğrulaması değildir."</string>
-    <string name="waex_l10n_guard_review">"Sorunu gözden geçirmek için WAEX ayarlarını açın. Bir erişim hatasını gizlemek için sürüm atlamasını etkinleştirmeyin."</string>
+    <string name="waex_l10n_guard_rules_unavailable">"Yamikaze, bu WhatsApp işleminden sürüm kurallarını okuyamadı. WhatsApp'nin Yamikaze paketine ve kaynaklarına erişebildiğini kontrol edin."</string>
+    <string name="waex_l10n_guard_prefs_unavailable">"Yamikaze, uyumluluk ayarlarını okuyamadı. Tercih köprüsünü kontrol edin ve WhatsApp'i yeniden başlatın."</string>
+    <string name="waex_l10n_guard_version_unknown">"Yamikaze, yüklü WhatsApp sürümünü belirleyemedi."</string>
+    <string name="waex_l10n_guard_paused">"Yamikaze özellikleri güvenlik nedeniyle duraklatıldı. Bu, işlevsel uyumluluk doğrulaması değildir."</string>
+    <string name="waex_l10n_guard_review">"Sorunu gözden geçirmek için Yamikaze ayarlarını açın. Bir erişim hatasını gizlemek için sürüm atlamasını etkinleştirmeyin."</string>
     <string name="waex_l10n_last_report">"Son rapor (güncel değil): %1$s"</string>
     <string name="waex_l10n_detail_active">"Enjekte edildi ve aktif (%1$d/%2$d kancalar aktif)"</string>
     <string name="waex_l10n_detail_init">"Enjekte edildi • Başlatma: %1$s"</string>
@@ -1081,7 +1081,7 @@ Değişiklikleri uygulamak için WhatsApp yeniden başlatılsın mı?"</string>
     <string name="waex_ui_uses_the_openai_audio_transcriptions_r" formatted="false">"OpenAI /audio/transcriptions istek formatını kullanır."</string>
     <string name="waex_ui_voice_note_is_too_long_to_transcribe" formatted="false">"Sesli not yazıya dökülemeyecek kadar uzun."</string>
     <string name="waex_ui_voice_note_transcript" formatted="false">"Sesli not metni"</string>
-    <string name="waex_ui_waex_voice_transcripts" formatted="false">"WAEX ses transkriptleri"</string>
+    <string name="waex_ui_waex_voice_transcripts" formatted="false">"Yamikaze ses transkriptleri"</string>
     <string name="waex_ui_whatsapp_needs_microphone_access_to_di" formatted="false">"WhatsApp'nin dikte edebilmesi için mikrofon erişimine ihtiyacı var."</string>
     <string name="waex_ui_balanced_speed_and_accuracy" formatted="false">"Dengeli hız ve doğruluk"</string>
     <string name="waex_ui_cancel" formatted="false">"İptal"</string>

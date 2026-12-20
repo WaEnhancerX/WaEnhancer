@@ -267,13 +267,13 @@ object TargetPrefsTransfer {
             }
         } catch (error: Exception) {
             stage.deleteRecursively()
-            throw if (error is IOException) error else IOException("This is not a valid WAEX settings backup", error)
+            throw if (error is IOException) error else IOException("This is not a valid Yamikaze settings backup", error)
         }
 
         val resolved = manifest
         if (resolved == null || resolved.format > FORMAT_VERSION || extracted.isEmpty()) {
             stage.deleteRecursively()
-            throw IOException("This is not a valid WAEX settings backup")
+            throw IOException("This is not a valid Yamikaze settings backup")
         }
         return ImportPreview(
             sourcePackage = resolved.sourcePackage,

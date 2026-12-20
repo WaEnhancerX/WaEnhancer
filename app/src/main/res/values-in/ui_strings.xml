@@ -108,7 +108,7 @@
     <string name="waex_ui_base_translation_dictionary_42_mb" formatted="false">"Kamus terjemahan dasar: 42 MB"</string>
     <string name="waex_ui_basic" formatted="false">"Dasar"</string>
     <string name="waex_ui_basic_integrity_supported" formatted="false">"Integritas dasar didukung"</string>
-    <string name="waex_ui_be_the_first_supporter_featured_here_b" formatted="false">"Jadilah pendukung pertama yang tampil di sini dengan membintangi WaEnhancerX di GitHub."</string>
+    <string name="waex_ui_be_the_first_supporter_featured_here_b" formatted="false">"Jadilah pendukung pertama yang tampil di sini dengan membintangi Yamikaze di GitHub."</string>
     <string name="waex_ui_become_a_supporter" formatted="false">"Menjadi pendukung"</string>
     <string name="waex_ui_behavior_change_color" formatted="false">"Perilaku: Berubah Warna"</string>
     <string name="waex_ui_behavior" formatted="false">"Perilaku"</string>
@@ -157,7 +157,7 @@
     <string name="waex_ui_check_when_whatsapp_opens" formatted="false">"Periksa kapan WhatsApp terbuka"</string>
     <string name="waex_ui_checking_root_access" formatted="false">"Memeriksa akses root"</string>
     <string name="waex_ui_choose_color" formatted="false">"Pilih Warna"</string>
-    <string name="waex_ui_choose_where_to_show_the_waex_settings" formatted="false">"Pilih tempat untuk menampilkan titik masuk pengaturan WAEX"</string>
+    <string name="waex_ui_choose_where_to_show_the_waex_settings" formatted="false">"Pilih tempat untuk menampilkan titik masuk pengaturan Yamikaze"</string>
     <string name="waex_ui_classic_regular" formatted="false">"Klasik (Biasa)"</string>
     <string name="waex_ui_clear_all_custom_rules" formatted="false">"Hapus Semua Aturan Khusus?"</string>
     <string name="waex_ui_clear_all" formatted="false">"Hapus Semua"</string>
@@ -189,7 +189,7 @@
     <string name="waex_ui_contact_rules" formatted="false">"Aturan Kontak"</string>
     <string name="waex_ui_contacts_access" formatted="false">"Akses Kontak"</string>
     <string name="waex_ui_contacts_with_custom_privacy_rules_wil" formatted="false">"Kontak dengan aturan privasi khusus akan muncul di sini. Aturan dapat diatur dari dalam percakapan WhatsApp."</string>
-    <string name="waex_ui_continue_to_waenhancerx" formatted="false">"Lanjutkan ke WaEnhancerX"</string>
+    <string name="waex_ui_continue_to_waenhancerx" formatted="false">"Lanjutkan ke Yamikaze"</string>
     <string name="waex_ui_convert_received_voice_notes_to_readab" formatted="false">"Ubah catatan suara yang diterima menjadi gelembung teks obrolan yang dapat dibaca."</string>
     <string name="waex_ui_copied_1_s_to_clipboard">"Menyalin %1$s ke papan klip"</string>
     <string name="waex_ui_copied_status_text_to_clipboard" formatted="false">"Teks status disalin ke papan klip"</string>
@@ -255,7 +255,7 @@ Mulai ulang WhatsApp untuk menerapkan perubahan?"</string>
     <string name="waex_ui_dismiss" formatted="false">"Singkirkan"</string>
     <string name="waex_ui_display_over_other_apps" formatted="false">"Tampilkan Di Atas Aplikasi Lain"</string>
     <string name="waex_ui_displays_the_custom_privacy_shortcut_i" formatted="false">"Menampilkan pintasan privasi khusus di kedua tempat"</string>
-    <string name="waex_ui_dissociating_your_current_phone_will_r" formatted="false">"Memisahkan ponsel Anda saat ini akan mengembalikan WAEX ke tingkat Gratis dan memulai ulang aplikasi."</string>
+    <string name="waex_ui_dissociating_your_current_phone_will_r" formatted="false">"Memisahkan ponsel Anda saat ini akan mengembalikan Yamikaze ke tingkat Gratis dan memulai ulang aplikasi."</string>
     <string name="waex_ui_dnd_off" formatted="false">"DND: MATI"</string>
     <string name="waex_ui_dnd_on" formatted="false">"DND: AKTIF"</string>
     <string name="waex_ui_do_you_want_to_send_this_sticker_to_th" formatted="false">"Apakah Anda ingin mengirim stiker ini ke chat?"</string>
@@ -298,7 +298,7 @@ Mulai ulang WhatsApp untuk menerapkan perubahan?"</string>
     <string name="waex_ui_event_message_received" formatted="false">"Acara: Pesan Diterima"</string>
     <string name="waex_ui_every_eligible_app_open" formatted="false">"Setiap aplikasi yang memenuhi syarat terbuka"</string>
     <string name="waex_ui_everyone_no_block" formatted="false">"Semua Orang (Tanpa Blokir)"</string>
-    <string name="waex_ui_exit_waenhancerx" formatted="false">"Keluar dari WaEnhancerX"</string>
+    <string name="waex_ui_exit_waenhancerx" formatted="false">"Keluar dari Yamikaze"</string>
     <string name="waex_ui_expand" formatted="false">"Perluas"</string>
     <string name="waex_ui_expand_1_s">"Perluas %1$s"</string>
     <string name="waex_ui_expires" formatted="false">"Kedaluwarsa"</string>
@@ -317,7 +317,7 @@ Ekstra: pesan: Balasan otomatis Anda di sini"</string>
     <string name="waex_ui_features" formatted="false">"Fitur"</string>
     <string name="waex_ui_filter_items" formatted="false">"Saring Item"</string>
     <string name="waex_ui_filter_view_id" formatted="false">"Filter Lihat ID"</string>
-    <string name="waex_ui_force_waex_hooks_to_run_on_any_version" formatted="false">"Paksa kait WAEX untuk dijalankan pada versi apa pun tanpa memeriksa (Lanjutan)"</string>
+    <string name="waex_ui_force_waex_hooks_to_run_on_any_version" formatted="false">"Paksa kait Yamikaze untuk dijalankan pada versi apa pun tanpa memeriksa (Lanjutan)"</string>
     <string name="waex_ui_framework_package" formatted="false">"Paket kerangka"</string>
     <string name="waex_ui_framework_version" formatted="false">"Versi kerangka"</string>
     <string name="waex_ui_free" formatted="false">"Gratis"</string>
@@ -335,7 +335,7 @@ Ekstra: pesan: Balasan otomatis Anda di sini"</string>
     <string name="waex_ui_general" formatted="false">"Umum"</string>
     <string name="waex_ui_general_stability_improvements_and_bug" formatted="false">"Peningkatan stabilitas umum dan perbaikan bug."</string>
     <string name="waex_ui_geometry_spacing" formatted="false">"Geometri &amp; Jarak"</string>
-    <string name="waex_ui_get_or_manage_license_via_waenhancerx" formatted="false">"Dapatkan atau kelola lisensi melalui @waenhancerx_bot"</string>
+    <string name="waex_ui_get_or_manage_license_via_waenhancerx" formatted="false">"Dapatkan atau kelola lisensi melalui @Yamikaze_bot"</string>
     <string name="waex_ui_get_whisper_models_over_wi_fi_automati" formatted="false">"Dapatkan model Whisper melalui Wi-Fi secara otomatis."</string>
     <string name="waex_ui_ghost_mode" formatted="false">"Modus Hantu"</string>
     <string name="waex_ui_ghost_mode_activated" formatted="false">"Mode Hantu Diaktifkan"</string>
@@ -352,7 +352,7 @@ Mulai ulang WhatsApp untuk menerapkan perubahan?"</string>
     <string name="waex_ui_groq_api_key" formatted="false">"Groq API Kunci"</string>
     <string name="waex_ui_group_1_s_preserved">"Grup • %1$s disimpan"</string>
     <string name="waex_ui_grouped" formatted="false">"Dikelompokkan"</string>
-    <string name="waex_ui_grouped_under_waex" formatted="false">"Dikelompokkan dalam WAEX"</string>
+    <string name="waex_ui_grouped_under_waex" formatted="false">"Dikelompokkan dalam Yamikaze"</string>
     <string name="waex_ui_groups" formatted="false">"Grup"</string>
     <string name="waex_ui_hardware_locked_feature_activation" formatted="false">"Aktivasi fitur yang dikunci perangkat keras"</string>
     <string name="waex_ui_hd_upload" formatted="false">"Unggah HD"</string>
@@ -384,7 +384,7 @@ Mulai ulang WhatsApp untuk menerapkan perubahan?"</string>
     <string name="waex_ui_horizontal_margin" formatted="false">"Margin Horisontal"</string>
     <string name="waex_ui_horizontal_inner_padding" formatted="false">"Bantalan Bagian Dalam Horisontal"</string>
     <string name="waex_ui_how_to_configure_rules" formatted="false">"Cara Mengonfigurasi Aturan"</string>
-    <string name="waex_ui_how_waex_items_appear_in_whatsapp_s_ho" formatted="false">"Bagaimana item WAEX muncul di menu beranda WhatsApp"</string>
+    <string name="waex_ui_how_waex_items_appear_in_whatsapp_s_ho" formatted="false">"Bagaimana item Yamikaze muncul di menu beranda WhatsApp"</string>
     <string name="waex_ui_hue" formatted="false">"Warna"</string>
     <string name="waex_ui_icon_label_spacing" formatted="false">"Spasi Ikon &amp; Label"</string>
     <string name="waex_ui_icon_size" formatted="false">"Ukuran Ikon"</string>
@@ -427,7 +427,7 @@ Mulai ulang WhatsApp untuk menerapkan perubahan?"</string>
     <string name="waex_ui_instant_automated_delivery_via_telegra" formatted="false">"Pengiriman otomatis instan melalui bot Telegram"</string>
     <string name="waex_ui_instantly_rejects_and_shows_call_decli" formatted="false">"Langsung menolak dan menunjukkan panggilan ditolak"</string>
     <string name="waex_ui_integrity_estimate" formatted="false">"Perkiraan Integritas"</string>
-    <string name="waex_ui_invalid_key_format_expected_waex_xxxx" formatted="false">"Format kunci tidak valid. Diharapkan: WAEX-XXXX-XXXX-XXXX"</string>
+    <string name="waex_ui_invalid_key_format_expected_waex_xxxx" formatted="false">"Format kunci tidak valid. Diharapkan: Yamikaze-XXXX-XXXX-XXXX"</string>
     <string name="waex_ui_invalid_keybox_1_s">"Kotak kunci tidak valid: %1$s"</string>
     <string name="waex_ui_invalid_value" formatted="false">"Nilai tidak valid"</string>
     <string name="waex_ui_ios_frosted_glass" formatted="false">"Kaca Buram iOS"</string>
@@ -468,7 +468,7 @@ Mulai ulang WhatsApp untuk menerapkan perubahan?"</string>
     <string name="waex_ui_manage_1_s">"Kelola %1$s"</string>
     <string name="waex_ui_manage_automation" formatted="false">"Kelola Otomatisasi"</string>
     <string name="waex_ui_manage_connected_devices" formatted="false">"Kelola Perangkat yang Terhubung"</string>
-    <string name="waex_ui_manage_license_via_telegram_waenhancer" formatted="false">"Kelola lisensi melalui Telegram @waenhancerx_bot"</string>
+    <string name="waex_ui_manage_license_via_telegram_waenhancer" formatted="false">"Kelola lisensi melalui Telegram @Yamikaze_bot"</string>
     <string name="waex_ui_manage_privacy_settings" formatted="false">"Kelola Pengaturan Privasi"</string>
     <string name="waex_ui_managed_keybox_ready" formatted="false">"Kotak kunci terkelola sudah siap"</string>
     <string name="waex_ui_managed_keybox_unavailable" formatted="false">"Kotak kunci terkelola tidak tersedia"</string>
@@ -543,7 +543,7 @@ Ketuk \"Tambahkan Aturan\" untuk memilih aplikasi yang tidak didukung dan secara
     <string name="waex_ui_open_locked_chats_uppercase" formatted="false">"BUKA CHAT TERKUNCI"</string>
     <string name="waex_ui_open_locked_chats_label" formatted="false">"Buka obrolan yang terkunci"</string>
     <string name="waex_ui_open_to_hire" formatted="false">"Terbuka untuk disewa"</string>
-    <string name="waex_ui_open_waex_settings" formatted="false">"Buka Pengaturan WAEX"</string>
+    <string name="waex_ui_open_waex_settings" formatted="false">"Buka Pengaturan Yamikaze"</string>
     <string name="waex_ui_open_your_github_profile" formatted="false">"Buka profil GitHub Anda"</string>
     <string name="waex_ui_optional_permissions" formatted="false">"Izin Opsional"</string>
     <string name="waex_ui_opus_opus" formatted="false">"Karya (.opus)"</string>
@@ -555,7 +555,7 @@ Ketuk \"Tambahkan Aturan\" untuk memilih aplikasi yang tidak didukung dan secara
     <string name="waex_ui_pending" formatted="false">"TERTUNDA"</string>
     <string name="waex_ui_per_contact_privacy" formatted="false">"Privasi Per-Kontak"</string>
     <string name="waex_ui_per_contact_privacy_is_currently_disab" formatted="false">"Privasi Per-Kontak saat ini dinonaktifkan di Konfigurasi."</string>
-    <string name="waex_ui_periodically_check_the_waenhancerx_rel" formatted="false">"Periksa layanan rilis WaEnhancerX secara berkala"</string>
+    <string name="waex_ui_periodically_check_the_waenhancerx_rel" formatted="false">"Periksa layanan rilis Yamikaze secara berkala"</string>
     <string name="waex_ui_permissive" formatted="false">"Permisif"</string>
     <string name="waex_ui_photos_media_storage" formatted="false">"Penyimpanan Foto &amp; Media"</string>
     <string name="waex_ui_pill_design" formatted="false">"Desain Pil"</string>
@@ -563,7 +563,7 @@ Ketuk \"Tambahkan Aturan\" untuk memilih aplikasi yang tidak didukung dan secara
     <string name="waex_ui_plan" formatted="false">"Rencana"</string>
     <string name="waex_ui_play" formatted="false">"Mainkan"</string>
     <string name="waex_ui_playback_error_1_s">"Kesalahan pemutaran: %1$s"</string>
-    <string name="waex_ui_please_allow_waenhancer_x_to_install_a" formatted="false">"Izinkan WaEnhancer X memasang aplikasi"</string>
+    <string name="waex_ui_please_allow_waenhancer_x_to_install_a" formatted="false">"Izinkan Yamikaze memasang aplikasi"</string>
     <string name="waex_ui_please_enter_your_license_key" formatted="false">"Silakan masukkan kunci lisensi Anda."</string>
     <string name="waex_ui_please_wait_until_the_status_finishes" formatted="false">"Silakan tunggu hingga status selesai diunduh, lalu coba lagi"</string>
     <string name="waex_ui_popular_reactions" formatted="false">"Reaksi Populer"</string>
@@ -585,7 +585,7 @@ Ketuk \"Tambahkan Aturan\" untuk memilih aplikasi yang tidak didukung dan secara
     <string name="waex_ui_pro_yearly" formatted="false">"Pro Tahunan"</string>
     <string name="waex_ui_profile_photo_download" formatted="false">"Unduh Foto Profil"</string>
     <string name="waex_ui_profile_photo_is_not_ready_yet" formatted="false">"Foto profil belum siap"</string>
-    <string name="waex_ui_profile_photo_saved_to_pictures_waex_p" formatted="false">"Foto profil disimpan ke Pictures/WAEX/Foto Profil"</string>
+    <string name="waex_ui_profile_photo_saved_to_pictures_waex_p" formatted="false">"Foto profil disimpan ke Pictures/Yamikaze/Foto Profil"</string>
     <string name="waex_ui_purchase_license_key" formatted="false">"Beli Kunci Lisensi"</string>
     <string name="waex_ui_ready" formatted="false">"Siap"</string>
     <string name="waex_ui_real_time_preview_of_how_whatsapp_bott" formatted="false">"Pratinjau real-time tentang tampilan pil navigasi bawah WhatsApp"</string>
@@ -638,13 +638,13 @@ Ketuk \"Tambahkan Aturan\" untuk memilih aplikasi yang tidak didukung dan secara
     <string name="waex_ui_root_allowed" formatted="false">"Root diperbolehkan"</string>
     <string name="waex_ui_root_direct" formatted="false">"Akar / Langsung"</string>
     <string name="waex_ui_root_installation_failed_1_s">"Instalasi root gagal: %1$s"</string>
-    <string name="waex_ui_root_lets_waenhancerx_verify_the_modul" formatted="false">"Root memungkinkan WAEnhancerX memverifikasi cakupan modul dan lingkungan runtime yang didukung. Metode injeksi non-root seperti alternatif berbasis LSPatch dan Shizuku tidak didukung."</string>
+    <string name="waex_ui_root_lets_waenhancerx_verify_the_modul" formatted="false">"Root memungkinkan Yamikaze memverifikasi cakupan modul dan lingkungan runtime yang didukung. Metode injeksi non-root seperti alternatif berbasis LSPatch dan Shizuku tidak didukung."</string>
     <string name="waex_ui_rsa_attestation_chain" formatted="false">"RSA Rantai Pengesahan"</string>
     <string name="waex_ui_ec_only_keybox" formatted="false">"EC-hanya kotak kunci"</string>
     <string name="waex_ui_rsa_not_applicable" formatted="false">"RSA tidak berlaku"</string>
     <string name="waex_ui_rule_scope" formatted="false">"RUANG LINGKUP PERATURAN"</string>
     <string name="waex_ui_rules_apply_at_all_times" formatted="false">"Aturan berlaku setiap saat"</string>
-    <string name="waex_ui_run_an_eligible_update_check_when_waen" formatted="false">"Jalankan pemeriksaan pembaruan yang memenuhi syarat ketika WaEnhancerX terbuka"</string>
+    <string name="waex_ui_run_an_eligible_update_check_when_waen" formatted="false">"Jalankan pemeriksaan pembaruan yang memenuhi syarat ketika Yamikaze terbuka"</string>
     <string name="waex_ui_runtime_api_captured" formatted="false">"Waktu proses API ditangkap"</string>
     <string name="waex_ui_saturation" formatted="false">"Saturasi"</string>
     <string name="waex_ui_save_33_with_full_pro_access_for_365_d" formatted="false">"Hemat 33% dengan akses Pro penuh selama 365 hari"</string>
@@ -681,7 +681,7 @@ Ketuk \"Tambahkan Aturan\" untuk memilih aplikasi yang tidak didukung dan secara
     <string name="waex_ui_share_selected" formatted="false">"Bagikan yang dipilih"</string>
     <string name="waex_ui_shield_heart" formatted="false">"Perisai Hati"</string>
     <string name="waex_ui_show_hook_injection_toast" formatted="false">"Tunjukkan roti bakar injeksi kail"</string>
-    <string name="waex_ui_show_in_3_dots_waex_menu" formatted="false">"Tampilkan dalam menu 3 titik / WAEX"</string>
+    <string name="waex_ui_show_in_3_dots_waex_menu" formatted="false">"Tampilkan dalam menu 3 titik / Yamikaze"</string>
     <string name="waex_ui_show_it_again_on_the_next_check" formatted="false">"Tunjukkan lagi pada pemeriksaan berikutnya"</string>
     <string name="waex_ui_show_restart_sheet_after_changes" formatted="false">"Tampilkan lembar mulai ulang setelah perubahan"</string>
     <string name="waex_ui_show_the_injecting_hooks_notification" formatted="false">"Tampilkan notifikasi kait penyuntikan saat WhatsApp terbuka"</string>
@@ -694,12 +694,12 @@ Ketuk \"Tambahkan Aturan\" untuk memilih aplikasi yang tidak didukung dan secara
     <string name="waex_ui_spoofer_runtime" formatted="false">"Waktu Proses Spoofer"</string>
     <string name="waex_ui_stable" formatted="false">"Stabil"</string>
     <string name="waex_ui_standard_mic" formatted="false">"Mikrofon Standar"</string>
-    <string name="waex_ui_star_waenhancerx_on_github_and_your_pr" formatted="false">"Bintangi WaEnhancerX di GitHub dan profil Anda dapat bergabung dengan daftar pendukung ini. Gratis, hanya membutuhkan waktu sebentar, dan membantu lebih banyak orang menemukan proyek ini. Bintang-bintang baru mungkin memerlukan waktu beberapa saat untuk muncul."</string>
+    <string name="waex_ui_star_waenhancerx_on_github_and_your_pr" formatted="false">"Bintangi Yamikaze di GitHub dan profil Anda dapat bergabung dengan daftar pendukung ini. Gratis, hanya membutuhkan waktu sebentar, dan membantu lebih banyak orang menemukan proyek ini. Bintang-bintang baru mungkin memerlukan waktu beberapa saat untuk muncul."</string>
     <string name="waex_ui_start_hour" formatted="false">"Jam Mulai"</string>
     <string name="waex_ui_status" formatted="false">"Status"</string>
     <string name="waex_ui_status_download" formatted="false">"Pengunduhan Status"</string>
     <string name="waex_ui_status_forward" formatted="false">"Status Maju"</string>
-    <string name="waex_ui_status_saved_to_gallery_waex" formatted="false">"Status disimpan ke Galeri (WAEX)"</string>
+    <string name="waex_ui_status_saved_to_gallery_waex" formatted="false">"Status disimpan ke Galeri (Yamikaze)"</string>
     <string name="waex_ui_status_splitter" formatted="false">"Pemisah Status"</string>
     <string name="waex_ui_status_text" formatted="false">"Teks Status"</string>
     <string name="waex_ui_stickers" formatted="false">"Stiker"</string>
@@ -727,7 +727,7 @@ Ketuk \"Tambahkan Aturan\" untuk memilih aplikasi yang tidak didukung dan secara
     <string name="waex_ui_test" formatted="false">"Tes"</string>
     <string name="waex_ui_text_deleted" formatted="false">"Teks \"Dihapus\""</string>
     <string name="waex_ui_text_size" formatted="false">"Ukuran Teks"</string>
-    <string name="waex_ui_thank_you_for_being_a_pro_subscriber_a" formatted="false">"Terima kasih telah menjadi pelanggan Pro dan pengamat bintang WaEnhancerX!"</string>
+    <string name="waex_ui_thank_you_for_being_a_pro_subscriber_a" formatted="false">"Terima kasih telah menjadi pelanggan Pro dan pengamat bintang Yamikaze!"</string>
     <string name="waex_ui_the_full_quality_image_could_not_be_de" formatted="false">"Gambar berkualitas penuh tidak dapat diterjemahkan"</string>
     <string name="waex_ui_theme_custom_styles" formatted="false">"Tema &amp; Gaya Kustom"</string>
     <string name="waex_ui_this_behavior_requires_pro_license" formatted="false">"Perilaku ini memerlukan lisensi Pro."</string>
@@ -736,7 +736,7 @@ Ketuk \"Tambahkan Aturan\" untuk memilih aplikasi yang tidak didukung dan secara
     <string name="waex_ui_this_is_a_local_configuration_audit_no" formatted="false">"Ini adalah audit konfigurasi lokal, bukan keputusan Integritas Google Play langsung."</string>
     <string name="waex_ui_this_message_was_sent_via_a_linked_dev" formatted="false">"Pesan ini dikirim melalui Perangkat Tertaut (Desktop/Telepon)"</string>
     <string name="waex_ui_this_will_disconnect_1_s_from_your_lic">"Ini akan memutuskan sambungan '%1$s' dari kunci lisensi Anda dan mengosongkan slot perangkat."</string>
-    <string name="waex_ui_this_will_unlink_this_device_remove_th" formatted="false">"Tindakan ini akan memutuskan tautan perangkat ini, menghapus lisensi yang disimpan, dan mengembalikan WAEX ke tingkat Gratis."</string>
+    <string name="waex_ui_this_will_unlink_this_device_remove_th" formatted="false">"Tindakan ini akan memutuskan tautan perangkat ini, menghapus lisensi yang disimpan, dan mengembalikan Yamikaze ke tingkat Gratis."</string>
     <string name="waex_ui_today_1_40_pm" formatted="false">"Hari ini, 13.40"</string>
     <string name="waex_ui_today_2_15_pm" formatted="false">"Hari ini, 14.15"</string>
     <string name="waex_ui_today_9_00_am" formatted="false">"Hari ini, jam 09.00"</string>
@@ -814,16 +814,16 @@ Diperbarui: %1$s"</string>
     <string name="waex_ui_voice_note_ai_rules" formatted="false">"Aturan AI Catatan Suara"</string>
     <string name="waex_ui_voice_transcription" formatted="false">"Transkripsi Suara"</string>
     <string name="waex_ui_wa_enhancer_settings" formatted="false">"Pengaturan Penambah WA"</string>
-    <string name="waex_ui_waenhancer_x_could_not_finish_loading" formatted="false">"WaEnhancer X tidak dapat menyelesaikan pemuatan kaitnya."</string>
-    <string name="waex_ui_waenhancer_x_injection_error" formatted="false">"Kesalahan injeksi WaEnhancer X"</string>
-    <string name="waex_ui_waenhancer_x_injection_failed" formatted="false">"Injeksi WaEnhancer X gagal"</string>
-    <string name="waex_ui_waenhancerx_settings_placement" formatted="false">"PENEMPATAN PENGATURAN WAENHANCERX"</string>
-    <string name="waex_ui_waenhancerx_supports_rooted_devices_wi" formatted="false">"WaEnhancerX hanya mendukung perangkat yang di-rooting dengan kerangka kerja Xposed yang disetujui. Aplikasi tidak dapat melanjutkan sampai akses root tersedia."</string>
-    <string name="waex_ui_waex_1_s_is_available">"WAEX %1$s tersedia"</string>
-    <string name="waex_ui_waex_compatibility_notice" formatted="false">"WAEX Pemberitahuan Kompatibilitas"</string>
-    <string name="waex_ui_waex_features_are_temporarily_paused_f" formatted="false">"Fitur WAEX dijeda sementara demi keamanan guna mencegah ketidakstabilan aplikasi."</string>
-    <string name="waex_ui_waex_hooks_injected" formatted="false">"WAEX kait disuntikkan"</string>
-    <string name="waex_ui_waex_managed_keybox" formatted="false">"WAEX kotak kunci terkelola"</string>
+    <string name="waex_ui_waenhancer_x_could_not_finish_loading" formatted="false">"Yamikaze tidak dapat menyelesaikan pemuatan kaitnya."</string>
+    <string name="waex_ui_waenhancer_x_injection_error" formatted="false">"Kesalahan injeksi Yamikaze"</string>
+    <string name="waex_ui_waenhancer_x_injection_failed" formatted="false">"Injeksi Yamikaze gagal"</string>
+    <string name="waex_ui_waenhancerx_settings_placement" formatted="false">"PENEMPATAN PENGATURAN Yamikaze"</string>
+    <string name="waex_ui_waenhancerx_supports_rooted_devices_wi" formatted="false">"Yamikaze hanya mendukung perangkat yang di-rooting dengan kerangka kerja Xposed yang disetujui. Aplikasi tidak dapat melanjutkan sampai akses root tersedia."</string>
+    <string name="waex_ui_waex_1_s_is_available">"Yamikaze %1$s tersedia"</string>
+    <string name="waex_ui_waex_compatibility_notice" formatted="false">"Yamikaze Pemberitahuan Kompatibilitas"</string>
+    <string name="waex_ui_waex_features_are_temporarily_paused_f" formatted="false">"Fitur Yamikaze dijeda sementara demi keamanan guna mencegah ketidakstabilan aplikasi."</string>
+    <string name="waex_ui_waex_hooks_injected" formatted="false">"Yamikaze kait disuntikkan"</string>
+    <string name="waex_ui_waex_managed_keybox" formatted="false">"Yamikaze kotak kunci terkelola"</string>
     <string name="waex_ui_wait_until_a_newer_release_is_availabl" formatted="false">"Tunggu hingga rilis yang lebih baru tersedia"</string>
     <string name="waex_ui_want_to_see_yourself_here" formatted="false">"Ingin melihat dirimu di sini?"</string>
     <string name="waex_ui_we_couldn_t_load_the_supporters_right" formatted="false">"Kami tidak dapat memuat pendukung saat ini."</string>
@@ -844,7 +844,7 @@ Mulai ulang WhatsApp untuk menerapkan perubahan?"</string>
     <string name="waex_ui_year" formatted="false">"/ Tahun"</string>
     <string name="waex_ui_yes" formatted="false">"Ya"</string>
     <string name="waex_ui_you" formatted="false">"Anda:"</string>
-    <string name="waex_ui_you_can_manage_supported_versions_in_w" formatted="false">"Anda dapat mengelola versi yang didukung di pengaturan WAEX."</string>
+    <string name="waex_ui_you_can_manage_supported_versions_in_w" formatted="false">"Anda dapat mengelola versi yang didukung di pengaturan Yamikaze."</string>
     <string name="waex_ui_you_can_unlink_inactive_devices_here_t" formatted="false">"Anda dapat memutuskan tautan perangkat yang tidak aktif di sini untuk mengosongkan slot untuk pemasangan baru. Membatalkan tautan perangkat Anda saat ini akan menonaktifkan Pro di ponsel ini."</string>
     <string name="waex_ui_your_license_period_has_ended_pro_feat" formatted="false">"Masa lisensi Anda telah berakhir. Fitur Pro saat ini terkunci."</string>
     <string name="waex_ui_your_previous_license_has_expired_ente" formatted="false">"Lisensi Anda sebelumnya telah habis masa berlakunya. Masukkan kunci baru untuk memperbarui."</string>
@@ -928,7 +928,7 @@ Mulai ulang WhatsApp untuk menerapkan perubahan?"</string>
     <string name="waex_ui_mute_all_incoming_notifications" formatted="false">"Bisukan semua notifikasi yang masuk"</string>
     <string name="waex_ui_hide_online_status_typing_read_receipt" formatted="false">"Sembunyikan status online, pengetikan &amp; baca tanda terima"</string>
     <string name="waex_ui_force_close_and_relaunch_whatsapp" formatted="false">"Tutup paksa dan luncurkan kembali WhatsApp"</string>
-    <string name="waex_ui_open_waex_settings_and_preferences" formatted="false">"Buka pengaturan dan preferensi WAEX"</string>
+    <string name="waex_ui_open_waex_settings_and_preferences" formatted="false">"Buka pengaturan dan preferensi Yamikaze"</string>
     <string name="waex_ui_deleted" formatted="false">"Dihapus •"</string>
     <string name="waex_ui_contact" formatted="false">"Hubungi:"</string>
     <string name="waex_ui_number" formatted="false">"Nomor:"</string>
@@ -953,13 +953,13 @@ Mulai ulang WhatsApp untuk menerapkan perubahan?"</string>
     <string name="waex_ui_could_not_reopen_whatsapp" formatted="false">"Tidak dapat membuka kembali WhatsApp"</string>
     <string name="waex_ui_unable_to_restart_whatsapp" formatted="false">"Tidak dapat memulai ulang WhatsApp"</string>
     <string name="waex_ui_restart_operation_unavailable" formatted="false">"Operasi mulai ulang tidak tersedia"</string>
-    <string name="waex_ui_restarting_whatsapp_and_waex" formatted="false">"Memulai ulang WhatsApp dan WAEX..."</string>
+    <string name="waex_ui_restarting_whatsapp_and_waex" formatted="false">"Memulai ulang WhatsApp dan Yamikaze..."</string>
     <string name="waex_ui_unable_to_restart_apps" formatted="false">"Tidak dapat memulai ulang aplikasi"</string>
-    <string name="waex_ui_unable_to_relaunch_waex" formatted="false">"Tidak dapat meluncurkan kembali WAEX"</string>
+    <string name="waex_ui_unable_to_relaunch_waex" formatted="false">"Tidak dapat meluncurkan kembali Yamikaze"</string>
     <string name="waex_ui_a_contact" formatted="false">"Sebuah kontak"</string>
     <string name="waex_ui_no_internet" formatted="false">"Tidak ada Internet"</string>
     <string name="waex_ui_ended" formatted="false">"Berakhir"</string>
-    <string name="waex_ui_your_wa_enhancer_preferences_changed_r" formatted="false">"Preferensi WA Enhancer Anda berubah. Mulai ulang WhatsApp untuk menerapkannya."</string>
+    <string name="waex_ui_your_wa_enhancer_preferences_changed_r" formatted="false">"Preferensi Yamikaze Anda berubah. Mulai ulang WhatsApp untuk menerapkannya."</string>
     <string name="waex_ui_restart_whatsapp_to_apply" formatted="false">"Mulai ulang WhatsApp untuk menerapkan:"</string>
     <string name="waex_ui_more" formatted="false">"lebih"</string>
     <string name="waex_ui_setting_1_s">"Pengaturan: %1$s"</string>
@@ -967,10 +967,10 @@ Mulai ulang WhatsApp untuk menerapkan perubahan?"</string>
     <string name="waex_ui_channel_recommendations_filter" formatted="false">"Filter Rekomendasi Saluran"</string>
     <string name="waex_ui_anti_edit" formatted="false">"Anti Sunting"</string>
     <string name="waex_ui_media_status" formatted="false">"Status Media"</string>
-    <string name="waex_ui_media_saved_v30" formatted="false">"Media disimpan (WAEX)"</string>
+    <string name="waex_ui_media_saved_v30" formatted="false">"Media disimpan (Yamikaze)"</string>
     <string name="waex_ui_media_save_failed_v30" formatted="false">"Tidak dapat menyimpan file media ini"</string>
     <string name="waex_ui_media_export_in_progress_v36" formatted="false">"Ekspor media sedang berlangsung"</string>
-    <string name="waex_ui_audio_saved_v36" formatted="false">"Audio disimpan (WAEX)"</string>
+    <string name="waex_ui_audio_saved_v36" formatted="false">"Audio disimpan (Yamikaze)"</string>
     <string name="waex_ui_audio_save_failed_v36" formatted="false">"Tidak dapat menyimpan file audio ini"</string>
     <string name="waex_ui_call_audio_v36" formatted="false">"Panggil audio"</string>
     <string name="waex_ui_call_audio_if_supported_v36" formatted="false">"Jika didukung"</string>
@@ -986,11 +986,11 @@ Mulai ulang WhatsApp untuk menerapkan perubahan?"</string>
     <string name="waex_l10n_version_check_unavailable">"Pemeriksaan versi tidak tersedia"</string>
     <string name="waex_l10n_recipient_unconfirmed">"Tidak dapat memverifikasi penerima obrolan"</string>
     <string name="waex_l10n_guard_unsupported">"Versi WhatsApp Anda (%1$s) tidak cocok dengan aturan versi yang dikonfigurasi."</string>
-    <string name="waex_l10n_guard_rules_unavailable">"WAEX tidak dapat membaca aturan versinya dari proses WhatsApp ini. Periksa apakah WhatsApp dapat mengakses paket WAEX dan sumber dayanya."</string>
-    <string name="waex_l10n_guard_prefs_unavailable">"WAEX tidak dapat membaca pengaturan kompatibilitas. Periksa jembatan preferensi dan mulai ulang WhatsApp."</string>
-    <string name="waex_l10n_guard_version_unknown">"WAEX tidak dapat menentukan versi WhatsApp yang diinstal."</string>
-    <string name="waex_l10n_guard_paused">"Fitur WAEX dijeda demi keamanan. Ini bukan konfirmasi kompatibilitas fungsional."</string>
-    <string name="waex_l10n_guard_review">"Buka pengaturan WAEX untuk meninjau masalahnya. Jangan aktifkan bypass versi hanya untuk menyembunyikan kesalahan akses."</string>
+    <string name="waex_l10n_guard_rules_unavailable">"Yamikaze tidak dapat membaca aturan versinya dari proses WhatsApp ini. Periksa apakah WhatsApp dapat mengakses paket Yamikaze dan sumber dayanya."</string>
+    <string name="waex_l10n_guard_prefs_unavailable">"Yamikaze tidak dapat membaca pengaturan kompatibilitas. Periksa jembatan preferensi dan mulai ulang WhatsApp."</string>
+    <string name="waex_l10n_guard_version_unknown">"Yamikaze tidak dapat menentukan versi WhatsApp yang diinstal."</string>
+    <string name="waex_l10n_guard_paused">"Fitur Yamikaze dijeda demi keamanan. Ini bukan konfirmasi kompatibilitas fungsional."</string>
+    <string name="waex_l10n_guard_review">"Buka pengaturan Yamikaze untuk meninjau masalahnya. Jangan aktifkan bypass versi hanya untuk menyembunyikan kesalahan akses."</string>
     <string name="waex_l10n_last_report">"Laporan terakhir (bukan terkini): %1$s"</string>
     <string name="waex_l10n_detail_active">"Disuntik &amp; aktif (%1$d/%2$d kait aktif)"</string>
     <string name="waex_l10n_detail_init">"Disuntikkan • Inisialisasi: %1$s"</string>
@@ -1081,7 +1081,7 @@ Mulai ulang WhatsApp untuk menerapkan perubahan?"</string>
     <string name="waex_ui_uses_the_openai_audio_transcriptions_r" formatted="false">"Menggunakan format permintaan OpenAI /audio/transkripsi."</string>
     <string name="waex_ui_voice_note_is_too_long_to_transcribe" formatted="false">"Catatan suara terlalu panjang untuk ditranskrip."</string>
     <string name="waex_ui_voice_note_transcript" formatted="false">"Transkrip catatan suara"</string>
-    <string name="waex_ui_waex_voice_transcripts" formatted="false">"WAEX transkrip suara"</string>
+    <string name="waex_ui_waex_voice_transcripts" formatted="false">"Yamikaze transkrip suara"</string>
     <string name="waex_ui_whatsapp_needs_microphone_access_to_di" formatted="false">"WhatsApp memerlukan akses mikrofon untuk mendiktekan."</string>
     <string name="waex_ui_balanced_speed_and_accuracy" formatted="false">"Kecepatan dan akurasi seimbang"</string>
     <string name="waex_ui_cancel" formatted="false">"Batalkan"</string>

@@ -1,3 +1,4 @@
+ // Modified for Yamikaze
 package com.waenhancer.utils;
 
 import java.io.BufferedInputStream;
@@ -37,11 +38,11 @@ public final class DiagnosticsJournal {
     private static final Set<String> SCREEN_NAMES = new HashSet<>(Arrays.asList(
             "MainDashboard", "DashboardBento", "SystemHealth", "GlobalPrivacySettings",
             "ConversationEnhancements", "MediaStatusHub", "AutomationTasker", "AudioTranscription",
-            "LicenseActivation", "Search", "PerContactPrivacyList", "StylesSettings",
+            "Search", "PerContactPrivacyList", "StylesSettings",
             "Changelog", "ReleaseDetails", "About", "Stargazers", "ModuleSettings",
-            "HookingModeHelp", "UpdateSettings", "SupportedVersions", "BootloaderSpoofer",
+            "HookingModeHelp", "UpdateSettings", "SupportedVersions",
             "DeletedMessages", "CallRecordingSettings", "TaskerGuide", "TaskerHistory",
-            "ManageDevices", "FloatingBottomBarCustomizer", "FilterItems", "CustomAbProps",
+            "FloatingBottomBarCustomizer", "FilterItems", "CustomAbProps",
             "CustomAbPropEditor", "InjectedHooks"));
 
     private final File directory;
@@ -187,11 +188,11 @@ public final class DiagnosticsJournal {
                 new BufferedOutputStream(new FileOutputStream(output)))) {
             zip.putNextEntry(new ZipEntry("README.txt"));
             String safeVersion = safeVersion(version);
-            String summary = "WaEnhancerX opt-in diagnostics v3\n"
+            String summary = "Yamikaze opt-in diagnostics v3\n"
                     + "Module version: " + safeVersion + "\n"
                     + "Android SDK: " + Math.max(0, sdk) + "\n"
                     + "Generated epoch ms: " + Math.max(0L, now) + "\n"
-                    + "Scope: WAEX manager crashes, screen types, changed setting keys, "
+                    + "Scope: Yamikaze manager crashes, screen types, changed setting keys, "
                     + "authenticated hook startup health and failure counts.\n"
                     + "Optional advanced capture: WhatsApp-owned Android process exit reasons "
                     + "reported on a later startup, only for events after explicit consent "

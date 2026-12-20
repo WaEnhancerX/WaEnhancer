@@ -1,3 +1,4 @@
+ // Modified for Yamikaze
 package com.waenhancer.core.transcription.local
 
 import android.content.Context
@@ -47,10 +48,10 @@ import java.util.concurrent.TimeUnit
  */
 object NativeLibsProvisioner {
 
-    private const val BASE_URL = "https://res.waex.mubashar.dev/transcription-libs/"
+    private const val BASE_URL = "https://github.com/yadavnikhil03/Yamikaze/releases/download/transcription-libs/"
     private const val MANIFEST_URL = "${BASE_URL}manifest.csv"
 
-    private const val ROOT_CACHE_DIR = "/data/adb/waex/native_cache"
+    private const val ROOT_CACHE_DIR = "/data/adb/yamikaze/native_cache"
     private const val ROOT_CACHE_MANIFEST = "$ROOT_CACHE_DIR/manifest.csv"
 
     /** Reference library already bundled for every ABI; its SELinux context is copied onto downloaded libraries. */

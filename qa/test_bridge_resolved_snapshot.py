@@ -81,8 +81,8 @@ def provider_fixture():
             raise AssertionError(f"Production IPC bundle key changed: {constant}")
     first = exactly_once(provider, 'if ("get_all_preferences".equals(method)) {')
     prefix_start = provider.index("{", first) + 1
-    prefix_end = exactly_once(provider, 'all.put("waex_pro_active",')
-    tail_start = provider.index("if (callerUid != context.getApplicationInfo().uid)", prefix_end)
+    prefix_end = exactly_once(provider, 'if (callerUid != context.getApplicationInfo().uid)')
+    tail_start = prefix_end
     tail_end = provider.index("return encodePreferences(all);", tail_start) + len("return encodePreferences(all);")
     return """package com.waenhancer.xposed.bridge;
 import android.content.*;

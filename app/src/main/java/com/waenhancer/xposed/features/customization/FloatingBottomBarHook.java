@@ -1,3 +1,4 @@
+ // Modified for Yamikaze
 package com.waenhancer.xposed.features.customization;
 
 import com.waenhancer.app.R;
@@ -169,9 +170,8 @@ public class FloatingBottomBarHook extends BaseFeature implements ScreenScopedFe
         glassFillColor = getPrefColor(prefs, "floating_bottom_bar_fill_color", 0);
 
         String designPref = prefs.getString("floating_bottom_bar_pill_design", "regular");
-        boolean isProActive = prefs.getBoolean("waex_pro_active", false);
-        pillDesignPro = "pro".equals(designPref) && isProActive;
-        pillDesignIos = "ios_glass".equals(designPref) && isProActive;
+        pillDesignPro = "pro".equals(designPref);
+        pillDesignIos = "ios_glass".equals(designPref);
 
         userBottomMarginDp = prefs.getInt("floating_bottom_bar_margin_bottom", (int) BOTTOM_MARGIN_DP);
         userSideMarginDp = prefs.getInt("floating_bottom_bar_margin_horizontal", (int) SIDE_MARGIN_DP);

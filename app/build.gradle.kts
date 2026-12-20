@@ -14,10 +14,9 @@ plugins {
     alias(libs.plugins.dagger.hilt.android)
 }
 
+ // Modified for Yamikaze
 android {
     val lastV1VersionCode = 17113
-    val expectedSigningCertificateSha256 =
-        "284325b6f0ca18da5e4c237a6c0618c2a22b08ff8d4a5d11fd12478dad690a84"
 
     namespace = "com.waenhancer.app"
     compileSdk = 36
@@ -26,7 +25,7 @@ android {
         val configuredVersionCode =
             project.findProperty("VERSION_CODE")?.toString()?.toInt() ?: 20100
 
-        applicationId = "com.waenhancer"
+        applicationId = "com.yamikaze"
         minSdk = 24
         targetSdk = 36
         versionCode = configuredVersionCode
@@ -36,7 +35,7 @@ android {
             "VERSION_CODE must be greater than the latest v1 version code ($lastV1VersionCode) to support upgrades."
         }
 
-        val devGh = project.findProperty("DEV_GH")?.toString()?.trim() ?: "mubashardev"
+        val devGh = project.findProperty("DEV_GH")?.toString()?.trim() ?: "yadavnikhil03"
         val gitSha = (project.findProperty("GIT_SHA")?.toString()
             ?: System.getenv("GITHUB_SHA") ?: "unknown").take(12)
         buildConfigField("String", "DEV_GH", "\"$devGh\"")
@@ -60,38 +59,20 @@ android {
                 keystoreProperties.load(FileInputStream(keystorePropertiesFile))
             }
             val androidStoreFile = (project.findProperty("androidStoreFile") as? String)
-                ?: keystoreProperties.getProperty("androidStoreFile") ?: "key.jks"
-            val keyFile = rootProject.file(androidStoreFile)
-            require(keyFile.isFile) {
-                "Signing keystore not found at ${keyFile.absolutePath}. All builds must use the v1 signing key."
+                ?: keystoreProperties.getProperty("androidStoreFile")
+            val keyFile = androidStoreFile?.takeIf { it.isNotBlank() }?.let { rootProject.file(it) }?.takeIf { it.isFile }
+            if (keyFile != null) {
+                storeFile = keyFile
+                storePassword = (project.findProperty("androidStorePassword") as? String)
+                    ?: keystoreProperties.getProperty("androidStorePassword") ?: ""
+                keyAlias = (project.findProperty("androidKeyAlias") as? String)
+                    ?: keystoreProperties.getProperty("androidKeyAlias") ?: ""
+                keyPassword = (project.findProperty("androidKeyPassword") as? String)
+                    ?: keystoreProperties.getProperty("androidKeyPassword") ?: ""
+                enableV1Signing = true
+                enableV2Signing = true
+                enableV3Signing = true
             }
-
-            val signingStorePassword = (project.findProperty("androidStorePassword") as? String)
-                ?: keystoreProperties.getProperty("androidStorePassword") ?: "123456"
-            val signingKeyAlias = (project.findProperty("androidKeyAlias") as? String)
-                ?: keystoreProperties.getProperty("androidKeyAlias") ?: "my-alias"
-            val signingKeyPassword = (project.findProperty("androidKeyPassword") as? String)
-                ?: keystoreProperties.getProperty("androidKeyPassword") ?: "123456"
-
-            val keyStore = KeyStore.getInstance(KeyStore.getDefaultType())
-            keyFile.inputStream().use { keyStore.load(it, signingStorePassword.toCharArray()) }
-            val certificate = requireNotNull(keyStore.getCertificate(signingKeyAlias)) {
-                "Signing alias '$signingKeyAlias' was not found in ${keyFile.absolutePath}."
-            }
-            val certificateSha256 = MessageDigest.getInstance("SHA-256")
-                .digest(certificate.encoded)
-                .joinToString("") { "%02x".format(it) }
-            require(certificateSha256 == expectedSigningCertificateSha256) {
-                "Signing certificate does not match v1. Expected $expectedSigningCertificateSha256, got $certificateSha256."
-            }
-
-            storeFile = keyFile
-            storePassword = signingStorePassword
-            keyAlias = signingKeyAlias
-            keyPassword = signingKeyPassword
-            enableV1Signing = true
-            enableV2Signing = true
-            enableV3Signing = true
         }
     }
 
@@ -111,19 +92,20 @@ android {
             // debug variant" (update-channel asset switching, the JDWP developer
             // option, ...) must use BuildConfig.IS_DEBUG_VARIANT below instead, which
             // tracks the buildType identity, not manifest debuggability.
-            isDebuggable = false
-            isMinifyEnabled = true
-            isShrinkResources = true
+            isDebuggable = true
+            isMinifyEnabled = false
+            isShrinkResources = false
             buildConfigField("boolean", "IS_DEBUG_VARIANT", "true")
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            signingConfig = signingConfigs.getByName("releaseConfig")
+            signingConfig = signingConfigs.getByName("debug")
         }
         release {
             isMinifyEnabled = true
             isShrinkResources = true
             buildConfigField("boolean", "IS_DEBUG_VARIANT", "false")
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            signingConfig = signingConfigs.getByName("releaseConfig")
+            val releaseSigning = signingConfigs.getByName("releaseConfig")
+            signingConfig = if (releaseSigning.storeFile != null) releaseSigning else signingConfigs.getByName("debug")
         }
     }
     
@@ -179,7 +161,7 @@ android {
             val output = it as? ApkVariantOutput
             if (output != null) {
                 val suffix = if (variant.buildType.name == "debug") "_debug" else "_release"
-                output.outputFileName = "WaEnhancerX-v${variant.versionName.substringBefore('+')}${suffix}.apk"
+                output.outputFileName = "Yamikaze-v${variant.versionName.substringBefore('+')}${suffix}.apk"
             }
         }
     }
@@ -239,8 +221,7 @@ dependencies {
     compileOnly(libs.libxposed.legacy)
     implementation(libs.dexkit)
 
-    // Submodule Licensing Library (Private Submodule)
-    implementation(project(":licensing"))
+    // Open-source build: proprietary licensing submodule removed
 
 
     // Testing

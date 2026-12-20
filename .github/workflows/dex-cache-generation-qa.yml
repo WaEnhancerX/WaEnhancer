@@ -34,16 +34,16 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p "$RUNNER_TEMP/waex-dex-cache-generation"
-          python3 qa/test_dex_negative_cache.py | tee "$RUNNER_TEMP/waex-dex-cache-generation/candidate.log"
-          python3 qa/mutate_dex_cache_generation.py --evidence "$RUNNER_TEMP/waex-dex-cache-generation/mutations"
+          mkdir -p "$RUNNER_TEMP/yamikaze-dex-cache-generation"
+          python3 qa/test_dex_negative_cache.py | tee "$RUNNER_TEMP/yamikaze-dex-cache-generation/candidate.log"
+          python3 qa/mutate_dex_cache_generation.py --evidence "$RUNNER_TEMP/yamikaze-dex-cache-generation/mutations"
       - name: Preserve source identities and execution evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: waex-dex-cache-generation-evidence
+          name: yamikaze-dex-cache-generation-evidence
           path: |
-            ${{ runner.temp }}/waex-dex-cache-generation/**/*.json
-            ${{ runner.temp }}/waex-dex-cache-generation/**/*.log
+            ${{ runner.temp }}/yamikaze-dex-cache-generation/**/*.json
+            ${{ runner.temp }}/yamikaze-dex-cache-generation/**/*.log
           if-no-files-found: error
           retention-days: 14

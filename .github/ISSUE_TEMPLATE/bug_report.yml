@@ -1,5 +1,6 @@
+# Modified for Yamikaze ( )
 name: "🐛 Bug Report"
-description: "Report a bug or unexpected behavior in WAEX"
+description: "Report a bug or unexpected behavior in Yamikaze"
 title: "[Bug]: "
 labels: ["bug", "triage"]
 body:
@@ -14,14 +15,14 @@ body:
       options:
         - label: I have searched existing issues and verified this issue has not been reported yet.
           required: true
-        - label: I am using the latest release / build of WAEX.
+        - label: I am using the latest release / build of Yamikaze.
           required: true
-        - label: I understand that questions or general support requests should go to Discussions or our community channels.
+        - label: I understand that general usage questions should go to GitHub Discussions.
           required: true
   - type: input
     id: app-version
     attributes:
-      label: WAEX Version
+      label: Yamikaze Version
       placeholder: "e.g. 1.2.0 (Build 42) or commit hash"
     validations:
       required: true
@@ -68,7 +69,7 @@ body:
       label: Steps to Reproduce
       description: Step-by-step instructions to reproduce the issue.
       placeholder: |
-        1. Open WAEX settings
+        1. Open Yamikaze settings
         2. Enable feature 'X'
         3. Open WhatsApp and navigate to 'Y'
         4. Observe crash / unintended behavior

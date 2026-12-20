@@ -1,3 +1,4 @@
+ // Modified for Yamikaze
 package com.waenhancer.xposed;
 
 import android.app.Activity;
@@ -63,9 +64,9 @@ import de.robv.android.xposed.callbacks.XC_LoadPackage;
  */
 public class MainHook implements IXposedHookLoadPackage, IXposedHookZygoteInit {
 
-    public static final String RESTART_PERMISSION = "com.waenhancer.permission.RESTART_TARGET";
+    public static final String RESTART_PERMISSION = "com.yamikaze.permission.RESTART_TARGET";
 
-    public static final String PACKAGE_MANAGER = "com.waenhancer";
+    public static final String PACKAGE_MANAGER = "com.yamikaze";
     public static final String PACKAGE_WHATSAPP = "com.whatsapp";
     public static final String PACKAGE_BUSINESS = "com.whatsapp.w4b";
 
@@ -390,7 +391,7 @@ public class MainHook implements IXposedHookLoadPackage, IXposedHookZygoteInit {
                 });
 
                 try {
-                    IntentFilter filter = new IntentFilter("com.waenhancer.WHATSAPP.RESTART");
+                    IntentFilter filter = new IntentFilter("com.yamikaze.WHATSAPP.RESTART");
                     BroadcastReceiver receiver = new BroadcastReceiver() {
                         @Override
                         public void onReceive(Context context, Intent intent) {
@@ -447,7 +448,7 @@ public class MainHook implements IXposedHookLoadPackage, IXposedHookZygoteInit {
                     }
                     try {
                         IntentFilter prefsFilter = new IntentFilter(
-                                "com.waenhancer.action.PREFERENCES_CHANGED");
+                                "com.yamikaze.action.PREFERENCES_CHANGED");
                         BroadcastReceiver prefsReceiver = new BroadcastReceiver() {
                             @Override
                             public void onReceive(Context context, Intent intent) {
@@ -597,7 +598,7 @@ public class MainHook implements IXposedHookLoadPackage, IXposedHookZygoteInit {
                         if (!INJECTION_TOAST_SHOWN.compareAndSet(false, true)) return;
                         activity.runOnUiThread(() -> Toast.makeText(
                                 activity,
-                                UiText.get(R.string.waex_ui_waex_hooks_injected, "WAEX hooks injected"),
+                                UiText.get(R.string.waex_ui_waex_hooks_injected, "Yamikaze hooks injected"),
                                 Toast.LENGTH_SHORT
                         ).show());
                     }
@@ -613,7 +614,7 @@ public class MainHook implements IXposedHookLoadPackage, IXposedHookZygoteInit {
     private static void registerHookReportReceiver(Context appContext, String packageName,
                                                    FeatureRegistry registry) {
         try {
-            IntentFilter filter = new IntentFilter("com.waenhancer.action.REPORT_HOOKS");
+            IntentFilter filter = new IntentFilter("com.yamikaze.action.REPORT_HOOKS");
             BroadcastReceiver receiver = new BroadcastReceiver() {
                 @Override
                 public void onReceive(Context context, Intent intent) {
@@ -774,7 +775,7 @@ public class MainHook implements IXposedHookLoadPackage, IXposedHookZygoteInit {
 
         StringWriter stackTrace = new StringWriter();
         throwable.printStackTrace(new PrintWriter(stackTrace));
-        String diagnostic = "WaEnhancer X hook injection failed\n"
+        String diagnostic = "Yamikaze hook injection failed\n"
                 + "Package: " + packageName + "\n"
                 + "Process: " + processName + "\n\n"
                 + stackTrace;
@@ -807,9 +808,9 @@ public class MainHook implements IXposedHookLoadPackage, IXposedHookZygoteInit {
 
             new WaexBottomSheet(activity)
                     .asBottomSheet()
-                    .setTitle(UiText.get(R.string.waex_ui_waenhancer_x_injection_failed, "WaEnhancer X injection failed"))
+                    .setTitle(UiText.get(R.string.waex_ui_waenhancer_x_injection_failed, "Yamikaze injection failed"))
                     .setMessage(
-                            UiText.get(R.string.waex_ui_waenhancer_x_could_not_finish_loading, "WaEnhancer X could not finish loading its hooks.\n\n")
+                            UiText.get(R.string.waex_ui_waenhancer_x_could_not_finish_loading, "Yamikaze could not finish loading its hooks.\n\n")
                                     + error
                                     + UiText.get(R.string.waex_ui_copy_the_error_details_when_reporting, "\n\nCopy the error details when reporting this issue.")
                     )
@@ -818,7 +819,7 @@ public class MainHook implements IXposedHookLoadPackage, IXposedHookZygoteInit {
                                 (ClipboardManager) activity.getSystemService(Context.CLIPBOARD_SERVICE);
                         if (clipboard != null) {
                             clipboard.setPrimaryClip(
-                                    ClipData.newPlainText(UiText.get(R.string.waex_ui_waenhancer_x_injection_error, "WaEnhancer X injection error"), diagnostic)
+                                    ClipData.newPlainText(UiText.get(R.string.waex_ui_waenhancer_x_injection_error, "Yamikaze injection error"), diagnostic)
                             );
                         }
                     })

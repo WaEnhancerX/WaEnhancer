@@ -947,7 +947,7 @@ public class StatusDownloadHook extends BaseFeature {
         try {
             StatusMediaExporter.export(ctx, srcFile);
             UiThread.toast(ctx, UiText.get(R.string.waex_ui_status_saved_to_gallery_waex,
-                    "Status saved to Gallery (WAEX)"));
+                    "Status saved to Gallery (Yamikaze)"));
             return true;
         } catch (Exception failure) {
             XposedBridge.log(TAG + " status export failed: " + failure.getClass().getSimpleName());

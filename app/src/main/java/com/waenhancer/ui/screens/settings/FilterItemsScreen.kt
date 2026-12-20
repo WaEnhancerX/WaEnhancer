@@ -1,3 +1,4 @@
+ // Modified for Yamikaze
 package com.waenhancer.ui.screens.settings
 
 import com.waenhancer.app.R
@@ -37,8 +38,6 @@ import com.waenhancer.ui.components.WaexModalBottomSheet
 import com.waenhancer.ui.components.WaexTopBar
 import com.waenhancer.ui.designsystem.WaexIcons
 import com.waenhancer.ui.designsystem.WaexTheme
-import com.waenhancer.ui.navigation.LocalIsPro
-import com.waenhancer.ui.navigation.LocalOnActivatePro
 import com.waenhancer.ui.navigation.LocalWaexNavController
 import com.waenhancer.ui.navigation.LocalWaexPreferenceManager
 import java.util.Locale
@@ -51,8 +50,6 @@ fun FilterItemsScreen() {
     val context = LocalContext.current
     val navController = LocalWaexNavController.current
     val preferenceManager = LocalWaexPreferenceManager.current
-    val isPro = LocalIsPro.current
-    val onActivatePro = LocalOnActivatePro.current
 
     val colors = WaexTheme.colors
     val spacing = WaexTheme.spacing
@@ -181,8 +178,8 @@ fun FilterItemsScreen() {
                     itemsIndexed(filtersList, key = { index, item -> "${item.id}_$index" }) { index, item ->
                         Surface(
                             shape = radius.bentoCardShape,
-                            color = colors.surfaceDim,
-                            border = BorderStroke(1.dp, colors.outlineVariant),
+                            color = colors.surfaceContainerLow,
+                            border = BorderStroke(0.85.dp, colors.outlineVariant.copy(alpha = 0.7f)),
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .clickable {
@@ -328,8 +325,6 @@ fun FilterItemsScreen() {
     if (showEditSheet) {
         FilterEditBottomSheet(
             initialItem = editingItem,
-            isPro = isPro,
-            onActivatePro = onActivatePro,
             onDismiss = { showEditSheet = false },
             onSave = { resultItem ->
                 if (editingIndex in filtersList.indices) {
@@ -348,8 +343,6 @@ fun FilterItemsScreen() {
 @Composable
 private fun FilterEditBottomSheet(
     initialItem: FilterItem?,
-    isPro: Boolean,
-    onActivatePro: () -> Unit,
     onDismiss: () -> Unit,
     onSave: (FilterItem) -> Unit
 ) {
@@ -427,23 +420,17 @@ private fun FilterEditBottomSheet(
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 behaviors.forEach { (behavior, label) ->
                     val isSelected = selectedBehavior == behavior
-                    val isProBehavior = behavior != FilterItem.BEHAVIOR_GONE
                     Surface(
                         shape = radius.defaultShape,
-                        color = if (isSelected) colors.primaryContainer else colors.surfaceDim,
+                        color = if (isSelected) colors.primaryContainer else colors.surfaceContainerLow,
                         border = BorderStroke(
-                            1.dp,
-                            if (isSelected) colors.primary else colors.outlineVariant
+                            0.85.dp,
+                            if (isSelected) colors.primary else colors.outlineVariant.copy(alpha = 0.7f)
                         ),
                         modifier = Modifier
                             .fillMaxWidth()
                             .clickable {
-                                if (isProBehavior && !isPro) {
-                                    Toast.makeText(context, UiText.get(R.string.waex_ui_this_behavior_requires_pro_license, "This behavior requires Pro license."), Toast.LENGTH_SHORT).show()
-                                    onActivatePro()
-                                } else {
-                                    selectedBehavior = behavior
-                                }
+                                selectedBehavior = behavior
                             }
                     ) {
                         Row(
@@ -455,12 +442,7 @@ private fun FilterEditBottomSheet(
                             RadioButton(
                                 selected = isSelected,
                                 onClick = {
-                                    if (isProBehavior && !isPro) {
-                                        Toast.makeText(context, UiText.get(R.string.waex_ui_this_behavior_requires_pro_license, "This behavior requires Pro license."), Toast.LENGTH_SHORT).show()
-                                        onActivatePro()
-                                    } else {
-                                        selectedBehavior = behavior
-                                    }
+                                    selectedBehavior = behavior
                                 },
                                 colors = RadioButtonDefaults.colors(selectedColor = colors.primary)
                             )
@@ -481,8 +463,8 @@ private fun FilterEditBottomSheet(
                 FilterItem.BEHAVIOR_COLOR -> {
                     Surface(
                         shape = radius.defaultShape,
-                        color = colors.surfaceDim,
-                        border = BorderStroke(1.dp, colors.outlineVariant),
+                        color = colors.surfaceContainerLow,
+                        border = BorderStroke(0.85.dp, colors.outlineVariant.copy(alpha = 0.7f)),
                         modifier = Modifier
                             .fillMaxWidth()
                             .clickable { showColorPicker = true }

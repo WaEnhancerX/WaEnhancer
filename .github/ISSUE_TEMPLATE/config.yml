@@ -1,9 +1,10 @@
+# Modified for Yamikaze ( )
 blank_issues_enabled: false
 contact_links:
-  - name: "💬 Telegram Community"
-    url: "https://t.me/waenhancerx"
-    about: "Join the official Telegram community to ask questions, chat, and discuss ideas."
+  - name: "💬 GitHub Discussions"
+    url: "https://github.com/yadavnikhil03/Yamikaze/discussions"
+    about: "Ask questions, chat, and discuss ideas with the Yamikaze community."
   - name: "🔒 Security Vulnerability Reporting"
-    url: "https://github.com/WaEnhancerX/WaEnhancerX/security/policy"
+    url: "https://github.com/yadavnikhil03/Yamikaze/security/advisories/new"
     about: "Report security vulnerabilities privately and securely."
 

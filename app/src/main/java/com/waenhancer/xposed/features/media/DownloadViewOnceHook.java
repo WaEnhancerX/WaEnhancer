@@ -504,7 +504,7 @@ public class DownloadViewOnceHook extends BaseFeature {
     private void saveMediaFile(Context ctx, File srcFile) {
         try {
             GalleryMediaExporter.export(ctx, srcFile);
-            UiThread.toast(ctx, "Media saved (WAEX)");
+            UiThread.toast(ctx, "Media saved (Yamikaze)");
         } catch (Exception failure) {
             XposedBridge.log(TAG + " Export failed: " + failure.getClass().getSimpleName());
             UiThread.toast(ctx, "Unable to save this media file");

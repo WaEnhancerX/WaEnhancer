@@ -390,7 +390,7 @@ jobs:
         run: |
           printf '%s\n' \
             'Source QA passed. This is NOT a Gradle/Android build.' \
-            'No private :licensing module or proprietary WhatsApp APK was used.' \
+            'No proprietary WhatsApp APK was used.' \
             'Hook installation, runtime behavior, signatures and LSPosed compatibility require separate device checks.'
 
   android-presence-rows:

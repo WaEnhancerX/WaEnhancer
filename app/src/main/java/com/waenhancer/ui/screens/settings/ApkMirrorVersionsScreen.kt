@@ -567,7 +567,7 @@ private fun VersionList(
                 } else {
                     UiText.get(
                         R.string.waex_ui_pick_version_message,
-                        "Every %1\$s build below is supported. Tap one to download it inside WAEX.",
+                        "Every %1\$s build below is supported. Tap one to download it inside Yamikaze.",
                         appName
                     )
                 },
@@ -617,8 +617,8 @@ private fun ReleaseCard(
 
     Surface(
         shape = WaexTheme.radius.smShape,
-        color = colors.surfaceDim,
-        border = BorderStroke(1.dp, colors.outlineVariant),
+        color = colors.surfaceContainerLow,
+        border = BorderStroke(0.85.dp, colors.outlineVariant.copy(alpha = 0.7f)),
         modifier = Modifier.fillMaxWidth().clickable(enabled = !busy && openable, onClick = onPick)
     ) {
         Column(

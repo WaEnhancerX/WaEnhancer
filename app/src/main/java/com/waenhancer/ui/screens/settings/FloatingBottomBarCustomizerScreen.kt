@@ -1,3 +1,4 @@
+ // Modified for Yamikaze
 package com.waenhancer.ui.screens.settings
 
 import com.waenhancer.ui.components.WaexSheetTitle
@@ -36,15 +37,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.waenhancer.ui.components.StitchSwitch
 import com.waenhancer.ui.components.WaexCard
-import com.waenhancer.ui.components.WaexProChip
 import com.waenhancer.ui.components.WaexSectionHeader
 import com.waenhancer.ui.components.WaexTopBar
 import com.waenhancer.ui.components.WaexColorPickerDialog
 import com.waenhancer.ui.components.WaexModalBottomSheet
 import com.waenhancer.ui.designsystem.WaexIcons
 import com.waenhancer.ui.designsystem.WaexTheme
-import com.waenhancer.ui.navigation.LocalIsPro
-import com.waenhancer.ui.navigation.LocalOnActivatePro
 import com.waenhancer.ui.navigation.LocalWaexNavController
 import com.waenhancer.ui.navigation.LocalWaexPreferenceManager
 import androidx.compose.ui.text.style.TextAlign
@@ -55,8 +53,6 @@ import android.graphics.Color as AndroidColor
 fun FloatingBottomBarCustomizerScreen() {
     val navController = LocalWaexNavController.current
     val preferenceManager = LocalWaexPreferenceManager.current
-    val isPro = LocalIsPro.current
-    val onActivatePro = LocalOnActivatePro.current
 
     val colors = WaexTheme.colors
     val spacing = WaexTheme.spacing
@@ -161,8 +157,8 @@ fun FloatingBottomBarCustomizerScreen() {
 
             Surface(
                 shape = radius.bentoCardShape,
-                color = colors.surfaceDim,
-                border = BorderStroke(1.dp, colors.outlineVariant),
+                color = colors.surfaceContainerLow,
+                border = BorderStroke(0.85.dp, colors.outlineVariant.copy(alpha = 0.7f)),
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(200.dp)
@@ -418,18 +414,17 @@ fun FloatingBottomBarCustomizerScreen() {
 
                     Surface(
                         shape = radius.bentoCardShape,
-                        color = colors.surfaceDim,
-                        border = BorderStroke(1.dp, colors.outlineVariant),
+                        color = colors.surfaceContainerLow,
+                        border = BorderStroke(0.85.dp, colors.outlineVariant.copy(alpha = 0.7f)),
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             listOf(
                                 Triple("regular", UiText.get(R.string.waex_ui_classic_regular, "Classic (Regular)"), UiText.get(R.string.waex_ui_solid_themed_floating_pill_with_sleek, "Solid themed floating pill with sleek outline")),
-                                Triple("pro", UiText.get(R.string.waex_ui_refined_pro, "Refined (Pro)"), UiText.get(R.string.waex_ui_enhanced_adaptive_shadows_and_refined, "Enhanced adaptive shadows and refined padding")),
+                                Triple("pro", UiText.get(R.string.waex_ui_refined_pro, "Refined"), UiText.get(R.string.waex_ui_enhanced_adaptive_shadows_and_refined, "Enhanced adaptive shadows and refined padding")),
                                 Triple("ios_glass", UiText.get(R.string.waex_ui_ios_frosted_glass, "iOS Frosted Glass"), UiText.get(R.string.waex_ui_translucent_glassmorphism_with_refract, "Translucent glassmorphism with refraction border"))
                             ).forEach { (styleKey, title, desc) ->
                                 val isSelected = pillDesign == styleKey
-                                val isLocked = styleKey != "regular" && !isPro
 
                                 Surface(
                                     shape = radius.mdShape,
@@ -439,15 +434,11 @@ fun FloatingBottomBarCustomizerScreen() {
                                         .fillMaxWidth()
                                         .clip(radius.mdShape)
                                         .clickable {
-                                            if (isLocked) {
-                                                onActivatePro()
-                                            } else {
-                                                pillDesign = styleKey
-                                                preferenceManager.putString("floating_bottom_bar_pill_design", styleKey)
-                                                if (styleKey == "ios_glass") {
-                                                    glassEnabled = true
-                                                    preferenceManager.putBoolean("floating_bottom_bar_glass", true)
-                                                }
+                                            pillDesign = styleKey
+                                            preferenceManager.putString("floating_bottom_bar_pill_design", styleKey)
+                                            if (styleKey == "ios_glass") {
+                                                glassEnabled = true
+                                                preferenceManager.putBoolean("floating_bottom_bar_glass", true)
                                             }
                                         }
                                 ) {
@@ -464,18 +455,12 @@ fun FloatingBottomBarCustomizerScreen() {
                                         )
                                         Spacer(modifier = Modifier.width(10.dp))
                                         Column(modifier = Modifier.weight(1f)) {
-                                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                                Text(
-                                                    text = title,
-                                                    style = typography.bodyMd,
-                                                    fontWeight = FontWeight.Bold,
-                                                    color = colors.onSurface
-                                                )
-                                                if (styleKey != "regular") {
-                                                    Spacer(modifier = Modifier.width(6.dp))
-                                                    WaexProChip(isUnlocked = isPro)
-                                                }
-                                            }
+                                            Text(
+                                                text = title,
+                                                style = typography.bodyMd,
+                                                fontWeight = FontWeight.Bold,
+                                                color = colors.onSurface
+                                            )
                                             Text(
                                                 text = desc,
                                                 style = typography.labelSm,
@@ -600,8 +585,8 @@ fun FloatingBottomBarCustomizerScreen() {
                                     val isSelected = selectorType == typeKey
                                     Surface(
                                         shape = radius.smShape,
-                                        color = if (isSelected) colors.primary.copy(alpha = 0.15f) else colors.surfaceDim,
-                                        border = BorderStroke(1.dp, if (isSelected) colors.primary else colors.outlineVariant),
+                                        color = if (isSelected) colors.primaryContainer.copy(alpha = 0.55f) else colors.surfaceContainer,
+                                        border = BorderStroke(0.85.dp, if (isSelected) colors.primary else colors.outlineVariant.copy(alpha = 0.7f)),
                                         modifier = Modifier
                                             .weight(1f)
                                             .clip(radius.smShape)
@@ -651,8 +636,8 @@ fun FloatingBottomBarCustomizerScreen() {
                                 if (!selectorColorEnabled) {
                                     Surface(
                                         shape = RoundedCornerShape(50),
-                                        color = colors.surfaceDim,
-                                        border = BorderStroke(1.dp, colors.outlineVariant)
+                                        color = colors.surfaceContainer,
+                                        border = BorderStroke(0.85.dp, colors.outlineVariant.copy(alpha = 0.7f))
                                     ) {
                                         Text(
                                             text = UiText.get(R.string.waex_ui_default, "Default"),
@@ -880,8 +865,8 @@ fun FloatingBottomBarCustomizerScreen() {
                                         val isSelected = scrollHideMode == modeKey
                                         Surface(
                                             shape = radius.smShape,
-                                            color = if (isSelected) colors.primary.copy(alpha = 0.15f) else colors.surfaceDim,
-                                            border = BorderStroke(1.dp, if (isSelected) colors.primary else colors.outlineVariant),
+                                            color = if (isSelected) colors.primaryContainer.copy(alpha = 0.55f) else colors.surfaceContainer,
+                                            border = BorderStroke(0.85.dp, if (isSelected) colors.primary else colors.outlineVariant.copy(alpha = 0.7f)),
                                             modifier = Modifier
                                                 .weight(1f)
                                                 .clip(radius.smShape)
@@ -1021,8 +1006,8 @@ private fun IconColorSettingRow(
         } else {
             Surface(
                 shape = RoundedCornerShape(50),
-                color = colors.surfaceDim,
-                border = BorderStroke(1.dp, colors.outlineVariant)
+                color = colors.surfaceContainer,
+                border = BorderStroke(0.85.dp, colors.outlineVariant.copy(alpha = 0.7f))
             ) {
                 Text(
                     text = UiText.get(R.string.waex_ui_default, "Default"),

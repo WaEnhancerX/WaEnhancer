@@ -1,3 +1,4 @@
+ // Modified for Yamikaze
 package com.waenhancer.xposed.features.homescreen;
 
 import com.waenhancer.app.R;
@@ -475,7 +476,7 @@ public class HomeScreenHeaderActionsHook extends BaseFeature {
     private void addItemsGrouped(Menu menu, Activity activity) {
         if (!hasAnyActiveItem()) return;
 
-        SubMenu sub = menu.addSubMenu(Menu.NONE, MENU_ID_WAEX_GROUP, Menu.NONE, "WAEX");
+        SubMenu sub = menu.addSubMenu(Menu.NONE, MENU_ID_WAEX_GROUP, Menu.NONE, "Yamikaze");
         sub.getItem().setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER);
 
         appendWaexItems(sub, activity, MenuItem.SHOW_AS_ACTION_NEVER);
@@ -489,7 +490,7 @@ public class HomeScreenHeaderActionsHook extends BaseFeature {
         if (!hasAnyActiveItem()) return;
 
         if (hasNormalWaexAction()) {
-            MenuItem waexBtn = menu.add(Menu.NONE, MENU_ID_WAEX_TOOLBAR, Menu.NONE, "WAEX");
+            MenuItem waexBtn = menu.add(Menu.NONE, MENU_ID_WAEX_TOOLBAR, Menu.NONE, "Yamikaze");
             waexBtn.setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS);
             Drawable logo = MenuIconLoader.logoIcon(context);
             if (logo != null) waexBtn.setIcon(logo);
@@ -584,7 +585,7 @@ public class HomeScreenHeaderActionsHook extends BaseFeature {
         }
 
         if (isEnabled("open_wae", false)) {
-            MenuItem item = target.add(Menu.NONE, MENU_ID_SETTINGS, Menu.NONE, UiText.get(R.string.waex_ui_wa_enhancer_settings, "WA Enhancer Settings"));
+            MenuItem item = target.add(Menu.NONE, MENU_ID_SETTINGS, Menu.NONE, UiText.get(R.string.waex_ui_wa_enhancer_settings, "Yamikaze Settings"));
             item.setShowAsAction(showAsAction);
             item.setOnMenuItemClickListener(mi -> handleItemSelected(mi, activity));
         }
@@ -688,7 +689,7 @@ public class HomeScreenHeaderActionsHook extends BaseFeature {
                     /* onSettings  */ () -> {
                         try {
                             Intent intent =
-                                    activity.getPackageManager().getLaunchIntentForPackage("com.waenhancer");
+                                    activity.getPackageManager().getLaunchIntentForPackage("com.yamikaze");
                             if (intent != null) activity.startActivity(intent);
                         } catch (Throwable ignored) { HookErrors.swallowed("HomeScreenHeaderActionsHook", ignored); }
                     },
@@ -731,7 +732,7 @@ public class HomeScreenHeaderActionsHook extends BaseFeature {
                 Activity activity = (Activity) activityObj;
                 try {
                     Intent intent =
-                            activity.getPackageManager().getLaunchIntentForPackage("com.waenhancer");
+                            activity.getPackageManager().getLaunchIntentForPackage("com.yamikaze");
                     if (intent != null) activity.startActivity(intent);
                 } catch (Throwable ignored) { HookErrors.swallowed("HomeScreenHeaderActionsHook", ignored); }
             }

@@ -1,5 +1,10 @@
 [Added]
 - Support for WA/WB upto 2.26.48.xx
+- New app icon.
+- Monet dynamic theming on Android 12+ alongside Light and Dark themes.
+- In-app search bar to jump to privacy, media, call, automation, and style
+  settings.
+- Contributor profiles and project links on the About screen.
 - Seen Trace puts a small dot on each message you receive: green when your blue
   tick was sent and red when it was held back, so you can tell at a glance which
   read receipts actually went out.
@@ -26,6 +31,10 @@
 
 
 [Improvements]
+- Redesigned UI across the dashboard, navigation bar, tabs, sheets, and
+  settings screens for a cleaner layout and smoother screen transitions.
+- Regrouped related toggles and options under labeled sections across privacy,
+  calls, media, and style settings.
 - Renamed the feature to "Keybox & Bootloader".
 - Keybox is now presented with a managed (cloud) keybox by default and the option
   to import a custom one.
@@ -43,7 +52,7 @@
   before you open a chat.
 - Download View Once button now shows only on view once photos and videos, and
   opening media is faster.
-- Buttons added by WAEX (like Download) now show up on the screen right away,
+- Buttons added to chats (like Download) now show up on the screen right away,
   not only after opening it a second time.
 
 

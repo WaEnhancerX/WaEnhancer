@@ -1,27 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Wa Enhancer X</string>
+    <string name="app_name">Yamikaze</string>
     <string name="xposed_description">Xposed/LSPosed privacy, anti-delete, media and customization tools for WhatsApp &amp; WhatsApp Business on rooted Android.</string>
     <string name="about_title">About &amp; Credits</string>
-    <string name="maintainer">mubashardev</string>
-    <string name="developer">Developed by Mubashar Dev</string>
+    <string name="maintainer">Nikhil Yadav (@yadavnikhil03)</string>
+    <string name="developer">Maintained by Nikhil Yadav (yadavnikhil03)</string>
     <string name="about_section_title">About</string>
-    <string name="about_info">WaEnhancer X is an advanced Xposed module designed and developed by Mubashar Dev that elevates your WhatsApp experience with cutting-edge privacy features, aesthetic customization, and powerful tools.</string>
+    <string name="about_info">Yamikaze is a Material Design 3 open-source Xposed module for WhatsApp &amp; WhatsApp Business, created and maintained by Nikhil Yadav (yadavnikhil03) as a fork of WaEnhancerX (originally created by Mubashar Dev), providing privacy features, aesthetic customization, and automation tools.</string>
     <string name="installation">Installation</string>
-    <string name="installation_desc">1. Ensure that your device is rooted.\n2. Install the Xposed Framework on your device.\n3. Download the WaEnhancer X from the Actions section.\n4. Install the WaEnhancer X APK.\n5. Enable the WaEnhancer X module in the Xposed Installer app.</string>
+    <string name="installation_desc">1. Ensure that your device is rooted.\n2. Install the Xposed Framework on your device.\n3. Download Yamikaze from GitHub Releases.\n4. Install the Yamikaze APK.\n5. Enable the Yamikaze module in your Xposed / LSPosed manager.</string>
     <string name="community">Community</string>
-    <string name="go_to_telegram">Telegram Channel</string>
+    <string name="go_to_telegram">GitHub Discussions</string>
     <string name="go_to_github">GitHub Issues</string>
     <string name="contributors">Contributors</string>
     <string name="contributor">Contributor</string>
     <string name="stargazers_title">Our Supporters</string>
-    <string name="stargazers_thank_you">Thank you for supporting WaEnhancerX</string>
+    <string name="stargazers_thank_you">Thank you for supporting Yamikaze</string>
     <string name="stargazers_message">Every star helps more people discover the project. This wall is for everyone who has shown their support.</string>
     <string name="stargazers_last_updated">Last updated: %1$s</string>
     <string name="support">Support</string>
-    <string name="support_desc">If you encounter any issues or have questions about WaEnhancer X, please visit Telegram.</string>
+    <string name="support_desc">If you encounter any issues or have questions about Yamikaze, please visit GitHub Issues or Discussions.</string>
     <string name="license">License</string>
-    <string name="license_desc">This project is licensed under the Apache License 2.0 - see the LICENSE file for details.\n\nWaEnhancer X is developed independently by Mubashar Dev. It is not affiliated with, endorsed by, or in any way associated with WhatsApp Inc. or Meta Platforms, Inc. This project is provided \"as is\" for research and educational purposes. Use at your own risk. Misuse of this tool may lead to legal consequences.</string>
+    <string name="license_desc">This project is licensed under the Apache License 2.0 - see the LICENSE and NOTICE files for details.\n\nYamikaze is an independent fork of WaEnhancerX (originally created by Mubashar Dev). It is not affiliated with, endorsed by, or in any way associated with WhatsApp Inc. or Meta Platforms, Inc. This project is provided \"as is\" for research and educational purposes. Use at your own risk. Misuse of this tool may lead to legal consequences.</string>
     <string name="show_message_device_source">Show Message Device Source</string>
     <string name="show_message_device_source_sum">Shows whether a message was sent from the primary device or a linked device</string>
     <string name="message_sent_via_phone">This message was sent via Phone</string>
@@ -34,7 +34,7 @@
     <string name="nav_search">Search</string>
     <string name="module_settings_title">Module Settings</string>
     <string name="app_theme_title">App Theme</string>
-    <string name="app_theme_desc">Choose how WAEX looks</string>
+    <string name="app_theme_desc">Choose how Yamikaze looks</string>
     <string name="choose_app_theme">Choose app theme</string>
     <string name="interface_size_title">Interface size</string>
     <string name="interface_size_desc">Adjust text, controls, spacing, and navigation throughout the app</string>
@@ -70,7 +70,7 @@
     <string name="pro_feature_tag">Pro</string>
     <string name="build_variant_debug">Debug</string>
     <string name="build_variant_release">Release</string>
-    <string name="dashboard_title">WaEnhancerX</string>
+    <string name="dashboard_title">Yamikaze</string>
     <string name="module_active">Module Active</string>
     <string name="module_inactive">Module Inactive</string>
     <string name="module_active_version">Module Active • v%s</string>
@@ -171,8 +171,8 @@
     <string name="feat_show_dndmode_desc">Show button for DND Mode on home screen toolbar</string>
     <string name="feat_restartbutton_title">Enable Restart Button</string>
     <string name="feat_restartbutton_desc">Add button in Home Screen to Restart App</string>
-    <string name="feat_open_wae_title">Enable WAEX Button</string>
-    <string name="feat_open_wae_desc">Add button in Home Screen or WhatsApp Settings to open Wa Enhancer</string>
+    <string name="feat_open_wae_title">Enable Yamikaze Button</string>
+    <string name="feat_open_wae_desc">Add button in Home Screen or WhatsApp Settings to open Yamikaze</string>
     <string name="feat_message_bomber_title">Message Bomber</string>
     <string name="feat_message_bomber_desc">Send a short, delayed sequence of messages from inside a WhatsApp chat</string>
     <string name="feat_anti_edit_messages_title">Show Edited Message History</string>
@@ -427,7 +427,7 @@
     <string name="diag_active_targets_title">Active Targets</string>
     <string name="diag_btn_fix">Fix</string>
     <string name="diag_hma_fix_title">Fix App Isolation</string>
-    <string name="diag_hma_fix_message">This will update Hide My Applist configuration to remove module blocking rules and presets from %1$s, allowing WaEnhancerX to function properly.</string>
+    <string name="diag_hma_fix_message">This will update Hide My Applist configuration to remove module blocking rules and presets from %1$s, allowing Yamikaze to function properly.</string>
     <string name="diag_hma_fix_success">App isolation rules updated successfully</string>
     <string name="diag_hma_fix_failed">Failed to update HMA configuration</string>
     <string name="diag_label_denylist">Magisk DenyList</string>
@@ -547,8 +547,8 @@
     <string name="report_issue_step_upload">Uploading your report</string>
     <string name="report_issue_step_create">Creating your issue</string>
     <string name="report_issue_done">Issue created!</string>
-    <string name="report_issue_done_desc">We\'ll notify you on Telegram as it progresses.</string>
-    <string name="report_issue_logs_failed">Couldn\'t read the logs of %1$s, so nothing was sent. Make sure WAEX has root access and that %1$s has been opened at least once, then try again.</string>
+    <string name="report_issue_done_desc">Check your GitHub Issues page for updates as it progresses.</string>
+    <string name="report_issue_logs_failed">Couldn\'t read the logs of %1$s, so nothing was sent. Make sure Yamikaze has root access and that %1$s has been opened at least once, then try again.</string>
     <string name="report_issue_unconfirmed">We couldn\'t confirm that your report was sent. Check \"My issues\" first, then try again if it isn\'t there.</string>
     <string name="report_issue_rejected">The server could not accept your report, so nothing was sent. Please try again in a moment.</string>
     <string name="report_issue_title_preview">It will appear as: %1$s</string>

@@ -1,3 +1,4 @@
+ // Modified for Yamikaze
 package com.waenhancer.xposed.core
 
 import com.waenhancer.app.R
@@ -39,18 +40,18 @@ object VersionGuard {
                     "Your WhatsApp version (%1\$s) does not match the configured version rules.", version)
             UniversalVersionValidator.Decision.RULES_UNAVAILABLE ->
                 UiText.get(R.string.waex_l10n_guard_rules_unavailable,
-                    "WAEX could not read its version rules from this WhatsApp process. Check that WhatsApp can access the WAEX package and its resources.")
+                    "Yamikaze could not read its version rules from this WhatsApp process. Check that WhatsApp can access the Yamikaze package and its resources.")
             UniversalVersionValidator.Decision.PREFERENCES_UNAVAILABLE ->
                 UiText.get(R.string.waex_l10n_guard_prefs_unavailable,
-                    "WAEX could not read the compatibility settings. Check the preference bridge and restart WhatsApp.")
+                    "Yamikaze could not read the compatibility settings. Check the preference bridge and restart WhatsApp.")
             else -> UiText.get(R.string.waex_l10n_guard_version_unknown,
-                "WAEX could not determine the installed WhatsApp version.")
+                "Yamikaze could not determine the installed WhatsApp version.")
         }
         return reason + "\n\n" +
             UiText.get(R.string.waex_l10n_guard_paused,
-                "WAEX features are paused for safety. This is not confirmation of functional compatibility.") +
+                "Yamikaze features are paused for safety. This is not confirmation of functional compatibility.") +
             "\n\n" + UiText.get(R.string.waex_l10n_guard_review,
-                "Open WAEX settings to review the problem. Do not enable a version bypass just to hide an access error.")
+                "Open Yamikaze settings to review the problem. Do not enable a version bypass just to hide an access error.")
     }
 
     @JvmStatic
@@ -118,19 +119,19 @@ object VersionGuard {
                 }
 
                 WaexBottomSheet(activity)
-                    .setTitle(UiText.get(R.string.waex_ui_waex_compatibility_notice, "WAEX Compatibility Notice"))
+                    .setTitle(UiText.get(R.string.waex_ui_waex_compatibility_notice, "Yamikaze Compatibility Notice"))
                     .setMessage(noticeMessage(currentVersion, decision))
-                    .setPositiveButton(UiText.get(R.string.waex_ui_open_waex_settings, "Open WAEX Settings")) { dialog, _ ->
+                    .setPositiveButton(UiText.get(R.string.waex_ui_open_waex_settings, "Open Yamikaze Settings")) { dialog, _ ->
                         try {
                             val pm = activity.packageManager
-                            val intent = pm.getLaunchIntentForPackage("com.waenhancer") ?: Intent().apply {
-                                setClassName("com.waenhancer", "com.waenhancer.app.PermissionsActivity")
+                            val intent = pm.getLaunchIntentForPackage("com.yamikaze") ?: Intent().apply {
+                                setClassName("com.yamikaze", "com.waenhancer.app.PermissionsActivity")
                             }
                             intent.putExtra("target_screen", "supported_versions")
                             intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
                             activity.startActivity(intent)
                         } catch (t: Throwable) {
-                            XposedBridge.log("$TAG Failed to open WAEX settings: ${t.javaClass.simpleName}")
+                            XposedBridge.log("$TAG Failed to open Yamikaze settings: ${t.javaClass.simpleName}")
                         }
                         dialog.dismiss()
                     }

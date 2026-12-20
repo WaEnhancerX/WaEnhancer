@@ -20,8 +20,8 @@ class StabilityUpdateTest {
         parser.isAccessible = true
         return parser.invoke(ReleaseRepository, item) as WaexRelease?
     }
-    private fun asset() = JSONObject().put("name", "WaEnhancerX-v2.0.3_release.apk")
-        .put("browser_download_url", "https://github.com/Xposed-Modules-Repo/com.waenhancer/releases/download/20300-2.0.3/WaEnhancerX-v2.0.3_release.apk")
+    private fun asset() = JSONObject().put("name", "Yamikaze-v2.0.3_release.apk")
+        .put("browser_download_url", "https://github.com/yadavnikhil03/Yamikaze/releases/download/20300-2.0.3/Yamikaze-v2.0.3_release.apk")
         .put("size", 8612340L)
 
     @Test fun realJsonRetainsDigestAndDeclaredSize() {
@@ -56,12 +56,12 @@ class StabilityUpdateTest {
     }
 
     // ---- release channel index and fallback ----
-    private val idxRepo = "https://github.com/WaEnhancerX/WaEnhancerX"
+    private val idxRepo = "https://github.com/yadavnikhil03/Yamikaze"
     private val idxSha = "a".repeat(64)
 
     private fun idxAsset(version: String = "2.0.9-nightly.12", tag: String = "20009012-$version") = JSONObject()
-        .put("name", "WaEnhancerX-v${version}_release.apk")
-        .put("url", "$idxRepo/releases/download/$tag/WaEnhancerX-v${version}_release.apk")
+        .put("name", "Yamikaze-v${version}_release.apk")
+        .put("url", "$idxRepo/releases/download/$tag/Yamikaze-v${version}_release.apk")
         .put("size", 48123456L).put("sha256", idxSha)
 
     private fun idxEntry(version: String = "2.0.9-nightly.12", code: Long = 20009012L, asset: JSONObject = idxAsset(version)) = JSONObject()
@@ -100,11 +100,11 @@ class StabilityUpdateTest {
     @Test fun badEntriesAreDropped() {
         val good = idxAsset()
         assertDropped(idxEntry(asset = JSONObject(good.toString()).put("url", "https://evil.example/a.apk")))
-        assertDropped(idxEntry(asset = JSONObject(good.toString()).put("url", good.getString("url").replace("WaEnhancerX/WaEnhancerX", "other/repo"))))
+        assertDropped(idxEntry(asset = JSONObject(good.toString()).put("url", good.getString("url").replace("yadavnikhil03/Yamikaze", "other/repo"))))
         assertDropped(idxEntry(asset = JSONObject(good.toString()).put("url", good.getString("url").replace("https:", "http:"))))
         assertDropped(idxEntry(asset = JSONObject(good.toString()).put("sha256", "XYZ")))
         assertDropped(idxEntry(asset = JSONObject(good.toString()).put("sha256", "A".repeat(64))))
-        assertDropped(idxEntry(asset = JSONObject(good.toString()).put("name", "WaEnhancerX-v2.0.8_release.apk")))
+        assertDropped(idxEntry(asset = JSONObject(good.toString()).put("name", "Yamikaze-v2.0.8_release.apk")))
         assertDropped(idxEntry(asset = JSONObject(good.toString()).put("size", 0)))
         assertDropped(idxEntry(code = 20009013L))
         assertDropped(idxEntry(version = "2.0.9-nightly.500", code = 20009500L, asset = idxAsset("2.0.9-nightly.500")))
@@ -128,8 +128,8 @@ class StabilityUpdateTest {
         fun item(tag: String, version: String) = JSONObject()
             .put("tag_name", tag).put("name", tag)
             .put("assets", JSONArray().put(JSONObject()
-                .put("name", "WaEnhancerX-v${version}_release.apk")
-                .put("browser_download_url", "https://github.com/WaEnhancerX/WaEnhancerX/releases/download/$tag/WaEnhancerX-v${version}_release.apk")
+                .put("name", "Yamikaze-v${version}_release.apk")
+                .put("browser_download_url", "https://github.com/yadavnikhil03/Yamikaze/releases/download/$tag/Yamikaze-v${version}_release.apk")
                 .put("size", 10)))
         val json = JSONArray()
             .put(item("20009012-2.0.9-nightly.12", "2.0.9-nightly.12"))

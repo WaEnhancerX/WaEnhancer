@@ -1,6 +1,7 @@
+<!-- Modified for Yamikaze ( ) -->
 # Accessibility Statement
 
-At **WAEX**, we are committed to making our application, documentation, and tooling accessible to everyone, including individuals with disabilities. We strive to provide an intuitive, high-quality, and inclusive user experience across all supported devices and screen environments.
+At **Yamikaze** (a  ), we are committed to making our application, documentation, and tooling accessible to everyone, including individuals with disabilities. We strive to provide an intuitive, high-quality, and inclusive user experience across all supported devices and screen environments.
 
 ---
 
@@ -19,7 +20,7 @@ We follow Android accessibility best practices and the [Web Content Accessibilit
 
 ## 2. Supported Environments & Assistive Technologies
 
-WAEX is developed and tested for compatibility with:
+Yamikaze is developed and tested for compatibility with:
 
 - **Screen Readers**:
   - Android TalkBack (Android 10 - 15+)
@@ -56,19 +57,17 @@ We prioritize these areas in our roadmap and welcome community feedback to impro
 If you encounter any accessibility issues, barriers, or have suggestions on how we can improve usability:
 
 1. **GitHub Issues**:
-   - Open an issue using our [GitHub Issues Tracker](https://github.com/WaEnhancerX/WaEnhancerX/issues).
+   - Open an issue using our [GitHub Issues Tracker](https://github.com/yadavnikhil03/Yamikaze/issues).
    - Tag the issue with the `accessibility` / `a11y` label if possible.
    - Include details such as your device model, Android version, assistive tools in use (e.g., TalkBack version, font scale factor), and a description of the barrier.
-2. **Community Discussions**:
-   - Join and share feedback in our official [Telegram Community](https://t.me/waenhancerx).
-3. **Private Contact**:
-   - For direct communication, reach out via [hello@mubashar.dev](mailto:hello@mubashar.dev) or the contact channels listed in our [SECURITY.md](SECURITY.md).
+2. **Security / Private Contact**:
+   - Refer to [SECURITY.md](SECURITY.md) for responsible reporting channels.
 
 ---
 
 ## 5. Assessment and Continuous Improvement
 
-We evaluate WAEX accessibility via:
+We evaluate Yamikaze accessibility via:
 - Automated accessibility scanners (Android Accessibility Scanner, Compose UI testing semantics assertions).
 - Manual testing using Android TalkBack, Switch Access, and physical keyboards.
 - Direct feedback and reviews from the open-source community.

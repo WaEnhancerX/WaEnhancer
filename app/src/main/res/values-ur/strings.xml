@@ -1,26 +1,26 @@
 <resources>
-    <string name="app_name">Wa Enhancer X</string>
+    <string name="app_name">Yamikaze</string>
     <string name="xposed_description">واٹس ایپ اور واٹس ایپ بزنس کے لیے ماڈیولر اینہانسمنٹ فریم ورک۔</string>
     <string name="about_title">کے بارے میں اور کریڈٹ</string>
-    <string name="maintainer">mubashardev</string>
-    <string name="developer">مبشر دیو نے تیار کیا۔</string>
+    <string name="maintainer">Nikhil Yadav (@yadavnikhil03)</string>
+    <string name="developer">yadavnikhil03 (WaEnhancerX / Mubashar Dev) نے تیار کیا۔</string>
     <string name="about_section_title">کے بارے میں</string>
-    <string name="about_info">WaEnhancer X ایک اعلی درجے کا Xposed ماڈیول ہے جسے مبشر دیو نے ڈیزائن اور تیار کیا ہے جو جدید ترین رازداری کی خصوصیات، جمالیاتی حسب ضرورت اور طاقتور ٹولز کے ساتھ آپ کے WhatsApp کے تجربے کو بلند کرتا ہے۔</string>
+    <string name="about_info">Yamikaze ایک اعلی درجے کا Xposed ماڈیول ہے جسے yadavnikhil03 (WaEnhancerX / Mubashar Dev) نے ڈیزائن اور تیار کیا ہے جو جدید ترین رازداری کی خصوصیات، جمالیاتی حسب ضرورت اور طاقتور ٹولز کے ساتھ آپ کے WhatsApp کے تجربے کو بلند کرتا ہے۔</string>
     <string name="installation">تنصیب</string>
-    <string name="installation_desc">1. یقینی بنائیں کہ آپ کا آلہ روٹ ہے۔\n2. اپنے آلے پر Xposed Framework انسٹال کریں۔\n3. ایکشن سیکشن سے WaEnhancer X ڈاؤن لوڈ کریں۔\n4. WaEnhancer X APK انسٹال کریں۔\n5. Xposed انسٹالر ایپ میں WaEnhancer X ماڈیول کو فعال کریں۔</string>
+    <string name="installation_desc">1. یقینی بنائیں کہ آپ کا آلہ روٹ ہے۔\n2. اپنے آلے پر Xposed Framework انسٹال کریں۔\n3. ایکشن سیکشن سے Yamikaze ڈاؤن لوڈ کریں۔\n4. Yamikaze APK انسٹال کریں۔\n5. Xposed انسٹالر ایپ میں Yamikaze ماڈیول کو فعال کریں۔</string>
     <string name="community">کمیونٹی</string>
     <string name="go_to_telegram">ٹیلیگرام چینل</string>
     <string name="go_to_github">گٹ ہب کے مسائل</string>
     <string name="contributors">شراکت دار</string>
     <string name="contributor">شراکت دار</string>
     <string name="stargazers_title">ہمارے حامی</string>
-    <string name="stargazers_thank_you">WaEnhancerX کی حمایت کرنے کا شکریہ</string>
+    <string name="stargazers_thank_you">Yamikaze کی حمایت کرنے کا شکریہ</string>
     <string name="stargazers_message">ہر ستارہ اس منصوبے کو دریافت کرنے میں زیادہ سے زیادہ لوگوں کی مدد کرتا ہے۔ یہ دیوار ہر اس شخص کے لیے ہے جس نے اپنی حمایت ظاہر کی ہے۔</string>
     <string name="stargazers_last_updated">آخری بار اپ ڈیٹ کیا گیا: %1$s</string>
     <string name="support">حمایت</string>
-    <string name="support_desc">اگر آپ کو کوئی مسئلہ درپیش ہے یا آپ کے پاس WaEnhancer X کے بارے میں سوالات ہیں، تو براہ کرم ٹیلیگرام پر جائیں۔</string>
+    <string name="support_desc">اگر آپ کو کوئی مسئلہ درپیش ہے یا آپ کے پاس Yamikaze کے بارے میں سوالات ہیں، تو براہ کرم ٹیلیگرام پر جائیں۔</string>
     <string name="license">لائسنس</string>
-    <string name="license_desc">یہ پروجیکٹ اپاچی لائسنس 2.0 کے تحت لائسنس یافتہ ہے - تفصیلات کے لیے LICENSE فائل دیکھیں۔\n\nWaEnhancer X کو مبشر دیو نے آزادانہ طور پر تیار کیا ہے۔ یہ WhatsApp Inc. یا Meta Platforms, Inc کے ساتھ منسلک، اس کی توثیق یا کسی بھی طرح سے وابستہ نہیں ہے۔ یہ پروجیکٹ تحقیق اور تعلیمی مقاصد کے لیے \"جیسا ہے\" فراہم کیا گیا ہے۔ اپنی ذمہ داری پر استعمال کریں۔ اس ٹول کا غلط استعمال قانونی نتائج کا باعث بن سکتا ہے۔</string>
+    <string name="license_desc">یہ پروجیکٹ اپاچی لائسنس 2.0 کے تحت لائسنس یافتہ ہے - تفصیلات کے لیے LICENSE فائل دیکھیں۔\n\nYamikaze کو yadavnikhil03 (WaEnhancerX / Mubashar Dev) نے آزادانہ طور پر تیار کیا ہے۔ یہ WhatsApp Inc. یا Meta Platforms, Inc کے ساتھ منسلک، اس کی توثیق یا کسی بھی طرح سے وابستہ نہیں ہے۔ یہ پروجیکٹ تحقیق اور تعلیمی مقاصد کے لیے \"جیسا ہے\" فراہم کیا گیا ہے۔ اپنی ذمہ داری پر استعمال کریں۔ اس ٹول کا غلط استعمال قانونی نتائج کا باعث بن سکتا ہے۔</string>
     <string name="show_message_device_source">میسج ڈیوائس کا ماخذ دکھائیں۔</string>
     <string name="show_message_device_source_sum">یہ ظاہر کرتا ہے کہ آیا کوئی پیغام بنیادی ڈیوائس سے بھیجا گیا تھا یا کسی منسلک ڈیوائس سے</string>
     <string name="message_sent_via_phone">یہ پیغام فون کے ذریعے بھیجا گیا تھا۔</string>
@@ -33,7 +33,7 @@
     <string name="nav_search">تلاش کریں۔</string>
     <string name="module_settings_title">ماڈیول کی ترتیبات</string>
     <string name="app_theme_title">ایپ تھیم</string>
-    <string name="app_theme_desc">منتخب کریں کہ WAEX کیسا لگتا ہے۔</string>
+    <string name="app_theme_desc">منتخب کریں کہ Yamikaze کیسا لگتا ہے۔</string>
     <string name="choose_app_theme">ایپ تھیم کا انتخاب کریں۔</string>
     <string name="theme_follow_system">نظام کی پیروی کریں۔</string>
     <string name="theme_light">روشنی</string>
@@ -61,7 +61,7 @@
     <string name="filter_all">تمام</string>
     <string name="requires_pro">پرو کی ضرورت ہے۔</string>
     <string name="pro_feature_tag">پرو</string>
-    <string name="dashboard_title">WaEnhancerX</string>
+    <string name="dashboard_title">Yamikaze</string>
     <string name="module_active">ماڈیول ایکٹو</string>
     <string name="module_inactive">ماڈیول غیر فعال</string>
     <string name="module_active_version">ماڈیول فعال • v%s</string>
@@ -154,8 +154,8 @@
     <string name="feat_show_dndmode_desc">ہوم اسکرین ٹول بار پر ڈی این ڈی موڈ کے لیے بٹن دکھائیں۔</string>
     <string name="feat_restartbutton_title">ری اسٹارٹ بٹن کو فعال کریں۔</string>
     <string name="feat_restartbutton_desc">ایپ کو دوبارہ شروع کرنے کے لیے ہوم اسکرین میں بٹن شامل کریں۔</string>
-    <string name="feat_open_wae_title">WAEX بٹن کو فعال کریں۔</string>
-    <string name="feat_open_wae_desc">Wa Enhancer کھولنے کے لیے ہوم اسکرین یا واٹس ایپ سیٹنگز میں بٹن شامل کریں۔</string>
+    <string name="feat_open_wae_title">Yamikaze بٹن کو فعال کریں۔</string>
+    <string name="feat_open_wae_desc">Yamikaze کھولنے کے لیے ہوم اسکرین یا واٹس ایپ سیٹنگز میں بٹن شامل کریں۔</string>
     <string name="feat_message_bomber_title">پیغام بمبار</string>
     <string name="feat_message_bomber_desc">واٹس ایپ چیٹ کے اندر سے پیغامات کی ایک مختصر، تاخیر سے ترتیب بھیجیں</string>
     <string name="feat_anti_edit_messages_title">ترمیم کی تاریخ دکھائیں</string>
@@ -440,7 +440,7 @@
     <string name="waex_ui_github_rate_limited_desc" formatted="false">GitHub API کی حد پوری ہو گئی۔ تازہ دم کرنے کے لیے نیچے کھینچیں یا چند منٹ بعد کوشش کریں۔</string>
     <string name="waex_ui_native_igstatus" formatted="false">Native IGStatus</string>
     <string name="waex_ui_network_timeout_message" formatted="false">درخواست میں بہت زیادہ وقت لگا۔ اپنا انٹرنیٹ کنکشن چیک کریں اور دوبارہ کوشش کریں۔</string>
-    <string name="waex_ui_network_unreachable_message" formatted="false">WAEX سروس تک رسائی حاصل نہیں کر سکا۔ اپنا انٹرنیٹ کنکشن چیک کریں اور دوبارہ کوشش کریں۔</string>
+    <string name="waex_ui_network_unreachable_message" formatted="false">Yamikaze سروس تک رسائی حاصل نہیں کر سکا۔ اپنا انٹرنیٹ کنکشن چیک کریں اور دوبارہ کوشش کریں۔</string>
     <string name="waex_ui_show_as_deleted" formatted="false">حذف شدہ پیغام کے طور پر دکھائیں</string>
     <string name="waex_ui_show_as_deleted_desc" formatted="false">حذف شدہ پیغامات کو واٹس ایپ کے مقامی ڈیلیٹڈ میسج لے آؤٹ کے ساتھ دکھائیں</string>
 </resources>

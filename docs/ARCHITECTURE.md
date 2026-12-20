@@ -1,7 +1,6 @@
-# WAEX architecture in the current public source
+# Yamikaze architecture
 
-This page describes the implementation checked against public `main` at
-`f6ec7d4e6f47a246ebb413848d66358217fa9c08` on 18 October 2026. Source links below
+This page describes the implementation in Yamikaze (forked from upstream WaEnhancerX). Source links below
 identify the owning components; update this document when those contracts change.
 Earlier revisions of these architecture pages described a proposed plugin and
 capability system. Those proposals are preserved in Git history and are not the
@@ -9,15 +8,10 @@ implemented API described here.
 
 ## Modules and source layout
 
-[settings.gradle.kts](../settings.gradle.kts) includes `:app` and `:licensing`.
-The public manager, UI, configuration, bridge and hook implementations are packages
-inside `:app`. `:licensing` is a required private project: its repository URL is
-declared in [.gitmodules](../.gitmodules), and
-[app/build.gradle.kts](../app/build.gradle.kts) depends on it. This public revision
-contains no gitlink and pins no licensing commit. A full APK build therefore
-requires a separate, authorized checkout of a compatible licensing revision at
-`licensing/`, plus the configured signing key. A public checkout can run the
-isolated QA suites without that module. See
+[settings.gradle.kts](../settings.gradle.kts) includes `:app`.
+The manager, UI, configuration, bridge, hooking policy, and hook implementations are self-contained packages
+inside `:app` (the upstream private `:licensing` submodule dependency has been removed and replaced with
+open-source implementations inside `:app`). See
 [the build instructions](../CONTRIBUTING.md#development-setup).
 
 | Area | Implemented responsibility | Source |
@@ -57,8 +51,7 @@ hooks have already been installed at that point.
 
 For an allowed decision, `FeatureRegistry` creates the registered feature objects
 and invokes their hook setup. It records per-feature failures so one failed setup
-can be reported alongside other initialized features. Several features from the
-private licensing module also participate. An `ACTIVE` registration status means
+can be reported alongside other initialized features. An `ACTIVE` registration status means
 setup returned successfully; it does not establish that a method selector matched
 the intended behavior or that every callback works on a device.
 
@@ -81,9 +74,9 @@ Keep unsupported paths isolated and keep private message contents, contact
 identifiers and media paths out of diagnostics.
 
 Separate tests of pure policy, compiled production code with doubles, Android
-framework fixtures, packaged APKs and real host behavior. The public
-[source QA workflow](../.github/workflows/source-qa.yml) intentionally supports
-checks without the private licensing module or a proprietary host APK. Its
+framework fixtures, packaged APKs and real host behavior. The
+[source QA workflow](../.github/workflows/source-qa.yml) runs standalone
+checks without requiring a proprietary host APK. Its
 success cannot replace a signed app build or Android/LSPosed acceptance.
 
 ## Documentation scope

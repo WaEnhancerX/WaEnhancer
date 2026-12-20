@@ -3,6 +3,7 @@ package com.waenhancer.ui.screens.privacy
 import com.waenhancer.app.R
 import com.waenhancer.utils.UiText
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -135,7 +136,7 @@ fun PerContactPrivacyModal(
                 modifier = Modifier
                     .size(30.dp)
                     .clip(CircleShape)
-                    .background(colors.surfaceDim)
+                    .background(colors.surfaceContainer)
             ) {
                 Icon(
                     imageVector = WaexIcons.Clear,
@@ -154,21 +155,18 @@ fun PerContactPrivacyModal(
                 .padding(horizontal = spacing.pageMargin),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            val avatarGradient = Brush.linearGradient(
-                colors = listOf(colors.primary, colors.secondary)
-            )
             Box(
                 modifier = Modifier
                     .size(44.dp)
                     .clip(CircleShape)
-                    .background(avatarGradient),
+                    .background(colors.primaryContainer),
                 contentAlignment = Alignment.Center
             ) {
                 Text(
                     text = contact?.name?.firstOrNull()?.uppercase() ?: "?",
                     style = typography.bodyLg,
                     fontWeight = FontWeight.Bold,
-                    color = Color.White,
+                    color = colors.onPrimaryContainer,
                     fontSize = 18.sp
                 )
             }
@@ -211,7 +209,8 @@ fun PerContactPrivacyModal(
 
             Surface(
                 shape = radius.bentoCardShape,
-                color = colors.surfaceDim,
+                color = colors.surfaceContainerLow,
+                border = BorderStroke(0.85.dp, colors.outlineVariant.copy(alpha = 0.7f)),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Column {
@@ -246,7 +245,8 @@ fun PerContactPrivacyModal(
 
             Surface(
                 shape = radius.bentoCardShape,
-                color = colors.surfaceDim,
+                color = colors.surfaceContainerLow,
+                border = BorderStroke(0.85.dp, colors.outlineVariant.copy(alpha = 0.7f)),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Column {

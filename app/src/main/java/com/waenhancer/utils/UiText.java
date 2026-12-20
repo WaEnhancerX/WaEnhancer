@@ -1,3 +1,4 @@
+ // Modified for Yamikaze
 package com.waenhancer.utils;
 
 import android.content.Context;
@@ -14,7 +15,7 @@ import java.util.Locale;
  * Does not change the host's default locale or write to the preference bridge.
  */
 public final class UiText {
-    private static final String MODULE_PACKAGE = "com.waenhancer";
+    private static final String MODULE_PACKAGE = "com.yamikaze";
     private static volatile Source source;
     private static volatile Cached configured;
 

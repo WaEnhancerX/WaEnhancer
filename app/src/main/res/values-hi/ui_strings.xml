@@ -108,7 +108,7 @@
     <string name="waex_ui_base_translation_dictionary_42_mb" formatted="false">"आधार अनुवाद शब्दकोश: 42 एमबी"</string>
     <string name="waex_ui_basic" formatted="false">"बुनियादी"</string>
     <string name="waex_ui_basic_integrity_supported" formatted="false">"बुनियादी अखंडता समर्थित"</string>
-    <string name="waex_ui_be_the_first_supporter_featured_here_b" formatted="false">"GitHub पर WaEnhancerX अभिनीत करके यहां प्रदर्शित होने वाले पहले समर्थक बनें।"</string>
+    <string name="waex_ui_be_the_first_supporter_featured_here_b" formatted="false">"GitHub पर Yamikaze अभिनीत करके यहां प्रदर्शित होने वाले पहले समर्थक बनें।"</string>
     <string name="waex_ui_become_a_supporter" formatted="false">"समर्थक बनें"</string>
     <string name="waex_ui_behavior_change_color" formatted="false">"व्यवहार: रंग बदलें"</string>
     <string name="waex_ui_behavior" formatted="false">"व्यवहार"</string>
@@ -157,7 +157,7 @@
     <string name="waex_ui_check_when_whatsapp_opens" formatted="false">"जांचें कि WhatsApp कब खुलता है"</string>
     <string name="waex_ui_checking_root_access" formatted="false">"रूट एक्सेस की जाँच हो रही है"</string>
     <string name="waex_ui_choose_color" formatted="false">"रंग चुनें"</string>
-    <string name="waex_ui_choose_where_to_show_the_waex_settings" formatted="false">"चुनें कि WAEX सेटिंग्स प्रविष्टि बिंदु कहाँ दिखाना है"</string>
+    <string name="waex_ui_choose_where_to_show_the_waex_settings" formatted="false">"चुनें कि Yamikaze सेटिंग्स प्रविष्टि बिंदु कहाँ दिखाना है"</string>
     <string name="waex_ui_classic_regular" formatted="false">"क्लासिक (नियमित)"</string>
     <string name="waex_ui_clear_all_custom_rules" formatted="false">"सभी कस्टम नियम साफ़ करें?"</string>
     <string name="waex_ui_clear_all" formatted="false">"सभी साफ़ करें"</string>
@@ -189,7 +189,7 @@
     <string name="waex_ui_contact_rules" formatted="false">"संपर्क नियम"</string>
     <string name="waex_ui_contacts_access" formatted="false">"संपर्क पहुंच"</string>
     <string name="waex_ui_contacts_with_custom_privacy_rules_wil" formatted="false">"कस्टम गोपनीयता नियमों वाले संपर्क यहां दिखाई देंगे. नियम WhatsApp वार्तालाप के अंदर से निर्धारित किए जा सकते हैं।"</string>
-    <string name="waex_ui_continue_to_waenhancerx" formatted="false">"WaEnhancerX पर जारी रखें"</string>
+    <string name="waex_ui_continue_to_waenhancerx" formatted="false">"Yamikaze पर जारी रखें"</string>
     <string name="waex_ui_convert_received_voice_notes_to_readab" formatted="false">"प्राप्त वॉयस नोट्स को पढ़ने योग्य चैट टेक्स्ट बबल में बदलें।"</string>
     <string name="waex_ui_copied_1_s_to_clipboard">"%1$s को क्लिपबोर्ड पर कॉपी किया गया"</string>
     <string name="waex_ui_copied_status_text_to_clipboard" formatted="false">"स्टेटस टेक्स्ट को क्लिपबोर्ड पर कॉपी किया गया"</string>
@@ -255,7 +255,7 @@
     <string name="waex_ui_dismiss" formatted="false">"ख़ारिज करें"</string>
     <string name="waex_ui_display_over_other_apps" formatted="false">"अन्य ऐप्स पर प्रदर्शित करें"</string>
     <string name="waex_ui_displays_the_custom_privacy_shortcut_i" formatted="false">"दोनों स्थानों पर कस्टम गोपनीयता शॉर्टकट प्रदर्शित करता है"</string>
-    <string name="waex_ui_dissociating_your_current_phone_will_r" formatted="false">"आपके वर्तमान फ़ोन को अलग करने से WAEX फ्री टियर पर वापस आ जाएगा और ऐप पुनरारंभ हो जाएगा।"</string>
+    <string name="waex_ui_dissociating_your_current_phone_will_r" formatted="false">"आपके वर्तमान फ़ोन को अलग करने से Yamikaze फ्री टियर पर वापस आ जाएगा और ऐप पुनरारंभ हो जाएगा।"</string>
     <string name="waex_ui_dnd_off" formatted="false">"डीएनडी: बंद"</string>
     <string name="waex_ui_dnd_on" formatted="false">"डीएनडी: चालू"</string>
     <string name="waex_ui_do_you_want_to_send_this_sticker_to_th" formatted="false">"क्या आप इस स्टिकर को चैट पर भेजना चाहते हैं?"</string>
@@ -298,7 +298,7 @@
     <string name="waex_ui_event_message_received" formatted="false">"घटना: संदेश प्राप्त हुआ"</string>
     <string name="waex_ui_every_eligible_app_open" formatted="false">"प्रत्येक पात्र ऐप खुला"</string>
     <string name="waex_ui_everyone_no_block" formatted="false">"हर कोई (कोई ब्लॉक नहीं)"</string>
-    <string name="waex_ui_exit_waenhancerx" formatted="false">"बाहर निकलें WaEnhancerX"</string>
+    <string name="waex_ui_exit_waenhancerx" formatted="false">"बाहर निकलें Yamikaze"</string>
     <string name="waex_ui_expand" formatted="false">"विस्तार करें"</string>
     <string name="waex_ui_expand_1_s">"विस्तृत करें %1$s"</string>
     <string name="waex_ui_expires" formatted="false">"समाप्त हो रहा है"</string>
@@ -317,7 +317,7 @@
     <string name="waex_ui_features" formatted="false">"विशेषताएं"</string>
     <string name="waex_ui_filter_items" formatted="false">"आइटम फ़िल्टर करें"</string>
     <string name="waex_ui_filter_view_id" formatted="false">"फ़िल्टर दृश्य आईडी"</string>
-    <string name="waex_ui_force_waex_hooks_to_run_on_any_version" formatted="false">"WAEX हुक को बिना जांचे किसी भी संस्करण पर चलने के लिए बाध्य करें (उन्नत)"</string>
+    <string name="waex_ui_force_waex_hooks_to_run_on_any_version" formatted="false">"Yamikaze हुक को बिना जांचे किसी भी संस्करण पर चलने के लिए बाध्य करें (उन्नत)"</string>
     <string name="waex_ui_framework_package" formatted="false">"फ्रेमवर्क पैकेज"</string>
     <string name="waex_ui_framework_version" formatted="false">"फ़्रेमवर्क संस्करण"</string>
     <string name="waex_ui_free" formatted="false">"निःशुल्क"</string>
@@ -335,7 +335,7 @@
     <string name="waex_ui_general" formatted="false">"सामान्य"</string>
     <string name="waex_ui_general_stability_improvements_and_bug" formatted="false">"सामान्य स्थिरता में सुधार और बग फिक्स।"</string>
     <string name="waex_ui_geometry_spacing" formatted="false">"ज्यामिति एवं रिक्ति"</string>
-    <string name="waex_ui_get_or_manage_license_via_waenhancerx" formatted="false">"@waenhancerx_bot के माध्यम से लाइसेंस प्राप्त करें या प्रबंधित करें"</string>
+    <string name="waex_ui_get_or_manage_license_via_waenhancerx" formatted="false">"@Yamikaze_bot के माध्यम से लाइसेंस प्राप्त करें या प्रबंधित करें"</string>
     <string name="waex_ui_get_whisper_models_over_wi_fi_automati" formatted="false">"स्वचालित रूप से Wi-Fi पर व्हिस्पर मॉडल प्राप्त करें।"</string>
     <string name="waex_ui_ghost_mode" formatted="false">"भूत विधा"</string>
     <string name="waex_ui_ghost_mode_activated" formatted="false">"घोस्ट मोड सक्रिय"</string>
@@ -352,7 +352,7 @@
     <string name="waex_ui_groq_api_key" formatted="false">"Groq API कुंजी"</string>
     <string name="waex_ui_group_1_s_preserved">"समूह • %1$s संरक्षित"</string>
     <string name="waex_ui_grouped" formatted="false">"समूहीकृत"</string>
-    <string name="waex_ui_grouped_under_waex" formatted="false">"WAEX के अंतर्गत समूहीकृत"</string>
+    <string name="waex_ui_grouped_under_waex" formatted="false">"Yamikaze के अंतर्गत समूहीकृत"</string>
     <string name="waex_ui_groups" formatted="false">"समूह"</string>
     <string name="waex_ui_hardware_locked_feature_activation" formatted="false">"हार्डवेयर-लॉक सुविधा सक्रियण"</string>
     <string name="waex_ui_hd_upload" formatted="false">"एचडी अपलोड"</string>
@@ -384,7 +384,7 @@
     <string name="waex_ui_horizontal_margin" formatted="false">"क्षैतिज मार्जिन"</string>
     <string name="waex_ui_horizontal_inner_padding" formatted="false">"क्षैतिज आंतरिक पैडिंग"</string>
     <string name="waex_ui_how_to_configure_rules" formatted="false">"नियम कैसे कॉन्फ़िगर करें"</string>
-    <string name="waex_ui_how_waex_items_appear_in_whatsapp_s_ho" formatted="false">"WhatsApp के होम मेनू में WAEX आइटम कैसे दिखाई देते हैं"</string>
+    <string name="waex_ui_how_waex_items_appear_in_whatsapp_s_ho" formatted="false">"WhatsApp के होम मेनू में Yamikaze आइटम कैसे दिखाई देते हैं"</string>
     <string name="waex_ui_hue" formatted="false">"रंग"</string>
     <string name="waex_ui_icon_label_spacing" formatted="false">"चिह्न और लेबल रिक्ति"</string>
     <string name="waex_ui_icon_size" formatted="false">"चिह्न का आकार"</string>
@@ -427,7 +427,7 @@
     <string name="waex_ui_instant_automated_delivery_via_telegra" formatted="false">"Telegram बॉट के माध्यम से तत्काल स्वचालित डिलीवरी"</string>
     <string name="waex_ui_instantly_rejects_and_shows_call_decli" formatted="false">"तुरंत अस्वीकार कर देता है और कॉल अस्वीकृत दिखाता है"</string>
     <string name="waex_ui_integrity_estimate" formatted="false">"सत्यनिष्ठा अनुमान"</string>
-    <string name="waex_ui_invalid_key_format_expected_waex_xxxx" formatted="false">"अमान्य कुंजी प्रारूप. अपेक्षित: WAEX-XXXX-XXXX-XXXX"</string>
+    <string name="waex_ui_invalid_key_format_expected_waex_xxxx" formatted="false">"अमान्य कुंजी प्रारूप. अपेक्षित: Yamikaze-XXXX-XXXX-XXXX"</string>
     <string name="waex_ui_invalid_keybox_1_s">"अमान्य कीबॉक्स: %1$s"</string>
     <string name="waex_ui_invalid_value" formatted="false">"अमान्य मान"</string>
     <string name="waex_ui_ios_frosted_glass" formatted="false">"आईओएस फ्रॉस्टेड ग्लास"</string>
@@ -468,7 +468,7 @@
     <string name="waex_ui_manage_1_s">"%1$s प्रबंधित करें"</string>
     <string name="waex_ui_manage_automation" formatted="false">"स्वचालन प्रबंधित करें"</string>
     <string name="waex_ui_manage_connected_devices" formatted="false">"कनेक्टेड डिवाइस प्रबंधित करें"</string>
-    <string name="waex_ui_manage_license_via_telegram_waenhancer" formatted="false">"Telegram @waenhancerx_bot के माध्यम से लाइसेंस प्रबंधित करें"</string>
+    <string name="waex_ui_manage_license_via_telegram_waenhancer" formatted="false">"Telegram @Yamikaze_bot के माध्यम से लाइसेंस प्रबंधित करें"</string>
     <string name="waex_ui_manage_privacy_settings" formatted="false">"गोपनीयता सेटिंग्स प्रबंधित करें"</string>
     <string name="waex_ui_managed_keybox_ready" formatted="false">"प्रबंधित कीबॉक्स तैयार"</string>
     <string name="waex_ui_managed_keybox_unavailable" formatted="false">"प्रबंधित कीबॉक्स अनुपलब्ध है"</string>
@@ -543,7 +543,7 @@
     <string name="waex_ui_open_locked_chats_uppercase" formatted="false">"बंद चैट खोलें"</string>
     <string name="waex_ui_open_locked_chats_label" formatted="false">"लॉक की गई चैट खोलें"</string>
     <string name="waex_ui_open_to_hire" formatted="false">"किराये पर लेने के लिए खुला"</string>
-    <string name="waex_ui_open_waex_settings" formatted="false">"WAEX सेटिंग्स खोलें"</string>
+    <string name="waex_ui_open_waex_settings" formatted="false">"Yamikaze सेटिंग्स खोलें"</string>
     <string name="waex_ui_open_your_github_profile" formatted="false">"अपना GitHub प्रोफ़ाइल खोलें"</string>
     <string name="waex_ui_optional_permissions" formatted="false">"वैकल्पिक अनुमतियाँ"</string>
     <string name="waex_ui_opus_opus" formatted="false">"ओपस (.opus)"</string>
@@ -555,7 +555,7 @@
     <string name="waex_ui_pending" formatted="false">"लंबित"</string>
     <string name="waex_ui_per_contact_privacy" formatted="false">"प्रति-संपर्क गोपनीयता"</string>
     <string name="waex_ui_per_contact_privacy_is_currently_disab" formatted="false">"प्रति-संपर्क गोपनीयता वर्तमान में कॉन्फ़िगरेशन में अक्षम है।"</string>
-    <string name="waex_ui_periodically_check_the_waenhancerx_rel" formatted="false">"समय-समय पर WaEnhancerX रिलीज़ सेवा की जाँच करें"</string>
+    <string name="waex_ui_periodically_check_the_waenhancerx_rel" formatted="false">"समय-समय पर Yamikaze रिलीज़ सेवा की जाँच करें"</string>
     <string name="waex_ui_permissive" formatted="false">"अनुज्ञेय"</string>
     <string name="waex_ui_photos_media_storage" formatted="false">"तस्वीरें और मीडिया भंडारण"</string>
     <string name="waex_ui_pill_design" formatted="false">"गोली डिज़ाइन"</string>
@@ -563,7 +563,7 @@
     <string name="waex_ui_plan" formatted="false">"योजना"</string>
     <string name="waex_ui_play" formatted="false">"खेलो"</string>
     <string name="waex_ui_playback_error_1_s">"प्लेबैक त्रुटि: %1$s"</string>
-    <string name="waex_ui_please_allow_waenhancer_x_to_install_a" formatted="false">"कृपया WaEnhancer X को ऐप्स इंस्टॉल करने की अनुमति दें"</string>
+    <string name="waex_ui_please_allow_waenhancer_x_to_install_a" formatted="false">"कृपया Yamikaze को ऐप्स इंस्टॉल करने की अनुमति दें"</string>
     <string name="waex_ui_please_enter_your_license_key" formatted="false">"कृपया अपनी लाइसेंस कुंजी दर्ज करें."</string>
     <string name="waex_ui_please_wait_until_the_status_finishes" formatted="false">"कृपया स्थिति डाउनलोड होने तक प्रतीक्षा करें, फिर पुनः प्रयास करें"</string>
     <string name="waex_ui_popular_reactions" formatted="false">"लोकप्रिय प्रतिक्रियाएँ"</string>
@@ -585,7 +585,7 @@
     <string name="waex_ui_pro_yearly" formatted="false">"प्रो वार्षिक"</string>
     <string name="waex_ui_profile_photo_download" formatted="false">"प्रोफ़ाइल फ़ोटो डाउनलोड करें"</string>
     <string name="waex_ui_profile_photo_is_not_ready_yet" formatted="false">"प्रोफ़ाइल फ़ोटो अभी तैयार नहीं है"</string>
-    <string name="waex_ui_profile_photo_saved_to_pictures_waex_p" formatted="false">"प्रोफ़ाइल फ़ोटो को Pictures/WAEX/प्रोफ़ाइल फ़ोटो में सहेजा गया"</string>
+    <string name="waex_ui_profile_photo_saved_to_pictures_waex_p" formatted="false">"प्रोफ़ाइल फ़ोटो को Pictures/Yamikaze/प्रोफ़ाइल फ़ोटो में सहेजा गया"</string>
     <string name="waex_ui_purchase_license_key" formatted="false">"लाइसेंस कुंजी खरीदें"</string>
     <string name="waex_ui_ready" formatted="false">"तैयार"</string>
     <string name="waex_ui_real_time_preview_of_how_whatsapp_bott" formatted="false">"WhatsApp निचला नेविगेशन पिल कैसा दिखता है इसका वास्तविक समय पूर्वावलोकन"</string>
@@ -638,13 +638,13 @@
     <string name="waex_ui_root_allowed" formatted="false">"रूट की अनुमति है"</string>
     <string name="waex_ui_root_direct" formatted="false">"जड़/प्रत्यक्ष"</string>
     <string name="waex_ui_root_installation_failed_1_s">"रूट स्थापना विफल: %1$s"</string>
-    <string name="waex_ui_root_lets_waenhancerx_verify_the_modul" formatted="false">"रूट WAEnhancerX को मॉड्यूल स्कोप और समर्थित रनटाइम वातावरण को सत्यापित करने देता है। गैर-रूट इंजेक्शन विधियाँ जैसे एलस्पैच और शिज़ुकु-आधारित विकल्प समर्थित नहीं हैं।"</string>
+    <string name="waex_ui_root_lets_waenhancerx_verify_the_modul" formatted="false">"रूट Yamikaze को मॉड्यूल स्कोप और समर्थित रनटाइम वातावरण को सत्यापित करने देता है। गैर-रूट इंजेक्शन विधियाँ जैसे एलस्पैच और शिज़ुकु-आधारित विकल्प समर्थित नहीं हैं।"</string>
     <string name="waex_ui_rsa_attestation_chain" formatted="false">"RSA सत्यापन श्रृंखला"</string>
     <string name="waex_ui_ec_only_keybox" formatted="false">"EC-केवल कीबॉक्स"</string>
     <string name="waex_ui_rsa_not_applicable" formatted="false">"RSA लागू नहीं"</string>
     <string name="waex_ui_rule_scope" formatted="false">"नियम का दायरा"</string>
     <string name="waex_ui_rules_apply_at_all_times" formatted="false">"नियम हर समय लागू होते हैं"</string>
-    <string name="waex_ui_run_an_eligible_update_check_when_waen" formatted="false">"WaEnhancerX खुलने पर योग्य अद्यतन जांच चलाएँ"</string>
+    <string name="waex_ui_run_an_eligible_update_check_when_waen" formatted="false">"Yamikaze खुलने पर योग्य अद्यतन जांच चलाएँ"</string>
     <string name="waex_ui_runtime_api_captured" formatted="false">"रनटाइम API कैप्चर किया गया"</string>
     <string name="waex_ui_saturation" formatted="false">"संतृप्ति"</string>
     <string name="waex_ui_save_33_with_full_pro_access_for_365_d" formatted="false">"365 दिनों के लिए पूर्ण प्रो एक्सेस के साथ 33% बचाएं"</string>
@@ -681,7 +681,7 @@
     <string name="waex_ui_share_selected" formatted="false">"शेयर चयनित"</string>
     <string name="waex_ui_shield_heart" formatted="false">"ढाल दिल"</string>
     <string name="waex_ui_show_hook_injection_toast" formatted="false">"हुक इंजेक्शन टोस्ट दिखाएँ"</string>
-    <string name="waex_ui_show_in_3_dots_waex_menu" formatted="false">"3-बिंदु / WAEX मेनू में दिखाएं"</string>
+    <string name="waex_ui_show_in_3_dots_waex_menu" formatted="false">"3-बिंदु / Yamikaze मेनू में दिखाएं"</string>
     <string name="waex_ui_show_it_again_on_the_next_check" formatted="false">"अगले चेक पर इसे फिर से दिखाएँ"</string>
     <string name="waex_ui_show_restart_sheet_after_changes" formatted="false">"परिवर्तन के बाद पुनः आरंभ शीट दिखाएँ"</string>
     <string name="waex_ui_show_the_injecting_hooks_notification" formatted="false">"WhatsApp खुलने पर इंजेक्शन हुक अधिसूचना दिखाएं"</string>
@@ -694,12 +694,12 @@
     <string name="waex_ui_spoofer_runtime" formatted="false">"स्पूफ़र रनटाइम"</string>
     <string name="waex_ui_stable" formatted="false">"स्थिर"</string>
     <string name="waex_ui_standard_mic" formatted="false">"मानक माइक"</string>
-    <string name="waex_ui_star_waenhancerx_on_github_and_your_pr" formatted="false">"GitHub पर WaEnhancerX को स्टार करें और आपकी प्रोफ़ाइल इस समर्थकों की सूची में शामिल हो सकती है। यह मुफ़्त है, इसमें केवल एक क्षण लगता है, और अधिक लोगों को प्रोजेक्ट खोजने में मदद करता है। नए सितारों को सामने आने में थोड़ा समय लग सकता है।"</string>
+    <string name="waex_ui_star_waenhancerx_on_github_and_your_pr" formatted="false">"GitHub पर Yamikaze को स्टार करें और आपकी प्रोफ़ाइल इस समर्थकों की सूची में शामिल हो सकती है। यह मुफ़्त है, इसमें केवल एक क्षण लगता है, और अधिक लोगों को प्रोजेक्ट खोजने में मदद करता है। नए सितारों को सामने आने में थोड़ा समय लग सकता है।"</string>
     <string name="waex_ui_start_hour" formatted="false">"प्रारंभ घंटा"</string>
     <string name="waex_ui_status" formatted="false">"स्थिति"</string>
     <string name="waex_ui_status_download" formatted="false">"स्थिति डाउनलोड करें"</string>
     <string name="waex_ui_status_forward" formatted="false">"स्थिति आगे"</string>
-    <string name="waex_ui_status_saved_to_gallery_waex" formatted="false">"स्थिति गैलरी में सहेजी गई (WAEX)"</string>
+    <string name="waex_ui_status_saved_to_gallery_waex" formatted="false">"स्थिति गैलरी में सहेजी गई (Yamikaze)"</string>
     <string name="waex_ui_status_splitter" formatted="false">"स्थिति विभाजक"</string>
     <string name="waex_ui_status_text" formatted="false">"स्थिति पाठ"</string>
     <string name="waex_ui_stickers" formatted="false">"स्टिकर"</string>
@@ -727,7 +727,7 @@
     <string name="waex_ui_test" formatted="false">"परीक्षण"</string>
     <string name="waex_ui_text_deleted" formatted="false">"पाठ \"हटाया गया\""</string>
     <string name="waex_ui_text_size" formatted="false">"पाठ का आकार"</string>
-    <string name="waex_ui_thank_you_for_being_a_pro_subscriber_a" formatted="false">"प्रो ग्राहक और WaEnhancerX स्टारगेज़र बनने के लिए धन्यवाद!"</string>
+    <string name="waex_ui_thank_you_for_being_a_pro_subscriber_a" formatted="false">"प्रो ग्राहक और Yamikaze स्टारगेज़र बनने के लिए धन्यवाद!"</string>
     <string name="waex_ui_the_full_quality_image_could_not_be_de" formatted="false">"पूर्ण-गुणवत्ता वाली छवि को डिकोड नहीं किया जा सका"</string>
     <string name="waex_ui_theme_custom_styles" formatted="false">"थीम और कस्टम शैलियाँ"</string>
     <string name="waex_ui_this_behavior_requires_pro_license" formatted="false">"इस व्यवहार के लिए प्रो लाइसेंस की आवश्यकता है."</string>
@@ -736,7 +736,7 @@
     <string name="waex_ui_this_is_a_local_configuration_audit_no" formatted="false">"यह एक स्थानीय कॉन्फ़िगरेशन ऑडिट है, लाइव Google Play इंटीग्रिटी निर्णय नहीं।"</string>
     <string name="waex_ui_this_message_was_sent_via_a_linked_dev" formatted="false">"यह संदेश एक लिंक्ड डिवाइस (डेस्कटॉप/फ़ोन) के माध्यम से भेजा गया था"</string>
     <string name="waex_ui_this_will_disconnect_1_s_from_your_lic">"यह आपकी लाइसेंस कुंजी से '%1$s' को डिस्कनेक्ट कर देगा और एक डिवाइस स्लॉट खाली कर देगा।"</string>
-    <string name="waex_ui_this_will_unlink_this_device_remove_th" formatted="false">"यह इस डिवाइस को अनलिंक कर देगा, सहेजे गए लाइसेंस को हटा देगा, और WAEX को फ्री टियर पर वापस कर देगा।"</string>
+    <string name="waex_ui_this_will_unlink_this_device_remove_th" formatted="false">"यह इस डिवाइस को अनलिंक कर देगा, सहेजे गए लाइसेंस को हटा देगा, और Yamikaze को फ्री टियर पर वापस कर देगा।"</string>
     <string name="waex_ui_today_1_40_pm" formatted="false">"आज, दोपहर 1:40 बजे"</string>
     <string name="waex_ui_today_2_15_pm" formatted="false">"आज, दोपहर 2:15 बजे"</string>
     <string name="waex_ui_today_9_00_am" formatted="false">"आज, प्रातः 9:00 बजे"</string>
@@ -814,16 +814,16 @@
     <string name="waex_ui_voice_note_ai_rules" formatted="false">"वॉयस नोट एआई नियम"</string>
     <string name="waex_ui_voice_transcription" formatted="false">"आवाज प्रतिलेखन"</string>
     <string name="waex_ui_wa_enhancer_settings" formatted="false">"WA एन्हांसर सेटिंग्स"</string>
-    <string name="waex_ui_waenhancer_x_could_not_finish_loading" formatted="false">"WaEnhancer X अपने हुक लोड करना समाप्त नहीं कर सका।"</string>
-    <string name="waex_ui_waenhancer_x_injection_error" formatted="false">"WaEnhancer X इंजेक्शन त्रुटि"</string>
-    <string name="waex_ui_waenhancer_x_injection_failed" formatted="false">"WaEnhancer X इंजेक्शन विफल रहा"</string>
-    <string name="waex_ui_waenhancerx_settings_placement" formatted="false">"WAENHANCERX सेटिंग्स प्लेसमेंट"</string>
-    <string name="waex_ui_waenhancerx_supports_rooted_devices_wi" formatted="false">"WaEnhancerX केवल स्वीकृत Xposed फ्रेमवर्क के साथ रूट किए गए डिवाइस का समर्थन करता है। रूट एक्सेस उपलब्ध होने तक ऐप जारी नहीं रह सकता।"</string>
-    <string name="waex_ui_waex_1_s_is_available">"WAEX %1$s उपलब्ध है"</string>
-    <string name="waex_ui_waex_compatibility_notice" formatted="false">"WAEX संगतता सूचना"</string>
-    <string name="waex_ui_waex_features_are_temporarily_paused_f" formatted="false">"ऐप की अस्थिरता को रोकने के लिए सुरक्षा के लिए WAEX सुविधाओं को अस्थायी रूप से रोक दिया गया है।"</string>
-    <string name="waex_ui_waex_hooks_injected" formatted="false">"WAEX हुक डाले गए"</string>
-    <string name="waex_ui_waex_managed_keybox" formatted="false">"WAEX प्रबंधित कीबॉक्स"</string>
+    <string name="waex_ui_waenhancer_x_could_not_finish_loading" formatted="false">"Yamikaze अपने हुक लोड करना समाप्त नहीं कर सका।"</string>
+    <string name="waex_ui_waenhancer_x_injection_error" formatted="false">"Yamikaze इंजेक्शन त्रुटि"</string>
+    <string name="waex_ui_waenhancer_x_injection_failed" formatted="false">"Yamikaze इंजेक्शन विफल रहा"</string>
+    <string name="waex_ui_waenhancerx_settings_placement" formatted="false">"Yamikaze सेटिंग्स प्लेसमेंट"</string>
+    <string name="waex_ui_waenhancerx_supports_rooted_devices_wi" formatted="false">"Yamikaze केवल स्वीकृत Xposed फ्रेमवर्क के साथ रूट किए गए डिवाइस का समर्थन करता है। रूट एक्सेस उपलब्ध होने तक ऐप जारी नहीं रह सकता।"</string>
+    <string name="waex_ui_waex_1_s_is_available">"Yamikaze %1$s उपलब्ध है"</string>
+    <string name="waex_ui_waex_compatibility_notice" formatted="false">"Yamikaze संगतता सूचना"</string>
+    <string name="waex_ui_waex_features_are_temporarily_paused_f" formatted="false">"ऐप की अस्थिरता को रोकने के लिए सुरक्षा के लिए Yamikaze सुविधाओं को अस्थायी रूप से रोक दिया गया है।"</string>
+    <string name="waex_ui_waex_hooks_injected" formatted="false">"Yamikaze हुक डाले गए"</string>
+    <string name="waex_ui_waex_managed_keybox" formatted="false">"Yamikaze प्रबंधित कीबॉक्स"</string>
     <string name="waex_ui_wait_until_a_newer_release_is_availabl" formatted="false">"नई रिलीज़ उपलब्ध होने तक प्रतीक्षा करें"</string>
     <string name="waex_ui_want_to_see_yourself_here" formatted="false">"क्या आप स्वयं को यहाँ देखना चाहते हैं?"</string>
     <string name="waex_ui_we_couldn_t_load_the_supporters_right" formatted="false">"हम अभी समर्थकों को लोड नहीं कर सके."</string>
@@ -844,7 +844,7 @@
     <string name="waex_ui_year" formatted="false">"/ वर्ष"</string>
     <string name="waex_ui_yes" formatted="false">"हाँ"</string>
     <string name="waex_ui_you" formatted="false">"आप:"</string>
-    <string name="waex_ui_you_can_manage_supported_versions_in_w" formatted="false">"आप WAEX सेटिंग्स में समर्थित संस्करण प्रबंधित कर सकते हैं।"</string>
+    <string name="waex_ui_you_can_manage_supported_versions_in_w" formatted="false">"आप Yamikaze सेटिंग्स में समर्थित संस्करण प्रबंधित कर सकते हैं।"</string>
     <string name="waex_ui_you_can_unlink_inactive_devices_here_t" formatted="false">"नए इंस्टॉलेशन के लिए स्लॉट खाली करने के लिए आप यहां निष्क्रिय डिवाइस को अनलिंक कर सकते हैं। आपके वर्तमान डिवाइस को अनलिंक करने से इस फ़ोन पर प्रो निष्क्रिय हो जाएगा।"</string>
     <string name="waex_ui_your_license_period_has_ended_pro_feat" formatted="false">"आपकी लाइसेंस अवधि समाप्त हो गई है. प्रो सुविधाएँ वर्तमान में लॉक हैं।"</string>
     <string name="waex_ui_your_previous_license_has_expired_ente" formatted="false">"आपका पिछला लाइसेंस समाप्त हो गया है. नवीनीकरण करने के लिए एक नई कुंजी दर्ज करें।"</string>
@@ -928,7 +928,7 @@
     <string name="waex_ui_mute_all_incoming_notifications" formatted="false">"आने वाली सभी सूचनाएं म्यूट करें"</string>
     <string name="waex_ui_hide_online_status_typing_read_receipt" formatted="false">"ऑनलाइन स्थिति छुपाएं, टाइपिंग करें और रसीदें पढ़ें"</string>
     <string name="waex_ui_force_close_and_relaunch_whatsapp" formatted="false">"बलपूर्वक बंद करें और पुनः लॉन्च करें WhatsApp"</string>
-    <string name="waex_ui_open_waex_settings_and_preferences" formatted="false">"WAEX सेटिंग्स और प्राथमिकताएँ खोलें"</string>
+    <string name="waex_ui_open_waex_settings_and_preferences" formatted="false">"Yamikaze सेटिंग्स और प्राथमिकताएँ खोलें"</string>
     <string name="waex_ui_deleted" formatted="false">"हटा दिया गया"</string>
     <string name="waex_ui_contact" formatted="false">"संपर्क करें:"</string>
     <string name="waex_ui_number" formatted="false">"संख्या:"</string>
@@ -953,9 +953,9 @@
     <string name="waex_ui_could_not_reopen_whatsapp" formatted="false">"WhatsApp को दोबारा नहीं खोला जा सका"</string>
     <string name="waex_ui_unable_to_restart_whatsapp" formatted="false">"WhatsApp को पुनः आरंभ करने में असमर्थ"</string>
     <string name="waex_ui_restart_operation_unavailable" formatted="false">"पुनः प्रारंभ कार्रवाई अनुपलब्ध"</string>
-    <string name="waex_ui_restarting_whatsapp_and_waex" formatted="false">"WhatsApp और WAEX को पुनः प्रारंभ किया जा रहा है..."</string>
+    <string name="waex_ui_restarting_whatsapp_and_waex" formatted="false">"WhatsApp और Yamikaze को पुनः प्रारंभ किया जा रहा है..."</string>
     <string name="waex_ui_unable_to_restart_apps" formatted="false">"ऐप्स पुनः प्रारंभ करने में असमर्थ"</string>
-    <string name="waex_ui_unable_to_relaunch_waex" formatted="false">"WAEX को पुनः लॉन्च करने में असमर्थ"</string>
+    <string name="waex_ui_unable_to_relaunch_waex" formatted="false">"Yamikaze को पुनः लॉन्च करने में असमर्थ"</string>
     <string name="waex_ui_a_contact" formatted="false">"एक संपर्क"</string>
     <string name="waex_ui_no_internet" formatted="false">"कोई इंटरनेट नहीं"</string>
     <string name="waex_ui_ended" formatted="false">"समाप्त"</string>
@@ -967,10 +967,10 @@
     <string name="waex_ui_channel_recommendations_filter" formatted="false">"चैनल अनुशंसाएँ फ़िल्टर"</string>
     <string name="waex_ui_anti_edit" formatted="false">"विरोधी संपादन"</string>
     <string name="waex_ui_media_status" formatted="false">"मीडिया स्थिति"</string>
-    <string name="waex_ui_media_saved_v30" formatted="false">"मीडिया सहेजा गया (WAEX)"</string>
+    <string name="waex_ui_media_saved_v30" formatted="false">"मीडिया सहेजा गया (Yamikaze)"</string>
     <string name="waex_ui_media_save_failed_v30" formatted="false">"इस मीडिया फ़ाइल को सहेजने में असमर्थ"</string>
     <string name="waex_ui_media_export_in_progress_v36" formatted="false">"एक मीडिया निर्यात पहले से ही प्रगति पर है"</string>
-    <string name="waex_ui_audio_saved_v36" formatted="false">"ऑडियो सहेजा गया (WAEX)"</string>
+    <string name="waex_ui_audio_saved_v36" formatted="false">"ऑडियो सहेजा गया (Yamikaze)"</string>
     <string name="waex_ui_audio_save_failed_v36" formatted="false">"इस ऑडियो फ़ाइल को सहेजने में असमर्थ"</string>
     <string name="waex_ui_call_audio_v36" formatted="false">"कॉल ऑडियो"</string>
     <string name="waex_ui_call_audio_if_supported_v36" formatted="false">"यदि समर्थित है"</string>
@@ -986,11 +986,11 @@
     <string name="waex_l10n_version_check_unavailable">"संस्करण जाँच अनुपलब्ध"</string>
     <string name="waex_l10n_recipient_unconfirmed">"चैट प्राप्तकर्ता को सत्यापित नहीं किया जा सकता"</string>
     <string name="waex_l10n_guard_unsupported">"आपका WhatsApp संस्करण (%1$s) कॉन्फ़िगर किए गए संस्करण नियमों से मेल नहीं खाता है।"</string>
-    <string name="waex_l10n_guard_rules_unavailable">"WAEX इस WhatsApp प्रक्रिया से इसके संस्करण नियमों को नहीं पढ़ सका। जांचें कि WhatsApp WAEX पैकेज और उसके संसाधनों तक पहुंच सकता है।"</string>
-    <string name="waex_l10n_guard_prefs_unavailable">"WAEX संगतता सेटिंग्स नहीं पढ़ सका। प्राथमिकता ब्रिज की जाँच करें और WhatsApp को पुनरारंभ करें।"</string>
-    <string name="waex_l10n_guard_version_unknown">"WAEX स्थापित WhatsApp संस्करण का निर्धारण नहीं कर सका।"</string>
-    <string name="waex_l10n_guard_paused">"WAEX सुविधाएं सुरक्षा के लिए रोक दी गई हैं। यह कार्यात्मक अनुकूलता की पुष्टि नहीं है."</string>
-    <string name="waex_l10n_guard_review">"समस्या की समीक्षा करने के लिए WAEX सेटिंग्स खोलें। किसी एक्सेस त्रुटि को छिपाने के लिए संस्करण बायपास को सक्षम न करें।"</string>
+    <string name="waex_l10n_guard_rules_unavailable">"Yamikaze इस WhatsApp प्रक्रिया से इसके संस्करण नियमों को नहीं पढ़ सका। जांचें कि WhatsApp Yamikaze पैकेज और उसके संसाधनों तक पहुंच सकता है।"</string>
+    <string name="waex_l10n_guard_prefs_unavailable">"Yamikaze संगतता सेटिंग्स नहीं पढ़ सका। प्राथमिकता ब्रिज की जाँच करें और WhatsApp को पुनरारंभ करें।"</string>
+    <string name="waex_l10n_guard_version_unknown">"Yamikaze स्थापित WhatsApp संस्करण का निर्धारण नहीं कर सका।"</string>
+    <string name="waex_l10n_guard_paused">"Yamikaze सुविधाएं सुरक्षा के लिए रोक दी गई हैं। यह कार्यात्मक अनुकूलता की पुष्टि नहीं है."</string>
+    <string name="waex_l10n_guard_review">"समस्या की समीक्षा करने के लिए Yamikaze सेटिंग्स खोलें। किसी एक्सेस त्रुटि को छिपाने के लिए संस्करण बायपास को सक्षम न करें।"</string>
     <string name="waex_l10n_last_report">"अंतिम रिपोर्ट (वर्तमान नहीं): %1$s"</string>
     <string name="waex_l10n_detail_active">"इंजेक्ट और सक्रिय (%1$d/%2$d हुक सक्रिय)"</string>
     <string name="waex_l10n_detail_init">"इंजेक्ट किया गया • आरंभीकरण: %1$s"</string>
@@ -1081,7 +1081,7 @@
     <string name="waex_ui_uses_the_openai_audio_transcriptions_r" formatted="false">"OpenAI /ऑडियो/ट्रांसक्रिप्शन अनुरोध प्रारूप का उपयोग करता है।"</string>
     <string name="waex_ui_voice_note_is_too_long_to_transcribe" formatted="false">"वॉइस नोट को ट्रांसक्राइब करने के लिए बहुत लंबा है।"</string>
     <string name="waex_ui_voice_note_transcript" formatted="false">"ध्वनि नोट प्रतिलेख"</string>
-    <string name="waex_ui_waex_voice_transcripts" formatted="false">"WAEX आवाज प्रतिलेख"</string>
+    <string name="waex_ui_waex_voice_transcripts" formatted="false">"Yamikaze आवाज प्रतिलेख"</string>
     <string name="waex_ui_whatsapp_needs_microphone_access_to_di" formatted="false">"WhatsApp को निर्देश देने के लिए माइक्रोफ़ोन पहुंच की आवश्यकता है।"</string>
     <string name="waex_ui_balanced_speed_and_accuracy" formatted="false">"संतुलित गति और सटीकता"</string>
     <string name="waex_ui_cancel" formatted="false">"रद्द करें"</string>

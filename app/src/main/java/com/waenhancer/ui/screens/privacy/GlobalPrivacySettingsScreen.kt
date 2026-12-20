@@ -1,11 +1,24 @@
-package com.waenhancer.ui.screens.privacy
+ package com.waenhancer.ui.screens.privacy
 
+import com.waenhancer.ui.components.YamikazeActionRow
+import com.waenhancer.ui.components.YamikazeBentoTile
+import com.waenhancer.ui.components.YamikazeCategoryJumpRow
+import com.waenhancer.ui.components.YamikazeInlineChoiceGroup
+import com.waenhancer.ui.components.YamikazeMotion
+import com.waenhancer.ui.components.YamikazeQuickFilterBar
+import com.waenhancer.ui.components.YamikazeSegmentedCardRow
+import com.waenhancer.ui.components.YamikazeSegmentedTabs
+import com.waenhancer.ui.components.YamikazeSurfaceCard
+import com.waenhancer.ui.components.neumorphicInset
+import com.waenhancer.ui.components.neumorphicRaised
+import com.waenhancer.ui.components.yamikazePressable
+import kotlinx.coroutines.launch
+import androidx.compose.runtime.rememberCoroutineScope
 import com.waenhancer.utils.UiText
 import com.waenhancer.utils.EmojiInputPolicy
 
 import android.graphics.Color as AndroidColor
 import android.widget.Toast
-import com.waenhancer.ui.components.WaexProChip
 
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -90,8 +103,6 @@ import androidx.compose.ui.res.stringResource
 import com.waenhancer.app.R
 import com.waenhancer.ui.components.WaexColorPickerDialog
 import com.waenhancer.ui.components.WaexEmojiPickerDialog
-import com.waenhancer.ui.navigation.LocalIsPro
-import com.waenhancer.ui.navigation.LocalOnActivatePro
 import com.waenhancer.ui.navigation.LocalWaexPreferenceManager
 import com.waenhancer.ui.navigation.Screen
 import com.waenhancer.ui.screens.privacy.DeletedIndicatorPreferencePolicy
@@ -112,7 +123,9 @@ fun GlobalPrivacySettingsScreen(
     val context = LocalContext.current
     val density = LocalDensity.current
 
-    var selectedTab by remember { mutableStateOf("privacy") } // "privacy" | "conversation"
+    var selectedTab by remember { mutableStateOf("privacy") }
+    var activeJumpId by remember { mutableStateOf<String?>(null) }
+    val coroutineScope = rememberCoroutineScope()
 
     val navController = LocalWaexNavController.current
     val listState = rememberLazyListState()
@@ -192,9 +205,8 @@ fun GlobalPrivacySettingsScreen(
             "bypass_screenshot_restriction",
             "anti_revoke", "show_as_deleted", "preserve_own_revoke", "antirevokestatus", "antidisappearing", "toastdeleted", "toast_viewed_message",
             "locked_chats_enhancer", "typearchive", "dnd_mode", "hide_chats", "locked_chats_message_notifications", "custom_privacy",
-            "message_bomber", "anti_edit_messages", "message_device_source", "revokeallmessages", "hide_forwarded_tag", "removeforwardlimit",
+            "anti_edit_messages", "message_device_source", "revokeallmessages", "hide_forwarded_tag", "removeforwardlimit",
             "sticker_confirm_alert", "remove_sticker_white_outline", "removeseemore", "stamp_copied_message", "doubletap2like",
-            "disable_defemojis", "custom_emojis", "custom_emoji_enabled",
             "jump_to_first_message", "unlimited_pinned_chats", "broadcast_tag", "direct_chat_dialer", "inline_translation", "copy_status_text",
             "call_type_controller", "custom_filter_groups", "group_admin_tools", "status_text_composer",
             "show_dndmode", "restartbutton", "open_wae"
@@ -315,10 +327,6 @@ fun GlobalPrivacySettingsScreen(
             }
             return@update
         }
-        if (key == "disable_defemojis" || key == "custom_emojis" || key == "custom_emoji_enabled") {
-            navController.navigateTo(Screen.CustomEmojis)
-            return@update
-        }
         if (key == "seentick") {
             val nextPlacement = ManualSeenTickPreferencePolicy.valueAfterExplicitToggle(value, seenTickPlacement)
             saveSeenTickPlacement(nextPlacement)
@@ -346,6 +354,7 @@ fun GlobalPrivacySettingsScreen(
     }
 
     var showColorPickerDialog by remember { mutableStateOf(false) }
+    var filterQuery by remember { mutableStateOf("") }
     var deletedMessageColor by remember(preferenceManager, targetEpoch) {
         // The persisted preference has schema type INT; older releases wrote hex text.
         mutableStateOf(
@@ -358,89 +367,52 @@ fun GlobalPrivacySettingsScreen(
     LazyColumn(
         state = listState,
         modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(top = 16.dp, bottom = 100.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp)
+        contentPadding = PaddingValues(top = 16.dp, bottom = 112.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        // Tab switcher header
         item(key = "tab_switcher") {
-            Surface(
-                shape = radius.mdShape,
-                color = colors.surfaceDim,
-                border = BorderStroke(1.dp, colors.outlineVariant.copy(alpha = 0.5f)),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = spacing.pageMargin)
-                    .height(48.dp)
+            val activeGroupsForJump = if (selectedTab == "privacy") privacyGroups else conversationGroups
+            Column(
+                modifier = Modifier.padding(horizontal = spacing.pageMargin),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
-                BoxWithConstraints(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(4.dp)
-                ) {
-                    val totalWidth = maxWidth
-                    val tabWidth = totalWidth / 2
-
-                    val activeIndex = if (selectedTab == "privacy") 0 else 1
-                    val targetOffset = tabWidth * activeIndex
-                    val animatedOffset by animateDpAsState(
-                        targetValue = targetOffset,
-                        animationSpec = spring(
-                            dampingRatio = Spring.DampingRatioLowBouncy,
-                            stiffness = Spring.StiffnessLow
-                        ),
-                        label = "sub_tab_offset"
-                    )
-
-                    // Sliding highlight box
-                    Box(
-                        modifier = Modifier
-                            .offset(x = animatedOffset)
-                            .width(tabWidth)
-                            .fillMaxHeight()
-                            .clip(radius.defaultShape)
-                            .background(colors.surface)
-                            .border(1.dp, colors.outlineVariant, radius.defaultShape)
-                    )
-
-                    Row(
-                        modifier = Modifier.fillMaxSize(),
-                        horizontalArrangement = Arrangement.SpaceAround
-                    ) {
-                        val tabPrivacyLabel = stringResource(R.string.tab_privacy)
-                        val tabConversationLabel = stringResource(R.string.tab_conversation)
-                        listOf("privacy" to tabPrivacyLabel, "conversation" to tabConversationLabel).forEach { (tabId, label) ->
-                            val isSelected = selectedTab == tabId
-                            val textColor by animateColorAsState(
-                                targetValue = if (isSelected) colors.primary else colors.onSurfaceVariant,
-                                animationSpec = tween(150),
-                                label = "sub_tab_text_color"
-                            )
-
-                            Box(
-                                modifier = Modifier
-                                    .fillMaxHeight()
-                                    .weight(1f)
-                                    .clickable(
-                                        interactionSource = remember { MutableInteractionSource() },
-                                        indication = null
-                                    ) { selectedTab = tabId },
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Text(
-                                    text = label,
-                                    style = typography.bodyMd,
-                                    fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-                                    color = textColor
-                                )
+                YamikazeSegmentedTabs(
+                    options = listOf(
+                        "privacy" to stringResource(R.string.tab_privacy),
+                        "conversation" to stringResource(R.string.tab_conversation)
+                    ),
+                    selectedId = selectedTab,
+                    onSelect = {
+                        selectedTab = it
+                        activeJumpId = null
+                    }
+                )
+                YamikazeQuickFilterBar(
+                    query = filterQuery,
+                    onQueryChange = { filterQuery = it },
+                    placeholder = "Filter controls..."
+                )
+                if (filterQuery.isBlank() && activeGroupsForJump.size > 1) {
+                    YamikazeCategoryJumpRow(
+                        categories = activeGroupsForJump.map {
+                            it.title to LocalizationHelper.getLocalizedSectionTitle(context, it.title)
+                        },
+                        activeId = activeJumpId,
+                        onSelect = { groupId ->
+                            activeJumpId = groupId
+                            expandedSections[groupId] = true
+                            val idx = activeGroupsForJump.indexOfFirst { it.title == groupId }
+                            if (idx >= 0) {
+                                val targetIndex = if (selectedTab == "privacy") 3 + (idx * 2) else 1 + (idx * 2)
+                                coroutineScope.launch { listState.animateScrollToItem(targetIndex) }
                             }
                         }
-                    }
+                    )
                 }
             }
         }
 
-        // Hubs & Advanced Modules (only on Privacy tab)
-        if (selectedTab == "privacy") {
+        if (selectedTab == "privacy" && filterQuery.isBlank()) {
             val isHubsExpanded = expandedSections["hubs"] ?: true
             stickyHeader(key = "header_hubs") {
                 WaexCategoryHeader(
@@ -456,144 +428,69 @@ fun GlobalPrivacySettingsScreen(
             item(key = "card_hubs") {
                 AnimatedVisibility(
                     visible = isHubsExpanded,
-                    enter = expandVertically(tween(250)) + fadeIn(tween(250)),
-                    exit = shrinkVertically(tween(250)) + fadeOut(tween(200))
+                    enter = expandVertically(YamikazeMotion.defaultSpatial()) + fadeIn(YamikazeMotion.fastEffects()),
+                    exit = shrinkVertically(YamikazeMotion.defaultSpatial()) + fadeOut(YamikazeMotion.fastEffects())
                 ) {
-                    Surface(
-                        shape = radius.cardShape,
-                        color = colors.surfaceDim,
-                        border = BorderStroke(1.dp, colors.outlineVariant.copy(alpha = 0.5f)),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = spacing.pageMargin)
+                    Column(
+                        modifier = Modifier.padding(horizontal = spacing.pageMargin),
+                        verticalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
-                        Column(modifier = Modifier.fillMaxWidth()) {
-                            // 1. Per Contact Rules Tile
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .clickable { navController.navigateTo(Screen.PerContactPrivacyList) }
-                                    .padding(horizontal = 18.dp, vertical = 14.dp),
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                            Column(
-                                    modifier = Modifier.weight(1f),
-                                    verticalArrangement = Arrangement.spacedBy(2.dp)
-                                ) {
-                                    Text(
-                                        text = stringResource(R.string.hub_per_contact_rules_title),
-                                        style = typography.bodyLg,
-                                        fontWeight = FontWeight.SemiBold,
-                                        color = colors.onSurface
-                                    )
-                                    Text(
-                                        text = stringResource(R.string.hub_per_contact_rules_desc),
-                                        style = typography.bodyMd,
-                                        color = colors.onSurfaceVariant,
-                                        fontSize = 12.sp
-                                    )
-                                }
-                                Icon(
-                                    imageVector = WaexIcons.ChevronRight,
-                                    contentDescription = null,
-                                    tint = colors.onSurfaceVariant,
-                                    modifier = Modifier.size(16.dp)
-                                )
-                            }
-
-                            HorizontalDivider(
-                                color = colors.outlineVariant.copy(alpha = 0.35f),
-                                thickness = 0.8.dp,
-                                modifier = Modifier.padding(horizontal = 18.dp)
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(10.dp)
+                        ) {
+                            YamikazeBentoTile(
+                                title = stringResource(R.string.hub_per_contact_rules_title),
+                                subtitle = stringResource(R.string.hub_per_contact_rules_desc),
+                                icon = WaexIcons.Contacts,
+                                accented = true,
+                                onClick = { navController.navigateTo(Screen.PerContactPrivacyList) },
+                                modifier = Modifier.weight(1f)
                             )
-
-                            // 2. Deleted Messages Vault Tile
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .clickable { navController.navigateTo(Screen.DeletedMessages) }
-                                    .padding(horizontal = 18.dp, vertical = 14.dp),
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Column(
-                                    modifier = Modifier.weight(1f),
-                                    verticalArrangement = Arrangement.spacedBy(2.dp)
-                                ) {
-                                    Text(
-                                        text = stringResource(R.string.hub_delete_for_me_title),
-                                        style = typography.bodyLg,
-                                        fontWeight = FontWeight.SemiBold,
-                                        color = colors.onSurface
-                                    )
-                                    Text(
-                                        text = stringResource(R.string.hub_delete_for_me_desc),
-                                        style = typography.bodyMd,
-                                        color = colors.onSurfaceVariant,
-                                        fontSize = 12.sp
-                                    )
-                                }
-                                Icon(
-                                    imageVector = WaexIcons.ChevronRight,
-                                    contentDescription = null,
-                                    tint = colors.onSurfaceVariant,
-                                    modifier = Modifier.size(16.dp)
-                                )
-                            }
-
-                            HorizontalDivider(
-                                color = colors.outlineVariant.copy(alpha = 0.35f),
-                                thickness = 0.8.dp,
-                                modifier = Modifier.padding(horizontal = 18.dp)
+                            YamikazeBentoTile(
+                                title = stringResource(R.string.hub_delete_for_me_title),
+                                subtitle = stringResource(R.string.hub_delete_for_me_desc),
+                                icon = WaexIcons.Delete,
+                                darkSpotlight = true,
+                                onClick = { navController.navigateTo(Screen.DeletedMessages) },
+                                modifier = Modifier.weight(1f)
                             )
-
-                            // 3. Calls & Recording Hub Tile
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .clickable { navController.navigateTo(Screen.CallRecordingSettings) }
-                                    .padding(horizontal = 18.dp, vertical = 14.dp),
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Column(
-                                    modifier = Modifier.weight(1f),
-                                    verticalArrangement = Arrangement.spacedBy(2.dp)
-                                ) {
-                                    Text(
-                                        text = stringResource(R.string.hub_calls_recording_title),
-                                        style = typography.bodyLg,
-                                        fontWeight = FontWeight.SemiBold,
-                                        color = colors.onSurface
-                                    )
-                                    Text(
-                                        text = stringResource(R.string.hub_calls_recording_desc),
-                                        style = typography.bodyMd,
-                                        color = colors.onSurfaceVariant,
-                                        fontSize = 12.sp
-                                    )
-                                }
-                                Icon(
-                                    imageVector = WaexIcons.ChevronRight,
-                                    contentDescription = null,
-                                    tint = colors.onSurfaceVariant,
-                                    modifier = Modifier.size(16.dp)
-                                )
-                            }
+                        }
+                        YamikazeSurfaceCard {
+                            YamikazeActionRow(
+                                icon = WaexIcons.Mic,
+                                title = stringResource(R.string.hub_calls_recording_title),
+                                subtitle = stringResource(R.string.hub_calls_recording_desc),
+                                showDivider = false,
+                                onClick = { navController.navigateTo(Screen.CallRecordingSettings) }
+                            )
                         }
                     }
                 }
             }
         }
 
-
-        // Setting Groups
+        val normalizedQuery = filterQuery.trim()
         val activeGroups = if (selectedTab == "privacy") privacyGroups else conversationGroups
         activeGroups.forEach { group ->
-            val isExpanded = expandedSections[group.title] ?: true
+            val filteredItems = if (normalizedQuery.isEmpty()) {
+                group.items
+            } else {
+                group.items.filter { item ->
+                    LocalizationHelper.getTitle(context, item).contains(normalizedQuery, ignoreCase = true) ||
+                        LocalizationHelper.getDesc(context, item).contains(normalizedQuery, ignoreCase = true)
+                }
+            }
+            if (filteredItems.isEmpty()) return@forEach
+            val isExpanded = if (normalizedQuery.isNotEmpty()) true else (expandedSections[group.title] ?: true)
+            val activeCount = filteredItems.count { settingsState[it.key] == true }
             stickyHeader(key = "header_${group.title}") {
                 WaexCategoryHeader(
                     title = LocalizationHelper.getLocalizedSectionTitle(context, group.title),
                     icon = getPrivacyGroupIcon(group.title),
                     isExpanded = isExpanded,
+                    activeCount = activeCount,
+                    totalCount = filteredItems.size,
                     onToggleExpand = {
                         expandedSections[group.title] = !isExpanded
                     }
@@ -601,20 +498,18 @@ fun GlobalPrivacySettingsScreen(
             }
 
             item(key = "card_${group.title}") {
-                if (isExpanded) {
-                    Surface(
-                    shape = radius.cardShape,
-                    color = colors.surfaceDim,
-                    border = BorderStroke(1.dp, colors.outlineVariant.copy(alpha = 0.5f)),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = spacing.pageMargin)
+                AnimatedVisibility(
+                    visible = isExpanded,
+                    enter = expandVertically(YamikazeMotion.defaultSpatial()) + fadeIn(YamikazeMotion.fastEffects()),
+                    exit = shrinkVertically(YamikazeMotion.defaultSpatial()) + fadeOut(YamikazeMotion.fastEffects())
                 ) {
-                    val isPro = LocalIsPro.current
-                    val onActivatePro = LocalOnActivatePro.current
-
-                    Column {
-                        group.items.forEachIndexed { index, item ->
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = spacing.pageMargin),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        filteredItems.forEachIndexed { index, item ->
                             val isBlueTickDependent = (
                                     item.key == "blueonreply" ||
                                     item.key == "seentick" ||
@@ -623,11 +518,9 @@ fun GlobalPrivacySettingsScreen(
                                     item.key == "seen_trace"
                                 )
                             val isHideReadEnabled = settingsState["hide_read_receipts"] ?: false
-                            val isCustomEmojiKey = item.key == "custom_emojis" || item.key == "custom_emoji_enabled" || item.key == "disable_defemojis"
                             val isDependencyDisabled = isBlueTickDependent && !isHideReadEnabled
 
-                            val isLocked = item.isPro && !isPro
-                            val isItemDisabled = isLocked || isDependencyDisabled
+                            val isItemDisabled = isDependencyDisabled
                             val isHighlighted = navController.highlightTargetKey == item.key
                             val bringIntoViewRequester = remember { BringIntoViewRequester() }
                             if (isHighlighted) {
@@ -639,21 +532,22 @@ fun GlobalPrivacySettingsScreen(
                             val highlightBgColor = if (isHighlighted) colors.primary.copy(alpha = 0.15f) else Color.Transparent
                             val locTitle = remember(item.key) { LocalizationHelper.getTitle(context, item) }
                             val locDesc = remember(item.key) { LocalizationHelper.getDesc(context, item) }
+                            YamikazeSegmentedCardRow(
+                                index = index,
+                                count = filteredItems.size,
+                                isActive = settingsState[item.key] == true,
+                                onClick = if (!isDependencyDisabled) {
+                                    {
+                                        val currentVal = settingsState[item.key] ?: false
+                                        updatePreference(item.key, !currentVal)
+                                    }
+                                } else null
+                            ) {
                             Box(
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .bringIntoViewRequester(bringIntoViewRequester)
                                     .background(highlightBgColor)
-                                    .clickable {
-                                        if (isLocked) {
-                                            onActivatePro()
-                                        } else if (isCustomEmojiKey) {
-                                            navController.navigateTo(Screen.CustomEmojis)
-                                        } else if (!isDependencyDisabled) {
-                                            val currentVal = settingsState[item.key] ?: false
-                                            updatePreference(item.key, !currentVal)
-                                        }
-                                    }
                             ) {
                                 Row(
                                     modifier = Modifier
@@ -672,13 +566,8 @@ fun GlobalPrivacySettingsScreen(
                                             fontWeight = FontWeight.Medium,
                                             color = colors.onSurface
                                         )
-                                        val reqPro = stringResource(R.string.requires_pro_label)
-                                        val descText = when {
-                                            isLocked -> "$locDesc • $reqPro"
-                                            else -> locDesc
-                                        }
                                         Text(
-                                            text = descText,
+                                            text = locDesc,
                                             style = typography.bodyMd,
                                             color = colors.onSurfaceVariant,
                                             fontSize = 12.sp
@@ -699,34 +588,20 @@ fun GlobalPrivacySettingsScreen(
                                             )
                                         }
                                     }
-                                    if (isCustomEmojiKey) {
-                                        Icon(
-                                            imageVector = WaexIcons.ChevronRight,
-                                            contentDescription = null,
-                                            tint = colors.onSurfaceVariant,
-                                            modifier = Modifier.size(20.dp)
-                                        )
-                                    } else {
-                                        StitchSwitch(
-                                            checked = if (isItemDisabled && isLocked) false else (settingsState[item.key] ?: false),
-                                            onCheckedChange = if (isItemDisabled) null else { isChecked -> updatePreference(item.key, isChecked) },
-                                            enabled = !isItemDisabled
-                                        )
-                                    }
-                                }
-                                if (item.isPro) {
-                                    WaexProChip(
-                                        isUnlocked = isPro,
-                                        modifier = Modifier.align(Alignment.TopEnd)
+                                    StitchSwitch(
+                                        checked = settingsState[item.key] ?: false,
+                                        onCheckedChange = if (isItemDisabled) null else { isChecked -> updatePreference(item.key, isChecked) },
+                                        enabled = !isItemDisabled
                                     )
                                 }
                             }
 
                             if (item.key == "stealth_status_view" && settingsState["stealth_status_view"] == true) {
-                                Surface(
-                                    shape = RoundedCornerShape(12.dp),
-                                    color = colors.surfaceDim.copy(alpha = 0.6f),
-                                    modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 12.dp)
+                                Box(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(start = 16.dp, end = 16.dp, bottom = 12.dp)
+                                        .neumorphicInset(cornerRadius = 14.dp, depth = 3.5.dp)
                                 ) {
                                     Column(
                                         modifier = Modifier.fillMaxWidth().padding(12.dp),
@@ -751,32 +626,35 @@ fun GlobalPrivacySettingsScreen(
                             }
 
                             if (item.key == "stealth_status_view" && settingsState["stealth_status_view"] == true && manualStatusSeen) {
-                                Surface(shape = RoundedCornerShape(12.dp), color = colors.surfaceDim.copy(alpha = 0.6f),
-                                    modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 12.dp)) {
+                                Box(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(start = 16.dp, end = 16.dp, bottom = 12.dp)
+                                        .neumorphicInset(cornerRadius = 14.dp, depth = 3.5.dp)
+                                ) {
                                     Column(modifier = Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                         Text(UiText.get(R.string.manual_status_seen_placement_title, "SHOW ACTION AS"), style = typography.labelSm, fontWeight = FontWeight.Bold, color = colors.primary)
-                                        Row(modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(colors.surface).padding(4.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                                            listOf("menu" to UiText.get(R.string.manual_status_seen_menu, "Menu option"), "icon" to UiText.get(R.string.manual_status_seen_icon, "Status icon")).forEach { (value, label) ->
-                                                val selected = manualStatusSeenPlacement == value
-                                                Box(modifier = Modifier.weight(1f).clip(RoundedCornerShape(8.dp)).background(if (selected) colors.primary else Color.Transparent).clickable {
-                                                    manualStatusSeenPlacement = value
-                                                    preferenceManager.putString("manual_status_seen_placement", value)
-                                                }.padding(vertical = 8.dp), contentAlignment = Alignment.Center) {
-                                                    Text(label, style = typography.labelSm, fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal, color = if (selected) Color.White else colors.onSurfaceVariant)
-                                                }
+                                        YamikazeInlineChoiceGroup(
+                                            options = listOf(
+                                                "menu" to UiText.get(R.string.manual_status_seen_menu, "Menu option"),
+                                                "icon" to UiText.get(R.string.manual_status_seen_icon, "Status icon")
+                                            ),
+                                            selectedId = manualStatusSeenPlacement,
+                                            onSelect = { value ->
+                                                manualStatusSeenPlacement = value
+                                                preferenceManager.putString("manual_status_seen_placement", value)
                                             }
-                                        }
+                                        )
                                     }
                                 }
                             }
 
                             if (item.key == "seentick" && settingsState["seentick"] == true) {
-                                Surface(
-                                    shape = RoundedCornerShape(12.dp),
-                                    color = colors.surfaceDim.copy(alpha = 0.6f),
+                                Box(
                                     modifier = Modifier
                                         .fillMaxWidth()
                                         .padding(start = 16.dp, end = 16.dp, bottom = 12.dp)
+                                        .neumorphicInset(cornerRadius = 14.dp, depth = 3.5.dp)
                                 ) {
                                     Column(
                                         modifier = Modifier.fillMaxWidth().padding(12.dp),
@@ -788,47 +666,24 @@ fun GlobalPrivacySettingsScreen(
                                             fontWeight = FontWeight.Bold,
                                             color = colors.primary
                                         )
-                                        Row(
-                                            modifier = Modifier
-                                                .fillMaxWidth()
-                                                .clip(RoundedCornerShape(10.dp))
-                                                .background(colors.surface)
-                                                .padding(4.dp),
-                                            horizontalArrangement = Arrangement.spacedBy(4.dp)
-                                        ) {
-                                            listOf("1" to UiText.get(R.string.waex_ui_top_icon, "Top icon"), "2" to UiText.get(R.string.waex_ui_menu_option, "Menu option")).forEach { (value, label) ->
-                                                val selected = seenTickPlacement == value
-                                                Box(
-                                                    modifier = Modifier
-                                                        .weight(1f)
-                                                        .clip(RoundedCornerShape(8.dp))
-                                                        .background(if (selected) colors.primary else Color.Transparent)
-                                                        .clickable {
-                                                            saveSeenTickPlacement(value)
-                                                        }
-                                                        .padding(vertical = 8.dp),
-                                                    contentAlignment = Alignment.Center
-                                                ) {
-                                                    Text(
-                                                        text = label,
-                                                        style = typography.labelSm,
-                                                        fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
-                                                        color = if (selected) Color.White else colors.onSurfaceVariant
-                                                    )
-                                                }
-                                            }
-                                        }
+                                        YamikazeInlineChoiceGroup(
+                                            options = listOf(
+                                                "1" to UiText.get(R.string.waex_ui_top_icon, "Top icon"),
+                                                "2" to UiText.get(R.string.waex_ui_menu_option, "Menu option")
+                                            ),
+                                            selectedId = seenTickPlacement,
+                                            onSelect = { value -> saveSeenTickPlacement(value) }
+                                        )
                                     }
                                 }
                             }
 
                             if (item.key == "typearchive" && settingsState["typearchive"] == true) {
-                                Surface(
-                                    shape = RoundedCornerShape(12.dp),
-                                    color = colors.surfaceDim.copy(alpha = 0.6f),
+                                Box(
                                     modifier = Modifier
                                         .fillMaxWidth()
                                         .padding(start = 16.dp, end = 16.dp, bottom = 12.dp)
+                                        .neumorphicInset(cornerRadius = 14.dp, depth = 3.5.dp)
                                 ) {
                                     Column(
                                         modifier = Modifier.fillMaxWidth().padding(12.dp),
@@ -846,7 +701,7 @@ fun GlobalPrivacySettingsScreen(
                                             verticalAlignment = Alignment.CenterVertically
                                         ) {
                                             Text(
-                                                text = UiText.get(R.string.waex_ui_show_in_3_dots_waex_menu, "Show in 3-dots / WAEX menu"),
+                                                text = UiText.get(R.string.waex_ui_show_in_3_dots_waex_menu, "Show in 3-dots / Yamikaze menu"),
                                                 style = typography.bodySm,
                                                 color = colors.onSurface,
                                                 modifier = Modifier.weight(1f).padding(end = 8.dp)
@@ -914,12 +769,11 @@ fun GlobalPrivacySettingsScreen(
                             }
 
                             if (item.key == "hide_chats" && settingsState["hide_chats"] == true) {
-                                Surface(
-                                    shape = RoundedCornerShape(12.dp),
-                                    color = colors.surfaceDim.copy(alpha = 0.6f),
+                                Box(
                                     modifier = Modifier
                                         .fillMaxWidth()
                                         .padding(start = 16.dp, end = 16.dp, bottom = 12.dp)
+                                        .neumorphicInset(cornerRadius = 14.dp, depth = 3.5.dp)
                                 ) {
                                     Column(
                                         modifier = Modifier.fillMaxWidth().padding(12.dp),
@@ -932,7 +786,7 @@ fun GlobalPrivacySettingsScreen(
                                             color = colors.primary
                                         )
                                         listOf(
-                                            Triple(UiText.get(R.string.waex_ui_show_in_3_dots_waex_menu, "Show in 3-dots / WAEX menu"), lockedOpenViaMenu) { checked: Boolean ->
+                                            Triple(UiText.get(R.string.waex_ui_show_in_3_dots_waex_menu, "Show in 3-dots / Yamikaze menu"), lockedOpenViaMenu) { checked: Boolean ->
                                                 lockedOpenViaMenu = checked
                                                 preferenceManager.putBoolean("locked_open_via_menu", checked)
                                                 if (checked) {
@@ -978,7 +832,6 @@ fun GlobalPrivacySettingsScreen(
                                 }
                             }
 
-                            // If anti_revoke or antirevokestatus is enabled, show indicator choice chips and color sub-preferences
                             if ((item.key == "anti_revoke" && (settingsState["anti_revoke"] == true)) ||
                                 (item.key == "antirevokestatus" && (settingsState["antirevokestatus"] == true) && (settingsState["anti_revoke"] != true))) {
                                 val currentIndicator = preferenceManager
@@ -986,12 +839,11 @@ fun GlobalPrivacySettingsScreen(
                                 val isShowAsDeleted = preferenceManager.getBoolean("show_as_deleted", false)
                                 val isColorEnabled = preferenceManager.getBoolean("anti_revoke_color_enabled", true)
 
-                                Surface(
-                                    shape = RoundedCornerShape(12.dp),
-                                    color = colors.surfaceDim.copy(alpha = 0.6f),
+                                Box(
                                     modifier = Modifier
                                         .fillMaxWidth()
                                         .padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 12.dp)
+                                        .neumorphicInset(cornerRadius = 14.dp, depth = 3.5.dp)
                                 ) {
                                     Column(
                                         modifier = Modifier
@@ -999,7 +851,6 @@ fun GlobalPrivacySettingsScreen(
                                             .padding(12.dp),
                                         verticalArrangement = Arrangement.spacedBy(14.dp)
                                     ) {
-                                        // Section 1: Show as Deleted Message Switch
                                         Row(
                                             modifier = Modifier.fillMaxWidth(),
                                             horizontalArrangement = Arrangement.SpaceBetween,
@@ -1013,7 +864,7 @@ fun GlobalPrivacySettingsScreen(
                                                     fontWeight = FontWeight.Medium
                                                 )
                                                 Text(
-                                                text = "Coming soon — native deleted-message layout is temporarily disabled",
+                                                    text = "Coming soon — native deleted-message layout is temporarily disabled",
                                                     style = typography.labelSm,
                                                     color = colors.onSurfaceVariant
                                                 )
@@ -1031,7 +882,6 @@ fun GlobalPrivacySettingsScreen(
                                                 thickness = 0.5.dp
                                             )
 
-                                            // Section 2: Indicator Style with Segmented Control
                                             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                                                 Text(
                                                     text = UiText.get(R.string.waex_ui_indicator_style, "INDICATOR STYLE"),
@@ -1039,40 +889,17 @@ fun GlobalPrivacySettingsScreen(
                                                     fontWeight = FontWeight.Bold,
                                                     color = colors.primary
                                                 )
-                                                Row(
-                                                    modifier = Modifier
-                                                        .fillMaxWidth()
-                                                        .clip(RoundedCornerShape(10.dp))
-                                                        .background(colors.surface)
-                                                        .padding(4.dp),
-                                                    horizontalArrangement = Arrangement.spacedBy(6.dp)
-                                                ) {
-                                                    listOf(
-                                                        "2" to UiText.get(R.string.waex_ui_deleted_icon, "Deleted Icon 🚫"),
+                                                YamikazeInlineChoiceGroup(
+                                                    options = listOf(
+                                                        "2" to "Blocked Icon",
                                                         "1" to UiText.get(R.string.waex_ui_text_deleted, "Text \"Deleted\"")
-                                                    ).forEach { (valKey, title) ->
-                                                        val isSelected = currentIndicator == valKey
-                                                        Box(
-                                                            modifier = Modifier
-                                                                .weight(1f)
-                                                                .clip(RoundedCornerShape(8.dp))
-                                                                .background(if (isSelected) colors.primary else Color.Transparent)
-                                                                .clickable {
-                                                                    preferenceManager.putInt("anti_revoke_indicator", valKey.toInt())
-                                                                    settingsState["anti_revoke_indicator_dummy"] = !(settingsState["anti_revoke_indicator_dummy"] ?: false)
-                                                                }
-                                                                .padding(vertical = 8.dp),
-                                                            contentAlignment = Alignment.Center
-                                                        ) {
-                                                            Text(
-                                                                text = title,
-                                                                style = typography.labelSm,
-                                                                color = if (isSelected) colors.onPrimary else colors.onSurfaceVariant,
-                                                                fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium
-                                                            )
-                                                        }
+                                                    ),
+                                                    selectedId = currentIndicator,
+                                                    onSelect = { valKey ->
+                                                        preferenceManager.putInt("anti_revoke_indicator", valKey.toInt())
+                                                        settingsState["anti_revoke_indicator_dummy"] = !(settingsState["anti_revoke_indicator_dummy"] ?: false)
                                                     }
-                                                }
+                                                )
                                             }
 
                                             HorizontalDivider(
@@ -1080,7 +907,6 @@ fun GlobalPrivacySettingsScreen(
                                                 thickness = 0.5.dp
                                             )
 
-                                            // Section 3: Color Deleted Messages Switch
                                             Row(
                                                 modifier = Modifier.fillMaxWidth(),
                                                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -1109,7 +935,6 @@ fun GlobalPrivacySettingsScreen(
                                                 )
                                             }
 
-                                            // Section 4: Color Picker Trigger (only when Color Deleted Messages is ON)
                                             if (isColorEnabled) {
                                                 Row(
                                                     modifier = Modifier
@@ -1157,14 +982,12 @@ fun GlobalPrivacySettingsScreen(
                                 }
                             }
 
-                            // Options when WA Enhancer Settings shortcut is enabled
                             if (item.key == "open_wae" && (settingsState["open_wae"] == true)) {
-                                Surface(
-                                    shape = RoundedCornerShape(12.dp),
-                                    color = colors.surfaceDim.copy(alpha = 0.6f),
+                                Box(
                                     modifier = Modifier
                                         .fillMaxWidth()
                                         .padding(start = 16.dp, end = 16.dp, top = 0.dp, bottom = 12.dp)
+                                        .neumorphicInset(cornerRadius = 14.dp, depth = 3.5.dp)
                                 ) {
                                     Column(
                                         modifier = Modifier
@@ -1173,63 +996,38 @@ fun GlobalPrivacySettingsScreen(
                                         verticalArrangement = Arrangement.spacedBy(8.dp)
                                     ) {
                                         Text(
-                                            text = UiText.get(R.string.waex_ui_waenhancerx_settings_placement, "WAENHANCERX SETTINGS PLACEMENT"),
+                                            text = UiText.get(R.string.waex_ui_waenhancerx_settings_placement, "YAMIKAZE SETTINGS PLACEMENT"),
                                             style = typography.labelSm,
                                             fontWeight = FontWeight.Bold,
                                             color = colors.primary
                                         )
                                         Text(
-                                            text = UiText.get(R.string.waex_ui_choose_where_to_show_the_waex_settings, "Choose where to show the WAEX settings entry point"),
+                                            text = UiText.get(R.string.waex_ui_choose_where_to_show_the_waex_settings, "Choose where to show the Yamikaze settings entry point"),
                                             style = typography.bodyMd,
                                             color = colors.onSurfaceVariant,
                                             fontSize = 11.sp
                                         )
-                                        Row(
-                                            modifier = Modifier
-                                                .fillMaxWidth()
-                                                .clip(RoundedCornerShape(10.dp))
-                                                .background(colors.surface)
-                                                .padding(4.dp),
-                                            horizontalArrangement = Arrangement.spacedBy(4.dp)
-                                        ) {
-                                            listOf(
+                                        YamikazeInlineChoiceGroup(
+                                            options = listOf(
                                                 "home_menu" to UiText.get(R.string.waex_ui_home_menu, "Home Menu"),
                                                 "wa_settings" to UiText.get(R.string.waex_ui_whatsapp_settings, "WhatsApp Settings")
-                                            ).forEach { (value, label) ->
-                                                val isSelected = waexSettingsPlacement == value
-                                                Box(
-                                                    modifier = Modifier
-                                                        .weight(1f)
-                                                        .clip(RoundedCornerShape(8.dp))
-                                                        .background(if (isSelected) colors.primary else Color.Transparent)
-                                                        .clickable {
-                                                            waexSettingsPlacement = value
-                                                            preferenceManager.putString("open_waex", value)
-                                                        }
-                                                        .padding(vertical = 8.dp),
-                                                    contentAlignment = Alignment.Center
-                                                ) {
-                                                    Text(
-                                                        text = label,
-                                                        style = typography.labelSm,
-                                                        fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
-                                                        color = if (isSelected) Color.White else colors.onSurfaceVariant
-                                                    )
-                                                }
+                                            ),
+                                            selectedId = waexSettingsPlacement,
+                                            onSelect = { value ->
+                                                waexSettingsPlacement = value
+                                                preferenceManager.putString("open_waex", value)
                                             }
-                                        }
+                                        )
                                     }
                                 }
                             }
 
-                            // Show Menu Display Options for Home Menu Shortcuts
                             if (item.key == "open_wae") {
-                                Surface(
-                                    shape = RoundedCornerShape(12.dp),
-                                    color = colors.surfaceDim.copy(alpha = 0.6f),
+                                Box(
                                     modifier = Modifier
                                         .fillMaxWidth()
-                                        .padding(start = 16.dp, end = 16.dp, top = if (settingsState["open_wae"] == true) 0.dp else 0.dp, bottom = 12.dp)
+                                        .padding(start = 16.dp, end = 16.dp, bottom = 12.dp)
+                                        .neumorphicInset(cornerRadius = 14.dp, depth = 3.5.dp)
                                 ) {
                                     Column(
                                         modifier = Modifier
@@ -1244,63 +1042,38 @@ fun GlobalPrivacySettingsScreen(
                                             color = colors.primary
                                         )
                                         Text(
-                                            text = UiText.get(R.string.waex_ui_how_waex_items_appear_in_whatsapp_s_ho, "How WAEX items appear in WhatsApp's home menu"),
+                                            text = UiText.get(R.string.waex_ui_how_waex_items_appear_in_whatsapp_s_ho, "How Yamikaze items appear in WhatsApp's home menu"),
                                             style = typography.bodyMd,
                                             color = colors.onSurfaceVariant,
                                             fontSize = 11.sp
                                         )
-                                        Row(
-                                            modifier = Modifier
-                                                .fillMaxWidth()
-                                                .clip(RoundedCornerShape(10.dp))
-                                                .background(colors.surface)
-                                                .padding(4.dp),
-                                            horizontalArrangement = Arrangement.spacedBy(4.dp)
-                                        ) {
-                                            listOf(
-                                                "grouped"  to UiText.get(R.string.waex_ui_grouped, "Grouped"),
+                                        YamikazeInlineChoiceGroup(
+                                            options = listOf(
+                                                "grouped" to UiText.get(R.string.waex_ui_grouped, "Grouped"),
                                                 "separate" to UiText.get(R.string.waex_ui_separate, "Separate"),
-                                                "icons"    to UiText.get(R.string.waex_ui_icons, "Icons")
-                                            ).forEach { (value, label) ->
-                                                val isSelected = waexMenuStyle == value
-                                                Box(
-                                                    modifier = Modifier
-                                                        .weight(1f)
-                                                        .clip(RoundedCornerShape(8.dp))
-                                                        .background(if (isSelected) colors.primary else Color.Transparent)
-                                                        .clickable {
-                                                            waexMenuStyle = value
-                                                            preferenceManager.putString("waex_menu_style", value)
-                                                        }
-                                                        .padding(vertical = 8.dp),
-                                                    contentAlignment = Alignment.Center
-                                                ) {
-                                                    Text(
-                                                        text = label,
-                                                        style = typography.labelSm,
-                                                        fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
-                                                        color = if (isSelected) Color.White else colors.onSurfaceVariant
-                                                    )
-                                                }
+                                                "icons" to UiText.get(R.string.waex_ui_icons, "Icons")
+                                            ),
+                                            selectedId = waexMenuStyle,
+                                            onSelect = { value ->
+                                                waexMenuStyle = value
+                                                preferenceManager.putString("waex_menu_style", value)
                                             }
-                                        }
+                                        )
                                     }
                                 }
                             }
 
-                            // Show Custom Reaction Emoji selection when Double Click to React is enabled
                             if (item.key == "doubletap2like" && (settingsState["doubletap2like"] == true)) {
                                 var showEmojiPicker by remember { mutableStateOf(false) }
                                 var currentEmoji by remember {
                                     mutableStateOf(EmojiInputPolicy.singleEmojiOrDefault(preferenceManager.getString("doubletap2like_emoji", "👍")))
                                 }
 
-                                Surface(
-                                    shape = RoundedCornerShape(12.dp),
-                                    color = colors.surfaceDim.copy(alpha = 0.6f),
+                                Box(
                                     modifier = Modifier
                                         .fillMaxWidth()
                                         .padding(start = 16.dp, end = 16.dp, top = 0.dp, bottom = 12.dp)
+                                        .neumorphicInset(cornerRadius = 14.dp, depth = 3.5.dp)
                                 ) {
                                     Row(
                                         modifier = Modifier
@@ -1325,10 +1098,10 @@ fun GlobalPrivacySettingsScreen(
                                             )
                                         }
 
-                                        Surface(
-                                            shape = RoundedCornerShape(10.dp),
-                                            color = colors.surface,
-                                            modifier = Modifier.padding(start = 8.dp)
+                                        Box(
+                                            modifier = Modifier
+                                                .padding(start = 8.dp)
+                                                .neumorphicRaised(cornerRadius = 12.dp, elevation = 3.dp)
                                         ) {
                                             Text(
                                                 text = currentEmoji,
@@ -1351,15 +1124,12 @@ fun GlobalPrivacySettingsScreen(
                                 }
                             }
 
-                            if (index < group.items.lastIndex) {
-                                HorizontalDivider(thickness = 0.8.dp, color = colors.outlineVariant.copy(alpha = 0.4f), modifier = Modifier.padding(horizontal = 16.dp))
                             }
                         }
                     }
                 }
             }
         }
-    }
     }
 
     if (showColorPickerDialog) {
@@ -1368,7 +1138,6 @@ fun GlobalPrivacySettingsScreen(
             onColorSelected = { selectedHex ->
                 val colorInt = DeletedIndicatorPreferencePolicy.toArgbOrNull(selectedHex)
                 if (colorInt != null) {
-                    // Store the schema's INT ARGB form; do not strand hex strings on disk.
                     preferenceManager.putInt("deleted_message_color", colorInt)
                     deletedMessageColor = DeletedIndicatorPreferencePolicy.toColorHex(colorInt)
                     settingsState["anti_revoke_indicator_dummy"] = !(settingsState["anti_revoke_indicator_dummy"] ?: false)

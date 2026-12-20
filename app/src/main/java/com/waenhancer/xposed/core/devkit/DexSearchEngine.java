@@ -1,3 +1,4 @@
+ // Modified for Yamikaze
 package com.waenhancer.xposed.core.devkit;
 
 import android.content.Context;
@@ -41,7 +42,7 @@ public final class DexSearchEngine {
     public static void loadLibrary(@NonNull Context context) {
         try {
             String nativeLibraryDir = context.getPackageManager()
-                    .getApplicationInfo("com.waenhancer", 0).nativeLibraryDir;
+                    .getApplicationInfo("com.yamikaze", 0).nativeLibraryDir;
             File libFile = new File(nativeLibraryDir, "libdexkit.so");
             if (libFile.exists()) {
                 System.load(libFile.getAbsolutePath());

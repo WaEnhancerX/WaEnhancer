@@ -1,3 +1,4 @@
+ // Modified for Yamikaze
 package com.waenhancer.utils
 
 import android.content.Context
@@ -12,7 +13,7 @@ import java.util.LinkedHashSet
  */
 object UniversalVersionValidator {
 
-    private const val MODULE_PACKAGE = "com.waenhancer"
+    private const val MODULE_PACKAGE = "com.yamikaze"
 
     enum class Decision(val allowed: Boolean) {
         BUILTIN_RULE(true), CUSTOM_RULE(true), EXPLICIT_BYPASS(true),

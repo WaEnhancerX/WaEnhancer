@@ -1,3 +1,4 @@
+ // Modified for Yamikaze
 package com.waenhancer.xposed.utils;
 
 import com.waenhancer.app.R;
@@ -37,7 +38,7 @@ public final class AppRestartHelper {
     private static final AtomicBoolean RESTART_PENDING = new AtomicBoolean(false);
     private static final long ROOT_TIMEOUT_MS = 4_000L;
     private static final long BROADCAST_SETTLE_MS = 400L;
-    private static final String RESTART_ACTION = "com.waenhancer.WHATSAPP.RESTART";
+    private static final String RESTART_ACTION = "com.yamikaze.WHATSAPP.RESTART";
 
     private AppRestartHelper() {}
 
@@ -163,7 +164,7 @@ public final class AppRestartHelper {
         if (context == null || !RESTART_PENDING.compareAndSet(false, true)) return;
         final Context appContext = context.getApplicationContext() != null
                 ? context.getApplicationContext() : context;
-        toast(appContext, UiText.get(R.string.waex_ui_restarting_whatsapp_and_waex, "Restarting WhatsApp and WAEX..."));
+        toast(appContext, UiText.get(R.string.waex_ui_restarting_whatsapp_and_waex, "Restarting WhatsApp and Yamikaze..."));
 
         try {
             EXECUTOR.execute(() -> {
@@ -251,7 +252,7 @@ public final class AppRestartHelper {
                     .getLaunchIntentForPackage(context.getPackageName());
             if (launchIntent == null || launchIntent.getComponent() == null) {
                 RESTART_PENDING.set(false);
-                toast(context, UiText.get(R.string.waex_ui_unable_to_relaunch_waex, "Unable to relaunch WAEX"));
+                toast(context, UiText.get(R.string.waex_ui_unable_to_relaunch_waex, "Unable to relaunch Yamikaze"));
                 return;
             }
             Intent restartIntent = Intent.makeRestartActivityTask(launchIntent.getComponent());
@@ -264,7 +265,7 @@ public final class AppRestartHelper {
             AlarmManager alarmManager = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
             if (alarmManager == null) {
                 RESTART_PENDING.set(false);
-                toast(context, UiText.get(R.string.waex_ui_unable_to_relaunch_waex, "Unable to relaunch WAEX"));
+                toast(context, UiText.get(R.string.waex_ui_unable_to_relaunch_waex, "Unable to relaunch Yamikaze"));
                 return;
             }
             alarmManager.set(

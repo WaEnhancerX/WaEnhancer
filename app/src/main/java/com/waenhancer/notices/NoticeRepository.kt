@@ -1,3 +1,4 @@
+ // Modified for Yamikaze
 package com.waenhancer.notices
 
 import android.content.Context
@@ -14,8 +15,7 @@ import java.util.concurrent.TimeUnit
 
 object NoticeRepository {
 
-    private const val DEFAULT_NOTICES_URL = "https://waex.mubashar.dev/notices.json"
-    private const val PREFS_NAME = "wae_notices"
+    private const val PREFS_NAME = "yamikaze_notices"
     private const val KEY_CACHE_JSON = "cache_json"
     private const val KEY_CACHE_ETAG = "cache_etag"
     private const val KEY_CACHE_LAST_MODIFIED = "cache_last_modified"
@@ -99,48 +99,8 @@ object NoticeRepository {
         prefs: SharedPreferences,
         forceFetch: Boolean
     ): NoticePayload? {
-        val lastFetch = prefs.getLong(KEY_CACHE_FETCHED_AT, 0L)
-        val cachedJson = prefs.getString(KEY_CACHE_JSON, null)
-
-        val canUseCacheOnly = !forceFetch && cachedJson != null && (System.currentTimeMillis() - lastFetch) < MIN_FETCH_INTERVAL_MS
-        if (canUseCacheOnly) {
-            return parsePayload(cachedJson)
-        }
-
-        val reqBuilder = Request.Builder()
-            .url(DEFAULT_NOTICES_URL)
-            .header("User-Agent", "WaEnhancerX-App")
-
-        val etag = prefs.getString(KEY_CACHE_ETAG, null)
-        val lastModified = prefs.getString(KEY_CACHE_LAST_MODIFIED, null)
-        if (!etag.isNullOrBlank()) reqBuilder.header("If-None-Match", etag)
-        if (!lastModified.isNullOrBlank()) reqBuilder.header("If-Modified-Since", lastModified)
-
-        return try {
-            httpClient.newCall(reqBuilder.build()).execute().use { response ->
-                if (response.code == 304 && cachedJson != null) {
-                    prefs.edit().putLong(KEY_CACHE_FETCHED_AT, System.currentTimeMillis()).apply()
-                    parsePayload(cachedJson)
-                } else if (response.isSuccessful && response.body != null) {
-                    val bodyStr = response.body!!.string()
-                    val newEtag = response.header("ETag")
-                    val newLastModified = response.header("Last-Modified")
-
-                    prefs.edit()
-                        .putString(KEY_CACHE_JSON, bodyStr)
-                        .putLong(KEY_CACHE_FETCHED_AT, System.currentTimeMillis())
-                        .putString(KEY_CACHE_ETAG, newEtag)
-                        .putString(KEY_CACHE_LAST_MODIFIED, newLastModified)
-                        .apply()
-
-                    parsePayload(bodyStr)
-                } else {
-                    cachedJson?.let { parsePayload(it) }
-                }
-            }
-        } catch (e: Exception) {
-            cachedJson?.let { parsePayload(it) }
-        }
+        // Upstream waex.mubashar.dev remote notice polling is disabled in Yamikaze.
+        return null
     }
 
     private fun parsePayload(json: String?): NoticePayload? {

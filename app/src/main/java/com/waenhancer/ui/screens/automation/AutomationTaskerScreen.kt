@@ -1,10 +1,16 @@
-package com.waenhancer.ui.screens.automation
+ package com.waenhancer.ui.screens.automation
 
+import com.waenhancer.ui.components.YamikazeInlineChoiceGroup
+import com.waenhancer.ui.components.YamikazeMotion
+import com.waenhancer.ui.components.YamikazeSegmentedTabs
+import com.waenhancer.ui.components.YamikazeSurfaceCard
+import com.waenhancer.ui.components.neumorphicInset
+import com.waenhancer.ui.components.neumorphicRaised
+import com.waenhancer.ui.components.yamikazePressable
 import com.waenhancer.utils.UiText
 
 import com.waenhancer.app.R
 import androidx.compose.ui.res.stringResource
-import com.waenhancer.ui.components.WaexProChip
 
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.lazy.LazyColumn
@@ -96,8 +102,6 @@ import com.waenhancer.utils.LocalizationHelper
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.ui.graphics.vector.ImageVector
-import com.waenhancer.ui.navigation.LocalIsPro
-import com.waenhancer.ui.navigation.LocalOnActivatePro
 import com.waenhancer.ui.navigation.LocalWaexPreferenceManager
 import com.waenhancer.ui.navigation.Screen
 
@@ -180,111 +184,47 @@ fun AutomationTaskerScreen(targetEpoch: Int = 0) {
         mutableStateOf(
             preferenceManager.getString("transcription_provider", "Groq")
                 ?.let { if (it.equals("Device", ignoreCase = true)) "Local" else it }
+                ?: "Groq"
         )
-    } // "Local" | "Groq" | "AssemblyAI" | "Custom"
-    var customUrl by remember(targetEpoch) { mutableStateOf(preferenceManager.getString("custom_transcription_url", "")) }
-    var customKey by remember(targetEpoch) { mutableStateOf(preferenceManager.getString("custom_transcription_key", "")) }
-    var customModel by remember(targetEpoch) { mutableStateOf(preferenceManager.getString("custom_transcription_model", "")) }
+    }
+    var customUrl by remember(targetEpoch) { mutableStateOf(preferenceManager.getString("custom_transcription_url", "") ?: "") }
+    var customKey by remember(targetEpoch) { mutableStateOf(preferenceManager.getString("custom_transcription_key", "") ?: "") }
+    var customModel by remember(targetEpoch) { mutableStateOf(preferenceManager.getString("custom_transcription_model", "") ?: "") }
     var autoTranscribe by remember(targetEpoch) { mutableStateOf(preferenceManager.getBoolean("voice_transcription_auto", false)) }
     var transcriptButton by remember(targetEpoch) { mutableStateOf(preferenceManager.getBoolean("voice_note_transcript_button", true)) }
     var dictationButton by remember(targetEpoch) { mutableStateOf(preferenceManager.getBoolean("voice_dictation_button", true)) }
     var showProviderDropdown by remember { mutableStateOf(false) }
-    var assemblyKey by remember(targetEpoch) { mutableStateOf(preferenceManager.getString("assembly_key", "")) }
-    var connectionStatus by remember { mutableStateOf("idle") } // "idle" | "verifying" | "ok" | "fail"
+    var assemblyKey by remember(targetEpoch) { mutableStateOf(preferenceManager.getString("assembly_key", "") ?: "") }
+    var connectionStatus by remember { mutableStateOf("idle") }
     var connectionError by remember { mutableStateOf("") }
     var discoveringModels by remember { mutableStateOf(false) }
     var discoveredModels by remember { mutableStateOf(emptyList<String>()) }
     var showModelDropdown by remember { mutableStateOf(false) }
     var discoveryError by remember { mutableStateOf("") }
-    var groqKey by remember(targetEpoch) { mutableStateOf(preferenceManager.getString("groq_key", "")) }
+    var groqKey by remember(targetEpoch) { mutableStateOf(preferenceManager.getString("groq_key", "") ?: "") }
 
 
     LazyColumn(
         state = listState,
         modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(top = 16.dp, bottom = 100.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp)
+        contentPadding = PaddingValues(top = 16.dp, bottom = 112.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        // Tab Switcher Header
         item(key = "tab_switcher") {
-            Surface(
-                shape = radius.mdShape,
-                color = colors.surfaceDim,
-                border = BorderStroke(1.dp, colors.outlineVariant.copy(alpha = 0.5f)),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = spacing.pageMargin)
-                    .height(48.dp)
-            ) {
-                BoxWithConstraints(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(4.dp)
-                ) {
-                    val totalWidth = maxWidth
-                    val tabWidth = totalWidth / 2
-
-                    val activeIndex = if (selectedTab == "automation") 0 else 1
-                    val targetOffset = tabWidth * activeIndex
-                    val animatedOffset by animateDpAsState(
-                        targetValue = targetOffset,
-                        animationSpec = spring(
-                            dampingRatio = Spring.DampingRatioLowBouncy,
-                            stiffness = Spring.StiffnessLow
-                        ),
-                        label = "sub_tab_offset"
-                    )
-
-                    // Sliding highlight box
-                    Box(
-                        modifier = Modifier
-                            .offset(x = animatedOffset)
-                            .width(tabWidth)
-                            .fillMaxHeight()
-                            .clip(radius.defaultShape)
-                            .background(colors.surface)
-                            .border(1.dp, colors.outlineVariant, radius.defaultShape)
-                    )
-
-                    Row(
-                        modifier = Modifier.fillMaxSize(),
-                        horizontalArrangement = Arrangement.SpaceAround
-                    ) {
-                        listOf("automation" to stringResource(R.string.subtab_automation), "ai" to stringResource(R.string.subtab_audio_ai)).forEach { (tabId, label) ->
-                            val isSelected = selectedTab == tabId
-                            val textColor by animateColorAsState(
-                                targetValue = if (isSelected) colors.primary else colors.onSurfaceVariant,
-                                animationSpec = tween(150),
-                                label = "sub_tab_text_color"
-                            )
-
-                            Box(
-                                modifier = Modifier
-                                    .fillMaxHeight()
-                                    .weight(1f)
-                                    .clickable(
-                                        interactionSource = remember { MutableInteractionSource() },
-                                        indication = null
-                                    ) { selectedTab = tabId },
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Text(
-                                    text = label,
-                                    style = typography.bodyMd,
-                                    fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-                                    color = textColor
-                                )
-                            }
-                        }
-                    }
-                }
-            }
+            YamikazeSegmentedTabs(
+                options = listOf(
+                    "automation" to stringResource(R.string.subtab_automation),
+                    "ai" to stringResource(R.string.subtab_audio_ai)
+                ),
+                selectedId = selectedTab,
+                onSelect = { selectedTab = it },
+                modifier = Modifier.padding(horizontal = spacing.pageMargin)
+            )
         }
 
         if (selectedTab == "automation") {
-            // Automation Cards
             val cards = listOf(
-                AutomationCardData("tasker_integration", WaexIcons.AutoAwesome, taskerIntegrationEnabled, FeatureCatalog.findByKey("tasker_integration")?.isPro ?: false) {
+                AutomationCardData("tasker_integration", WaexIcons.AutoAwesome, taskerIntegrationEnabled, false) {
                     taskerIntegrationEnabled = it
                     preferenceManager.putBoolean("tasker_integration", it)
                 }
@@ -308,10 +248,7 @@ fun AutomationTaskerScreen(targetEpoch: Int = 0) {
                     enter = expandVertically(tween(250)) + fadeIn(tween(250)),
                     exit = shrinkVertically(tween(250)) + fadeOut(tween(200))
                 ) {
-                    val isPro = LocalIsPro.current
-                    val onActivatePro = LocalOnActivatePro.current
                     val card = cards.first()
-                    val isLocked = card.isPro && !isPro
                     val isHighlighted = navController.highlightTargetKey == card.key
                     val bringIntoViewRequester = remember { BringIntoViewRequester() }
                     if (isHighlighted) {
@@ -321,42 +258,38 @@ fun AutomationTaskerScreen(targetEpoch: Int = 0) {
                         }
                     }
                     val highlightBgColor by animateColorAsState(
-                        targetValue = if (isHighlighted) colors.primary.copy(alpha = 0.15f) else colors.surfaceDim,
+                        targetValue = if (isHighlighted) colors.primary.copy(alpha = 0.15f) else colors.surfaceContainerLow,
                         animationSpec = tween(durationMillis = 300),
                         label = "highlight_bg"
                     )
-                    Surface(
-                        shape = radius.cardShape,
-                        color = highlightBgColor,
-                        border = BorderStroke(1.dp, colors.outlineVariant.copy(alpha = 0.5f)),
+                    YamikazeSurfaceCard(
+                        containerColor = highlightBgColor,
                         modifier = Modifier
-                            .fillMaxWidth()
                             .bringIntoViewRequester(bringIntoViewRequester)
                             .padding(horizontal = spacing.pageMargin)
-                            .clickable(enabled = isLocked) {
-                                onActivatePro()
-                            }
                     ) {
                         Box(modifier = Modifier.fillMaxWidth()) {
                             Row(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .padding(16.dp)
-                                    .then(if (isLocked) Modifier.alpha(0.6f) else Modifier),
+                                    .padding(16.dp),
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Box(
                                     modifier = Modifier
-                                        .size(40.dp)
-                                        .clip(radius.defaultShape)
-                                        .background(if (card.enabled && !isLocked) colors.primaryContainer else Color(0xFFF0F0F2)),
+                                        .size(42.dp)
+                                        .neumorphicInset(
+                                            cornerRadius = 13.dp,
+                                            depth = 3.dp,
+                                            containerColor = if (card.enabled) colors.primaryContainer else colors.surfaceContainer
+                                        ),
                                     contentAlignment = Alignment.Center
                                 ) {
                                     Icon(
                                         imageVector = card.icon,
                                         contentDescription = null,
-                                        tint = if (card.enabled && !isLocked) colors.primary else colors.onSurfaceVariant,
-                                        modifier = Modifier.size(18.dp)
+                                        tint = if (card.enabled) colors.primary else colors.onSurfaceVariant,
+                                        modifier = Modifier.size(19.dp)
                                     )
                                 }
                                 Spacer(modifier = Modifier.width(12.dp))
@@ -373,24 +306,17 @@ fun AutomationTaskerScreen(targetEpoch: Int = 0) {
                                         fontWeight = FontWeight.Bold,
                                         color = colors.onSurface
                                     )
-                                    val reqProText = stringResource(R.string.requires_pro_label)
                                     Text(
-                                        text = if (isLocked) "$locDesc • $reqProText" else locDesc,
+                                        text = locDesc,
                                         style = typography.bodyMd,
                                         color = colors.onSurfaceVariant,
                                         fontSize = 12.sp
                                     )
                                 }
                                 StitchSwitch(
-                                    checked = if (isLocked) false else card.enabled,
-                                    onCheckedChange = if (isLocked) null else card.onCheckedChange,
-                                    enabled = !isLocked
-                                )
-                            }
-                            if (card.isPro) {
-                                WaexProChip(
-                                    isUnlocked = isPro,
-                                    modifier = Modifier.align(Alignment.TopEnd)
+                                    checked = card.enabled,
+                                    onCheckedChange = card.onCheckedChange,
+                                    enabled = true
                                 )
                             }
                         }
@@ -414,16 +340,11 @@ fun AutomationTaskerScreen(targetEpoch: Int = 0) {
                 item(key = "card_tasker_tools") {
                     AnimatedVisibility(
                         visible = isTaskerToolsExpanded,
-                        enter = expandVertically(tween(250)) + fadeIn(tween(250)),
-                        exit = shrinkVertically(tween(250)) + fadeOut(tween(200))
+                        enter = expandVertically(YamikazeMotion.defaultSpatial()) + fadeIn(YamikazeMotion.fastEffects()),
+                        exit = shrinkVertically(YamikazeMotion.defaultSpatial()) + fadeOut(YamikazeMotion.fastEffects())
                     ) {
-                        Surface(
-                            shape = radius.cardShape,
-                            color = colors.surfaceDim,
-                            border = BorderStroke(1.dp, colors.outlineVariant.copy(alpha = 0.5f)),
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = spacing.pageMargin)
+                        YamikazeSurfaceCard(
+                            modifier = Modifier.padding(horizontal = spacing.pageMargin)
                         ) {
                             Column(
                                 modifier = Modifier.padding(16.dp),
@@ -490,7 +411,6 @@ fun AutomationTaskerScreen(targetEpoch: Int = 0) {
 
 
         } else {
-            // Audio & AI Tab Content
             val isAiServiceExpanded = expandedSections["ai_service"] ?: true
             stickyHeader(key = "header_ai_service") {
                 WaexCategoryHeader(
@@ -518,18 +438,14 @@ fun AutomationTaskerScreen(targetEpoch: Int = 0) {
                         }
                     }
                     val highlightBgColor by animateColorAsState(
-                        targetValue = if (isHighlighted) colors.primary.copy(alpha = 0.15f) else colors.surfaceDim,
+                        targetValue = if (isHighlighted) colors.primary.copy(alpha = 0.15f) else colors.surfaceContainerLow,
                         animationSpec = tween(durationMillis = 300),
                         label = "highlight_bg"
                     )
 
-                    // Voice Transcription Master Toggle Card
-                    Surface(
-                        shape = radius.cardShape,
-                        color = highlightBgColor,
-                        border = BorderStroke(1.dp, colors.outlineVariant.copy(alpha = 0.5f)),
+                    YamikazeSurfaceCard(
+                        containerColor = highlightBgColor,
                         modifier = Modifier
-                            .fillMaxWidth()
                             .bringIntoViewRequester(bringIntoViewRequester)
                             .padding(horizontal = spacing.pageMargin)
                     ) {
@@ -541,7 +457,7 @@ fun AutomationTaskerScreen(targetEpoch: Int = 0) {
                                 modifier = Modifier
                                     .size(40.dp)
                                     .clip(radius.defaultShape)
-                                    .background(if (voiceTranscriptionEnabled) colors.primaryContainer else Color(0xFFF0F0F2)),
+                                    .background(if (voiceTranscriptionEnabled) colors.primaryContainer else colors.surfaceContainerHigh),
                                 contentAlignment = Alignment.Center
                             ) {
                                 Icon(
@@ -581,7 +497,6 @@ fun AutomationTaskerScreen(targetEpoch: Int = 0) {
                 }
             }
 
-            // AI Setup Parameters
             if (voiceTranscriptionEnabled) {
                 val isAiConfigExpanded = expandedSections["ai_config"] ?: true
                 stickyHeader(key = "header_ai_config") {
@@ -598,16 +513,11 @@ fun AutomationTaskerScreen(targetEpoch: Int = 0) {
                 item(key = "card_ai_config") {
                     AnimatedVisibility(
                         visible = isAiConfigExpanded,
-                        enter = expandVertically(tween(250)) + fadeIn(tween(250)),
-                        exit = shrinkVertically(tween(250)) + fadeOut(tween(200))
+                        enter = expandVertically(YamikazeMotion.defaultSpatial()) + fadeIn(YamikazeMotion.fastEffects()),
+                        exit = shrinkVertically(YamikazeMotion.defaultSpatial()) + fadeOut(YamikazeMotion.fastEffects())
                     ) {
-                        Surface(
-                            shape = radius.cardShape,
-                            color = colors.surfaceDim,
-                            border = BorderStroke(1.dp, colors.outlineVariant.copy(alpha = 0.5f)),
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = spacing.pageMargin)
+                        YamikazeSurfaceCard(
+                            modifier = Modifier.padding(horizontal = spacing.pageMargin)
                         ) {
                         Column(
                             modifier = Modifier.padding(16.dp),
@@ -679,7 +589,7 @@ fun AutomationTaskerScreen(targetEpoch: Int = 0) {
                                         color = colors.onSurface
                                     )
                                     Text(
-                                        text = "Adds a 🎙️ to the message text field. Tap to record speech, tap again to insert it as text.",
+                                        text = "Adds a microphone button to the message text field. Tap to record speech, tap again to insert it as text.",
                                         style = typography.labelSm,
                                         color = colors.onSurfaceVariant
                                     )
@@ -695,7 +605,6 @@ fun AutomationTaskerScreen(targetEpoch: Int = 0) {
                             }
 
 
-                            // Provider Segmented / Pill selection
                             Column(
                                 modifier = Modifier
                                     .fillMaxWidth()
@@ -708,51 +617,22 @@ fun AutomationTaskerScreen(targetEpoch: Int = 0) {
                                     fontWeight = FontWeight.SemiBold,
                                     color = colors.onSurfaceVariant
                                 )
-                                Row(
-                                    modifier = Modifier.fillMaxWidth(),
-                                    horizontalArrangement = Arrangement.spacedBy(6.dp)
-                                ) {
-                                    listOf(
+                                YamikazeInlineChoiceGroup(
+                                    options = listOf(
                                         "Local" to "Device",
                                         "Groq" to "Groq",
                                         "AssemblyAI" to "Assembly",
                                         "Custom" to "Custom"
-                                    ).forEach { (provider, label) ->
-                                        val isSelected = transcriptionProvider == provider
-                                        Surface(
-                                            shape = RoundedCornerShape(10.dp),
-                                            color = if (isSelected) colors.primary else colors.surfaceContainerLow,
-                                            border = androidx.compose.foundation.BorderStroke(
-                                                1.dp,
-                                                if (isSelected) colors.primary else colors.outlineVariant.copy(alpha = 0.5f)
-                                            ),
-                                            modifier = Modifier
-                                                .weight(1f)
-                                                .height(38.dp)
-                                                .clickable {
-                                                    transcriptionProvider = provider
-                                                    preferenceManager.putString("transcription_provider", provider)
-                                                    connectionStatus = "idle"
-                                                }
-                                        ) {
-                                            Box(
-                                                modifier = Modifier.fillMaxSize(),
-                                                contentAlignment = Alignment.Center
-                                            ) {
-                                                Text(
-                                                    text = label,
-                                                    style = typography.labelSm,
-                                                    fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-                                                    color = if (isSelected) colors.onPrimary else colors.onSurface,
-                                                    maxLines = 1
-                                                )
-                                            }
-                                        }
+                                    ),
+                                    selectedId = transcriptionProvider,
+                                    onSelect = { provider ->
+                                        transcriptionProvider = provider
+                                        preferenceManager.putString("transcription_provider", provider)
+                                        connectionStatus = "idle"
                                     }
-                                }
+                                )
                             }
 
-                            // Dynamic API Key entry based on selected provider
                             if (transcriptionProvider == "Groq") {
                                 Column {
                                     Text(
@@ -990,10 +870,8 @@ private fun TranscriptionTextField(
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(44.dp)
-                .clip(radius.mdShape)
-                .background(colors.surface)
-                .border(1.dp, colors.outlineVariant, radius.mdShape)
+                .height(46.dp)
+                .neumorphicInset(cornerRadius = 14.dp, depth = 3.5.dp)
                 .padding(horizontal = 12.dp),
             contentAlignment = Alignment.CenterStart
         ) {

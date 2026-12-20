@@ -1,13 +1,18 @@
-package com.waenhancer.ui.screens.settings
+ package com.waenhancer.ui.screens.settings
 
 import com.waenhancer.theme.ThemeCssValidator
 import com.waenhancer.ui.components.WaexSheetTitle
-
 import com.waenhancer.ui.components.WaexSheetHorizontalMargin
+import com.waenhancer.ui.components.YamikazeCategoryJumpRow
+import com.waenhancer.ui.components.YamikazeMotion
+import com.waenhancer.ui.components.YamikazeQuickFilterBar
+import com.waenhancer.ui.components.YamikazeSegmentedCardRow
+import com.waenhancer.ui.components.YamikazeSegmentedTabs
+import com.waenhancer.ui.components.YamikazeSurfaceCard
+import kotlinx.coroutines.launch
 import com.waenhancer.utils.UiText
 
 import android.widget.Toast
-import com.waenhancer.ui.components.WaexProChip
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.relocation.BringIntoViewRequester
@@ -64,8 +69,6 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.ui.res.stringResource
 import com.waenhancer.app.R
 import com.waenhancer.core.preferences.WaexPreferenceManager
-import com.waenhancer.ui.navigation.LocalIsPro
-import com.waenhancer.ui.navigation.LocalOnActivatePro
 import com.waenhancer.ui.navigation.LocalWaexPreferenceManager
 import com.waenhancer.ui.navigation.Screen
 import java.time.Instant
@@ -81,7 +84,9 @@ fun StylesSettingsScreen(targetEpoch: Int = 0) {
     val typography = WaexTheme.typography
     val radius = WaexTheme.radius
 
-    var selectedTab by remember { mutableStateOf("appearance") } // "appearance" | "layout"
+    var selectedTab by remember { mutableStateOf("appearance") }
+    var activeJumpId by remember { mutableStateOf<String?>(null) }
+    val coroutineScope = rememberCoroutineScope()
     var typedEditorKey by remember { mutableStateOf<String?>(null) }
     var typedValueRevision by remember { mutableIntStateOf(0) }
 
@@ -180,7 +185,7 @@ fun StylesSettingsScreen(targetEpoch: Int = 0) {
         listOf(
             "bubble_colors", "custom_theme", "custom_time_format", "custom_toolbar",
             "custom_view_dpi", "seen_tick_customization", "floating_bottom_bar", "native_floating_navigation",
-            "unlock_premium_customization", "custom_filters", "custom_ab_props",
+            "custom_filters", "custom_ab_props",
             "dotonline", "showonlinetext", "typing_online_toasts",
             "metaai", "channels_enhancements", "chat_filters", "hide_ui_tabs",
             "instagram_status_layout", "native_igstatus", "status_style", "separate_groups_tabs", "quick_home_menu",
@@ -240,100 +245,76 @@ fun StylesSettingsScreen(targetEpoch: Int = 0) {
     }
 
 
-    val isPro = LocalIsPro.current
-    val onActivatePro = LocalOnActivatePro.current
+    var filterQuery by remember { mutableStateOf("") }
 
     LazyColumn(
         state = listState,
         modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(top = 16.dp, bottom = 100.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp)
+        contentPadding = PaddingValues(top = 16.dp, bottom = 112.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        // Tab switcher header
         item(key = "tab_switcher") {
-        Surface(
-            shape = radius.mdShape,
-            color = colors.surfaceDim,
-            border = BorderStroke(1.dp, colors.outlineVariant),
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = spacing.pageMargin)
-                .height(48.dp)
-        ) {
-            BoxWithConstraints(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(4.dp)
+            val activeGroupsForJump = if (selectedTab == "appearance") appearanceGroups else layoutGroups
+            Column(
+                modifier = Modifier.padding(horizontal = spacing.pageMargin),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
-                val totalWidth = maxWidth
-                val tabWidth = totalWidth / 2
-
-                val activeIndex = if (selectedTab == "appearance") 0 else 1
-                val targetOffset = tabWidth * activeIndex
-                val animatedOffset by animateDpAsState(
-                    targetValue = targetOffset,
-                    animationSpec = spring(
-                        dampingRatio = Spring.DampingRatioLowBouncy,
-                        stiffness = Spring.StiffnessLow
+                YamikazeSegmentedTabs(
+                    options = listOf(
+                        "appearance" to UiText.get(R.string.waex_ui_appearance, "Appearance"),
+                        "layout" to UiText.get(R.string.waex_ui_home_feed, "Home & Feed")
                     ),
-                    label = "styles_tab_offset"
-                )
-
-                // Sliding highlight box
-                Box(
-                    modifier = Modifier
-                        .offset(x = animatedOffset)
-                        .width(tabWidth)
-                        .fillMaxHeight()
-                        .clip(radius.defaultShape)
-                        .background(colors.surface)
-                        .border(1.dp, colors.outlineVariant, radius.defaultShape)
-                )
-
-                Row(
-                    modifier = Modifier.fillMaxSize(),
-                    horizontalArrangement = Arrangement.SpaceAround
-                ) {
-                    listOf("appearance" to UiText.get(R.string.waex_ui_appearance, "Appearance"), "layout" to UiText.get(R.string.waex_ui_home_feed, "Home & Feed")).forEach { (tabId, label) ->
-                        val isSelected = selectedTab == tabId
-                        val textColor by animateColorAsState(
-                            targetValue = if (isSelected) colors.primary else colors.onSurfaceVariant,
-                            animationSpec = tween(150),
-                            label = "styles_tab_text_color"
-                        )
-
-                        Box(
-                            modifier = Modifier
-                                .fillMaxHeight()
-                                .weight(1f)
-                                .clickable(
-                                    interactionSource = remember { MutableInteractionSource() },
-                                    indication = null
-                                ) { selectedTab = tabId },
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Text(
-                                text = label,
-                                style = typography.bodyMd,
-                                fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-                                color = textColor
-                            )
-                        }
+                    selectedId = selectedTab,
+                    onSelect = {
+                        selectedTab = it
+                        activeJumpId = null
                     }
+                )
+                YamikazeQuickFilterBar(
+                    query = filterQuery,
+                    onQueryChange = { filterQuery = it },
+                    placeholder = "Filter appearance & layout tweaks..."
+                )
+                if (filterQuery.isBlank() && activeGroupsForJump.size > 1) {
+                    YamikazeCategoryJumpRow(
+                        categories = activeGroupsForJump.map {
+                            it.title to LocalizationHelper.getLocalizedSectionTitle(context, it.title)
+                        },
+                        activeId = activeJumpId,
+                        onSelect = { groupId ->
+                            activeJumpId = groupId
+                            expandedSections[groupId] = true
+                            val idx = activeGroupsForJump.indexOfFirst { it.title == groupId }
+                            if (idx >= 0) {
+                                coroutineScope.launch { listState.animateScrollToItem(1 + (idx * 2)) }
+                            }
+                        }
+                    )
                 }
             }
         }
-        }
 
-        // Render Style Groups
+        val normalizedQuery = filterQuery.trim()
         val activeGroups = if (selectedTab == "appearance") appearanceGroups else layoutGroups
         activeGroups.forEach { group ->
-            val isExpanded = expandedSections[group.title] ?: true
+            val filteredItems = if (normalizedQuery.isEmpty()) {
+                group.items
+            } else {
+                group.items.filter { item ->
+                    LocalizationHelper.getTitle(context, item).contains(normalizedQuery, ignoreCase = true) ||
+                        LocalizationHelper.getDesc(context, item).contains(normalizedQuery, ignoreCase = true)
+                }
+            }
+            if (filteredItems.isEmpty()) return@forEach
+            val isExpanded = if (normalizedQuery.isNotEmpty()) true else (expandedSections[group.title] ?: true)
+            val activeCount = filteredItems.count { settingsState[it.key] == true }
             stickyHeader(key = "header_${group.title}") {
                 WaexCategoryHeader(
                     title = LocalizationHelper.getLocalizedSectionTitle(context, group.title),
                     icon = group.icon,
                     isExpanded = isExpanded,
+                    activeCount = activeCount,
+                    totalCount = filteredItems.size,
                     onToggleExpand = {
                         expandedSections[group.title] = !isExpanded
                     }
@@ -343,20 +324,16 @@ fun StylesSettingsScreen(targetEpoch: Int = 0) {
             item(key = "card_${group.title}") {
                 AnimatedVisibility(
                     visible = isExpanded,
-                    enter = expandVertically(tween(250)) + fadeIn(tween(250)),
-                    exit = shrinkVertically(tween(250)) + fadeOut(tween(200))
+                    enter = expandVertically(YamikazeMotion.defaultSpatial()) + fadeIn(YamikazeMotion.fastEffects()),
+                    exit = shrinkVertically(YamikazeMotion.defaultSpatial()) + fadeOut(YamikazeMotion.fastEffects())
                 ) {
-                    Surface(
-                    shape = radius.cardShape,
-                    color = colors.surfaceDim,
-                    border = BorderStroke(1.dp, colors.outlineVariant.copy(alpha = 0.5f)),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = spacing.pageMargin)
-                ) {
-                    Column {
-                        group.items.forEachIndexed { index, item ->
-                            val isLocked = item.isPro && !isPro
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = spacing.pageMargin),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        filteredItems.forEachIndexed { index, item ->
                             val needsTypedEditor = StyleNonBooleanPreferencePolicy.requiresDedicatedEditor(item.key)
                             val isHighlighted = navController.highlightTargetKey == item.key
                             val bringIntoViewRequester = remember { BringIntoViewRequester() }
@@ -373,29 +350,31 @@ fun StylesSettingsScreen(targetEpoch: Int = 0) {
                             )
                             val locTitle = LocalizationHelper.getTitle(context, item)
                             val locDesc = LocalizationHelper.getDesc(context, item)
+                            YamikazeSegmentedCardRow(
+                                index = index,
+                                count = filteredItems.size,
+                                isActive = settingsState[item.key] == true,
+                                onClick = {
+                                    if (needsTypedEditor) {
+                                        typedEditorKey = item.key
+                                    } else if (item.key == "bubble_colors") {
+                                        navController.navigateTo(Screen.BubbleColors)
+                                    } else {
+                                        val currentVal = settingsState[item.key] ?: false
+                                        updatePreference(item.key, !currentVal)
+                                    }
+                                }
+                            ) {
                             Box(
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .bringIntoViewRequester(bringIntoViewRequester)
                                     .background(highlightBgColor)
-                                    .clickable {
-                                        if (isLocked) {
-                                            onActivatePro()
-                                        } else if (needsTypedEditor) {
-                                            typedEditorKey = item.key
-                                        } else if (item.key == "bubble_colors") {
-                                            navController.navigateTo(Screen.BubbleColors)
-                                        } else {
-                                            val currentVal = settingsState[item.key] ?: false
-                                            updatePreference(item.key, !currentVal)
-                                        }
-                                    }
                             ) {
                                 Row(
                                     modifier = Modifier
                                         .fillMaxWidth()
-                                        .padding(horizontal = 16.dp, vertical = 14.dp)
-                                        .then(if (isLocked) Modifier.alpha(0.6f) else Modifier),
+                                        .padding(horizontal = 16.dp, vertical = 14.dp),
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
                                     Column(
@@ -408,10 +387,9 @@ fun StylesSettingsScreen(targetEpoch: Int = 0) {
                                             fontWeight = FontWeight.Medium,
                                             color = colors.onSurface
                                         )
-                                        val reqPro = stringResource(R.string.requires_pro_label)
                                         Text(
-                                            text = if (needsTypedEditor) "$locDesc • ${typedStyleSummary(item.key, preferenceManager, typedValueRevision, LocalContext.current)}"
-                                                else if (isLocked) "$locDesc • $reqPro" else locDesc,
+                                            text = if (needsTypedEditor) "$locDesc | ${typedStyleSummary(item.key, preferenceManager, typedValueRevision, LocalContext.current)}"
+                                                else locDesc,
                                             style = typography.bodyMd,
                                             color = colors.onSurfaceVariant,
                                             fontSize = 12.sp
@@ -501,18 +479,12 @@ fun StylesSettingsScreen(targetEpoch: Int = 0) {
                                             )
                                         } else {
                                             StitchSwitch(
-                                                checked = if (isLocked) false else (settingsState[item.key] ?: false),
-                                                onCheckedChange = if (isLocked) null else { isChecked -> updatePreference(item.key, isChecked) },
-                                                enabled = !isLocked
+                                                checked = settingsState[item.key] ?: false,
+                                                onCheckedChange = { isChecked -> updatePreference(item.key, isChecked) },
+                                                enabled = true
                                             )
                                         }
                                     }
-                                }
-                                if (item.isPro) {
-                                    WaexProChip(
-                                        isUnlocked = isPro,
-                                        modifier = Modifier.align(Alignment.TopEnd)
-                                    )
                                 }
                             }
                             if (item.key == "metaai" && settingsState[item.key] == true) {
@@ -699,12 +671,9 @@ fun StylesSettingsScreen(targetEpoch: Int = 0) {
                                     )
                                 }
                             }
-                            if (index < group.items.lastIndex) {
-                                HorizontalDivider(thickness = 0.8.dp, color = colors.outlineVariant.copy(alpha = 0.4f), modifier = Modifier.padding(horizontal = 16.dp))
                             }
                         }
                     }
-                }
                 }
             }
         }
@@ -864,7 +833,7 @@ private fun TypedStyleEditorDialog(
             title = UiText.get(R.string.feat_quick_home_menu_title, "Quick Action Home Menu"),
             selectedValue = preferenceManager.getString("waex_menu_style", "grouped") ?: "grouped",
             choices = listOf(
-                "grouped" to UiText.get(R.string.waex_ui_grouped_under_waex, "Grouped under WAEX"),
+                "grouped" to UiText.get(R.string.waex_ui_grouped_under_waex, "Grouped under Yamikaze"),
                 "separate" to UiText.get(R.string.waex_ui_separate_menu_items, "Separate menu items"),
                 "icons" to UiText.get(R.string.waex_ui_toolbar_icons, "Toolbar icons")
             ),

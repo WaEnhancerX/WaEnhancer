@@ -61,6 +61,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.waenhancer.ui.components.StitchSwitch
 import com.waenhancer.ui.components.RequestRuntimePermissionOnUse
 import com.waenhancer.ui.components.WaexTopBar
+import com.waenhancer.ui.components.YamikazeSegmentedTabs
 import com.waenhancer.ui.designsystem.WaexIcons
 import com.waenhancer.ui.designsystem.WaexTheme
 import com.waenhancer.ui.navigation.LocalWaexNavController
@@ -191,37 +192,15 @@ fun DeletedMessagesVaultScreen() {
                 ) {
                     // Filter Selector (Individuals vs Groups)
                     item {
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = spacing.pageMargin, vertical = 12.dp),
-                            horizontalArrangement = Arrangement.spacedBy(12.dp)
-                        ) {
-                            listOf("individuals" to UiText.get(R.string.waex_ui_individuals, "Individuals"), "groups" to UiText.get(R.string.waex_ui_groups, "Groups")).forEach { (tabId, label) ->
-                                val active = selectedTab == tabId
-                                Box(
-                                    modifier = Modifier
-                                        .weight(1f)
-                                        .clip(radius.defaultShape)
-                                        .background(if (active) colors.primary.copy(alpha = 0.12f) else colors.surfaceDim)
-                                        .border(
-                                            1.dp,
-                                            if (active) colors.primary else colors.outlineVariant,
-                                            radius.defaultShape
-                                        )
-                                        .clickable { selectedTab = tabId }
-                                        .padding(vertical = 11.dp),
-                                    contentAlignment = Alignment.Center
-                                ) {
-                                    Text(
-                                        text = label,
-                                        style = typography.bodyMd,
-                                        fontWeight = if (active) FontWeight.Bold else FontWeight.Medium,
-                                        color = if (active) colors.primary else colors.onSurface
-                                    )
-                                }
-                            }
-                        }
+                        YamikazeSegmentedTabs(
+                            options = listOf(
+                                "individuals" to UiText.get(R.string.waex_ui_individuals, "Individuals"),
+                                "groups" to UiText.get(R.string.waex_ui_groups, "Groups")
+                            ),
+                            selectedId = selectedTab,
+                            onSelect = { selectedTab = it },
+                            modifier = Modifier.padding(horizontal = spacing.pageMargin, vertical = 12.dp)
+                        )
                     }
 
                     // Main WhatsApp Chat List Items
@@ -238,7 +217,7 @@ fun DeletedMessagesVaultScreen() {
                                     modifier = Modifier
                                         .size(64.dp)
                                         .clip(CircleShape)
-                                        .background(colors.surfaceDim),
+                                        .background(colors.surfaceContainer),
                                     contentAlignment = Alignment.Center
                                 ) {
                                     Icon(
@@ -383,13 +362,8 @@ private fun WhatsAppChatListItem(
     val typography = WaexTheme.typography
     val lastMsg = chat.lastMessage
 
-    val avatarGradient = Brush.linearGradient(
-        colors = if (chat.isGroup) {
-            listOf(Color(0xFF008069), Color(0xFF21C063))
-        } else {
-            listOf(colors.primary, colors.secondary)
-        }
-    )
+    val avatarBackground = if (chat.isGroup) colors.secondaryContainer else colors.primaryContainer
+    val avatarContent = if (chat.isGroup) colors.onSecondaryContainer else colors.onPrimaryContainer
 
     Column(
         modifier = Modifier
@@ -402,28 +376,27 @@ private fun WhatsAppChatListItem(
                 .padding(horizontal = 16.dp, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            // Circular Avatar (WhatsApp style)
             Box(
                 modifier = Modifier
-                    .size(50.dp)
+                    .size(48.dp)
                     .clip(CircleShape)
-                    .background(avatarGradient),
+                    .background(avatarBackground),
                 contentAlignment = Alignment.Center
             ) {
                 if (chat.isGroup) {
                     Icon(
                         imageVector = WaexIcons.Folder,
                         contentDescription = null,
-                        tint = Color.White,
-                        modifier = Modifier.size(24.dp)
+                        tint = avatarContent,
+                        modifier = Modifier.size(22.dp)
                     )
                 } else {
                     Text(
                         text = chat.name.firstOrNull()?.uppercase() ?: "?",
                         style = typography.headlineMd,
                         fontWeight = FontWeight.Bold,
-                        color = Color.White,
-                        fontSize = 20.sp
+                        color = avatarContent,
+                        fontSize = 18.sp
                     )
                 }
             }

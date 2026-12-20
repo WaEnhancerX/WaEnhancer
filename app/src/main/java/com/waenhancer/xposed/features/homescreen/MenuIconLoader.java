@@ -1,3 +1,4 @@
+ // Modified for Yamikaze
 package com.waenhancer.xposed.features.homescreen;
 
 import android.content.Context;
@@ -13,7 +14,7 @@ import de.robv.android.xposed.XposedBridge;
  */
 public final class MenuIconLoader {
 
-    private static final String MODULE_PACKAGE = "com.waenhancer";
+    private static final String MODULE_PACKAGE = "com.yamikaze";
 
     private MenuIconLoader() {}
 
