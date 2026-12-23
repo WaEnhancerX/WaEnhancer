@@ -603,6 +603,10 @@ class SeenTraceHook(
     }
 
     private fun registerDot(messageId: String, dot: TextView) {
+        if (dotRegistry.size >= 1024) {
+            dotRegistry.entries.removeIf { it.value.get() == null }
+            if (dotRegistry.size >= 1024) dotRegistry.keys.firstOrNull()?.let { dotRegistry.remove(it) }
+        }
         dotRegistry[messageId] = WeakReference(dot)
     }
 

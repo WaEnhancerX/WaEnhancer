@@ -584,4 +584,18 @@
     <string name="report_issues_status_open">Open</string>
     <string name="report_issues_status_closed">Closed</string>
     <string name="report_issues_status_in_progress">In progress</string>
+    <string name="feat_tick_receipt_info_title">Clickable ticks</string>
+    <string name="feat_tick_receipt_info_desc">Tap sent message ticks to see delivery, read and playback times.</string>
+    <string name="feat_download_video_note_title">Save video notes</string>
+    <string name="feat_download_video_note_desc">Hold the action button on a downloaded video note to save it to your gallery.</string>
+    <string name="feat_download_cover_photo_title">Save cover photos</string>
+    <string name="feat_download_cover_photo_desc">Hold the cover in contact info to save the original or the displayed image.</string>
+    <string name="feat_audio_speed_control_title">Voice note speed</string>
+    <string name="feat_audio_speed_control_desc">Hold the playback speed label to choose a custom speed.</string>
+    <string name="feat_transcode_unsupported_aac_title">Fix incompatible video audio</string>
+    <string name="feat_transcode_unsupported_aac_desc">Convert unsupported AAC tracks when uploading videos.</string>
+    <string name="feat_status_expiration_time_title">Status time remaining</string>
+    <string name="feat_status_expiration_time_desc">Show how long each status has left in the viewer.</string>
+    <string name="feat_restore_stickers_title">Restore favorite stickers</string>
+    <string name="feat_restore_stickers_desc">Adds Restore stickers to the WhatsApp Home menu. Preview saved stickers before adding them to Favorites.</string>
 </resources>

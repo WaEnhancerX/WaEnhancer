@@ -65,6 +65,12 @@ import com.waenhancer.xposed.features.media.DownloadViewOnceHook;
 import com.waenhancer.xposed.features.media.MediaPreviewHook;
 import com.waenhancer.xposed.features.media.MediaQualityBypassHook;
 import com.waenhancer.xposed.features.media.ParallelDownloadingHook;
+import com.waenhancer.xposed.features.media.MessageToolsHook;
+import com.waenhancer.xposed.features.media.CoverPhotoHook;
+import com.waenhancer.xposed.features.media.VoiceSpeedHook;
+import com.waenhancer.xposed.features.media.AudioCompatibilityHook;
+import com.waenhancer.xposed.features.media.StatusExpiryHook;
+import com.waenhancer.xposed.features.media.StickerRestoreHook;
 import com.waenhancer.xposed.features.media.ProfilePhotoDownloadHook;
 import com.waenhancer.xposed.features.media.ProximitySensorHook;
 import com.waenhancer.xposed.features.media.StatusDownloadHook;
@@ -481,6 +487,30 @@ public final class FeatureRegistry {
         registerFeature(CallRecordingHook.class, "Media",
                 () -> prefs.getBoolean("call_recording_enabled", false),
                 () -> new CallRecordingHook(context, classLoader, prefs));
+
+        registerFeature(MessageToolsHook.class, "Media",
+                () -> prefs.getBoolean("tick_receipt_info", false) || prefs.getBoolean("download_video_note", false),
+                () -> new MessageToolsHook(context, classLoader, prefs));
+
+        registerFeature(CoverPhotoHook.class, "Media",
+                () -> prefs.getBoolean("download_cover_photo", false),
+                () -> new CoverPhotoHook(context, classLoader, prefs));
+
+        registerFeature(VoiceSpeedHook.class, "Media",
+                () -> prefs.getBoolean("audio_speed_control", false),
+                () -> new VoiceSpeedHook(context, classLoader, prefs));
+
+        registerFeature(AudioCompatibilityHook.class, "Media",
+                () -> prefs.getBoolean("transcode_unsupported_aac", false),
+                () -> new AudioCompatibilityHook(context, classLoader, prefs));
+
+        registerFeature(StatusExpiryHook.class, "Media",
+                () -> prefs.getBoolean("status_expiration_time", false),
+                () -> new StatusExpiryHook(context, classLoader, prefs));
+
+        registerFeature(StickerRestoreHook.class, "Media",
+                () -> prefs.getBoolean("restore_stickers", false),
+                () -> new StickerRestoreHook(context, classLoader, prefs));
 
         registerFeature(ProfilePhotoDownloadHook.class, "Media",
                 () -> prefs.getBoolean("download_profile", false),

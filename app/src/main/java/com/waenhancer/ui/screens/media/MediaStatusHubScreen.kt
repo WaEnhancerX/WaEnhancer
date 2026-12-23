@@ -100,7 +100,8 @@ fun MediaStatusHubScreen(targetEpoch: Int = 0) {
         listOf(
             "statusdowload", "status_downloader", "videoquality", "imagequality",
             "media_upload_quality", "send_audio_as_voice_status", "status_video_splitter", "file_size_spoofer",
-            "download_profile", "download_video_note",
+            "download_profile",
+            "tick_receipt_info", "download_video_note", "download_cover_photo", "audio_speed_control", "transcode_unsupported_aac", "status_expiration_time", "restore_stickers",
             "downloadviewonce", "download_view_once", "media_preview", "enable_media_preview",
             "parallel_downloading"
         )

@@ -54,7 +54,7 @@ public final class HideHomeTabsHook extends BaseFeature {
         // explicit request to hide the separate Updates navigation tab.
 
         Method tabList = engine.findMethodWithCache(context, classLoader,
-                "hide_tabs.tab_list", (bridge, loader) -> {
+                "separate_groups.tab_list", (bridge, loader) -> {
                     var methods = bridge.findMethod(FindMethod.create().matcher(
                             MethodMatcher.create().addUsingNumber(200).addUsingNumber(300)
                                     .returnType(ArrayList.class)));
