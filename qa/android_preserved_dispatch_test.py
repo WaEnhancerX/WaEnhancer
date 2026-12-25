@@ -400,18 +400,23 @@ public final class WaexPreferenceManager {
  public static final String TARGET_SEEDED_KEY="target_seeded";
  private WaexPreferenceManager(){}
 }''',
+        'com/waenhancer/xposed/core/privacy/PrivacyPrefs.java':'''package com.waenhancer.xposed.core.privacy;
+public final class PrivacyPrefs {
+ public static PrivacyPrefs of(android.content.Context context, android.content.SharedPreferences prefs) {
+  throw new AssertionError("Privacy operations are outside the preserved dispatch fixture");
+ }
+}''',
         'com/waenhancer/licensing/features/vault/VaultMedia.java':'''package com.waenhancer.licensing.features.vault;
 import android.content.*;
 import android.os.Bundle;
 import android.database.sqlite.SQLiteDatabase;
 public final class VaultMedia {
- public static final VaultMedia INSTANCE = new VaultMedia();
  public static final class Pending {
   public void attach(Bundle b){throw new AssertionError();}
   public boolean confirmed(Bundle b){throw new AssertionError();}
   public void close(){throw new AssertionError();}
  }
- public Pending capture(Context c, SharedPreferences p, SQLiteDatabase db, long row, int type){return null;}
+ public static Pending capture(Context c, SharedPreferences p, SQLiteDatabase db, long row, int type){return null;}
  public static boolean receive(Context c,SharedPreferences p,String target,Bundle b,Bundle result){throw new AssertionError();}
  public static void publish(Context c,java.util.Map<String,Object> values){throw new AssertionError();}
  public static Object filter(Context c,String key,Object value){return value;}

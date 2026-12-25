@@ -698,54 +698,39 @@ public final class SeparateGroupsHook extends BaseFeature {
                 return new UnreadCounts(0, 0);
             }
 
-            String[] queries = new String[]{
-                // Query 1: standard modern WhatsApp schema with chat_lock and group_type
-                "SELECT "
-                    + "COALESCE(SUM(CASE WHEN jid.server = ? THEN 0 ELSE 1 END), 0) AS chat_count, "
-                    + "COALESCE(SUM(CASE WHEN jid.server = ? THEN 1 ELSE 0 END), 0) AS group_count "
-                    + "FROM chat INNER JOIN jid ON jid._id = chat.jid_row_id "
-                    + "WHERE chat.unseen_message_count <> 0 AND jid.server <> 'newsletter' AND NOT (jid.server='broadcast' AND jid.user='status') "
-                    + "AND chat.archived = 0 "
-                    + "AND chat.chat_lock = 0 "
-                    + "AND (chat.group_type = 0 OR chat.group_type = 6)",
-                // Query 2: fallback without chat_lock
-                "SELECT "
-                    + "COALESCE(SUM(CASE WHEN jid.server = ? THEN 0 ELSE 1 END), 0) AS chat_count, "
-                    + "COALESCE(SUM(CASE WHEN jid.server = ? THEN 1 ELSE 0 END), 0) AS group_count "
-                    + "FROM chat INNER JOIN jid ON jid._id = chat.jid_row_id "
-                    + "WHERE chat.unseen_message_count <> 0 AND jid.server <> 'newsletter' AND NOT (jid.server='broadcast' AND jid.user='status') "
-                    + "AND chat.archived = 0 "
-                    + "AND (chat.group_type = 0 OR chat.group_type = 6)",
-                // Query 3: universal fallback
-                "SELECT "
-                    + "COALESCE(SUM(CASE WHEN jid.server = ? THEN 0 ELSE 1 END), 0) AS chat_count, "
-                    + "COALESCE(SUM(CASE WHEN jid.server = ? THEN 1 ELSE 0 END), 0) AS group_count "
-                    + "FROM chat INNER JOIN jid ON jid._id = chat.jid_row_id "
-                    + "WHERE chat.unseen_message_count <> 0 AND jid.server <> 'newsletter' AND NOT (jid.server='broadcast' AND jid.user='status') "
-                    + "AND chat.archived = 0"
-            };
-
-            String[] args = new String[]{"g.us", "g.us"};
-            boolean hasHidden = false;
-            try (Cursor columns = db.rawQuery("PRAGMA table_info(chat)", null)) {
-                while (columns.moveToNext()) if ("hidden".equals(columns.getString(1))) hasHidden = true;
-            }
-            for (String sql : queries) {
-                if (hasHidden) sql += " AND chat.hidden = 0";
-                try (Cursor cursor = db.rawQuery(sql, args)) {
-                    if (cursor != null && cursor.moveToFirst()) {
-                        int chatCount = cursor.getInt(cursor.getColumnIndexOrThrow("chat_count"));
-                        int groupCount = cursor.getInt(cursor.getColumnIndexOrThrow("group_count"));
-                        return new UnreadCounts(chatCount, groupCount);
-                    }
-                } catch (Throwable ignored) {
-                    // Try next fallback query
-                }
-            }
+            return countUnreadChats(db);
         } catch (Throwable t) {
-            XposedBridge.log(TAG + " queryUnreadCounts error: " + t);
+            XposedBridge.log(TAG + " queryUnreadCounts error: " + t.getClass().getSimpleName());
         }
         return new UnreadCounts(0, 0);
+    }
+
+    private static UnreadCounts countUnreadChats(SQLiteDatabase db) {
+        java.util.Set<String> fields = new java.util.HashSet<>();
+        try (Cursor schema = db.rawQuery("PRAGMA table_info(chat)", null)) {
+            while (schema.moveToNext()) fields.add(schema.getString(1));
+        }
+        // Only use filters available in this generation of the chat table.
+        StringBuilder filters = new StringBuilder("c.archived = 0 AND c.unseen_message_count != 0")
+                .append(" AND j.server != 'newsletter'")
+                .append(" AND NOT (j.user = 'status' AND j.server = 'broadcast')");
+        if (fields.contains("hidden")) filters.append(" AND c.hidden = 0");
+        if (fields.contains("group_type")) {
+            filters.append(" AND c.group_type IN (0, 6)");
+            if (fields.contains("chat_lock")) filters.append(" AND c.chat_lock = 0");
+        }
+
+        String sql = "SELECT j.server, COUNT(*) FROM chat c JOIN jid j ON c.jid_row_id = j._id "
+                + "WHERE " + filters + " GROUP BY j.server";
+        int groups = 0;
+        int direct = 0;
+        try (Cursor rows = db.rawQuery(sql, null)) {
+            while (rows.moveToNext()) {
+                if ("g.us".equals(rows.getString(0))) groups += rows.getInt(1);
+                else direct += rows.getInt(1);
+            }
+        }
+        return new UnreadCounts(direct, groups);
     }
 
     private static int tabIndex(int tabId) {

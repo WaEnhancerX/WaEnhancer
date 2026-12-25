@@ -185,41 +185,13 @@ class StickerRestoreHook(ctx: Context, loader: ClassLoader, settings: SharedPref
         open(dir, SQLiteDatabase.OPEN_READWRITE).use { db ->
             db.beginTransaction()
             try {
-                val sql = """INSERT OR IGNORE INTO starred_stickers
-                    (plaintext_hash,timestamp,url,enc_hash,direct_path,mimetype,media_key,file_size,
-                    width,height,is_first_party,is_avatar,is_fun_sticker,is_lottie,premium)
-                    VALUES (?,?,NULL,?,?,?,?,?,?,?,0,0,0,?,0)"""
-                db.compileStatement(sql).use { insert ->
-                    val skip = db.hashes("SELECT plain_file_hash FROM stickers UNION SELECT plaintext_hash FROM starred_stickers")
-                    for ((item, file) in prepared) {
-                        val hash = item.hash
-                        if (hash in skip) continue
-                        val animated = item.lottie
-                        insert.clearBindings()
-                        insert.bindString(1, hash)
-                        insert.bindLong(2, file.lastModified())
-                        insert.bindString(5, if (animated) "application/was" else "image/webp")
-                        insert.bindLong(7, file.length())
-                        insert.bindLong(8, item.width.toLong())
-                        insert.bindLong(9, item.height.toLong())
-                        insert.bindLong(10, if (animated) 1L else 0L)
-                        // Local favorites also work without an upload record. Older schemas
-                        // may lack the optional message_media fields entirely.
-                        val info = runCatching {
-                            metadata?.rawQuery("SELECT enc_file_hash,direct_path,media_key " +
-                                "FROM message_media WHERE file_hash=? AND media_key IS NOT NULL " +
-                                "AND direct_path IS NOT NULL LIMIT 1", arrayOf(hash))?.use { row ->
-                                if (row.moveToFirst()) Triple(row.getString(0), row.getString(1), row.getString(2))
-                                else null
-                            }
-                        }.getOrNull()
-                        if (info != null) {
-                            info.first?.let { insert.bindString(3, it) }
-                            insert.bindString(4, info.second)
-                            insert.bindString(6, info.third)
-                        }
-                        count += insert.executeUpdateDelete()
-                    }
+                val known = db.hashes("SELECT plain_file_hash FROM stickers UNION SELECT plaintext_hash FROM starred_stickers")
+                    .toMutableSet()
+                for ((item, file) in prepared) {
+                    if (!known.add(item.hash)) continue
+                    val values = FavoriteStickerRow.values(item, file, metadata)
+                    val row = db.insertWithOnConflict("starred_stickers", null, values, SQLiteDatabase.CONFLICT_IGNORE)
+                    if (row != -1L) count++
                 }
                 check(dir == MessageStore.findAccountDataDir(context))
                 db.setTransactionSuccessful()
