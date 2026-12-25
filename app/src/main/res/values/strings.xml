@@ -587,8 +587,14 @@
     <string name="feat_tick_receipt_info_title">Clickable ticks</string>
     <string name="feat_tick_receipt_info_desc">Tap sent message ticks to see delivery, read and playback times.</string>
     <string name="feat_download_video_note_title">Save video notes</string>
-    <string name="feat_download_video_note_desc">Hold the action button on a downloaded video note to save it to your gallery.</string>
+    <string name="feat_download_video_note_desc">Choose how to save downloaded video notes to your gallery.</string>
+    <string name="video_note_save_modes">Keep at least one save method on.</string>
+    <string name="video_note_long_press">Long press the camera button</string>
+    <string name="video_note_show_button">Show download button next to camera</string>
+    <string name="video_note_save_action">Save video note</string>
     <string name="feat_download_cover_photo_title">Save cover photos</string>
+    <string name="cover_photo_save_title">Save cover photo?</string>
+    <string name="cover_photo_save_message">If the original is unavailable, the displayed image will be saved to your gallery.</string>
     <string name="feat_download_cover_photo_desc">Hold the cover in contact info to save the original or the displayed image.</string>
     <string name="feat_audio_speed_control_title">Voice note speed</string>
     <string name="feat_audio_speed_control_desc">Hold the playback speed label to choose a custom speed.</string>

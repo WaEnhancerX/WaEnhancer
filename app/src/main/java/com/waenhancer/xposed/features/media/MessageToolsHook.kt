@@ -61,24 +61,32 @@ class MessageToolsHook(ctx: Context, loader: ClassLoader, settings: SharedPrefer
                 icon.isLongClickable = false
             }
         }
-        if (!notes) return
-        val button = row.child("action_button") ?: return
-        if (key != null && message != null && WaMessage.mediaType(message) == 81) {
-            XposedHelpers.setAdditionalInstanceField(button, "waex_note", true)
-            button.setOnLongClickListener {
-                context.mediaTask {
-                    val file = MediaFileLocator.find(message, 2, MediaFileLocator.Mode.SHALLOW) {
-                        it.extension.equals("mp4", true)
-                    } ?: return@mediaTask "Download the video note first"
-                    GalleryMediaExporter.export(context, file)
-                    "Saved video note"
-                }
-                true
-            }
-        } else if (XposedHelpers.removeAdditionalInstanceField(button, "waex_note") != null) {
-            button.setOnLongClickListener(null)
-            button.isLongClickable = false
+        val existing = row.getTag(NOTE_ACTIONS) as? VideoNoteActions
+        if (!notes || key == null || message == null || WaMessage.mediaType(message) != 81) {
+            existing?.clear()
+            return
         }
+        val camera = row.child("action_button")
+        if (camera == null) {
+            existing?.clear()
+            return
+        }
+        val actions = existing ?: VideoNoteActions(row).also { row.setTag(NOTE_ACTIONS, it) }
+        val showButton = isEnabled("download_video_note_button")
+        val hold = !showButton || isEnabled("download_video_note_long_press", true)
+        actions.bind(camera, hold, showButton) {
+            context.mediaTask {
+                val file = MediaFileLocator.find(message, 2, MediaFileLocator.Mode.SHALLOW) {
+                    it.extension.equals("mp4", true)
+                } ?: return@mediaTask "Download the video note first"
+                GalleryMediaExporter.export(context, file)
+                "Saved video note"
+            }
+        }
+    }
+
+    private companion object {
+        const val NOTE_ACTIONS = 0x57414E41
     }
 
     private fun receipts(key: String, isGroup: Boolean): String {
@@ -116,13 +124,12 @@ class MessageToolsHook(ctx: Context, loader: ClassLoader, settings: SharedPrefer
                     val getView = findConcreteGetView(adapter.javaClass) ?: return
                     XposedBridge.hookMethod(getView, object : XC_MethodHook() {
                         override fun afterHookedMethod(p: MethodHookParam) {
-                            if (!ticks && !notes) return
                             val activeAdapter = p.thisObject as? ListAdapter ?: return
                             val row = p.result as? ViewGroup ?: return
                             val item = try {
                                 activeAdapter.getItem(p.args[0] as Int)
                             } catch (t: Throwable) {
-                                HookErrors.swallowed("MessageTools", t); return
+                                HookErrors.swallowed("MessageTools", t); null
                             }
                             val message = unwrapMessage(item)
                             bindRow(row, message)

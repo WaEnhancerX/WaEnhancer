@@ -3,8 +3,9 @@ package com.waenhancer.xposed.features.media
 import android.content.Context
 import android.content.SharedPreferences
 import com.waenhancer.xposed.core.BaseFeature
-import de.robv.android.xposed.XC_MethodHook
-import android.app.AlertDialog
+import com.waenhancer.app.R
+import com.waenhancer.utils.UiText
+import com.waenhancer.xposed.core.components.WaexBottomSheet
 import android.graphics.Bitmap
 import android.graphics.drawable.BitmapDrawable
 import android.widget.ImageView
@@ -73,9 +74,18 @@ class CoverPhotoHook(ctx: Context, loader: ClassLoader, settings: SharedPreferen
                     getter.isAccessible = true
                     WaJid.raw(getter.invoke(activity))
                 }.getOrNull()
-                AlertDialog.Builder(activity).setMessage("Save the cover photo? If the original is unavailable, the displayed image will be saved.")
-                    .setNegativeButton(android.R.string.cancel, null)
-                    .setPositiveButton("Save") { _, _ ->
+                WaexBottomSheet(activity)
+                    .setTitle(UiText.get(R.string.cover_photo_save_title, "Save cover photo?"))
+                    .setMessage(UiText.get(R.string.cover_photo_save_message,
+                        "If the original is unavailable, the displayed image will be saved to your gallery."))
+                    .setView(ImageView(activity).apply {
+                        adjustViewBounds = true
+                        maxHeight = (160 * resources.displayMetrics.density).toInt()
+                        scaleType = ImageView.ScaleType.FIT_CENTER
+                        setImageBitmap(bitmap)
+                    })
+                    .setNegativeButton(UiText.get(R.string.action_cancel, "Cancel"), null)
+                    .setPositiveButton(UiText.get(R.string.action_save, "Save")) { _, _ ->
                         context.mediaTask {
                             val tmp = File.createTempFile("cover", ".jpg", context.cacheDir)
                             try {
