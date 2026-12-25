@@ -107,7 +107,7 @@
     <string name="feat_hide_read_receipts_title">إخفاء العلامات الزرقاء</string>
     <string name="feat_hide_read_receipts_desc">عرض الرسائل داخل شاشة المحادثة دون علم المستخدمين</string>
     <string name="feat_hideread_group_title">إخفاء العلامة الزرقاء في المجموعات</string>
-    <string name="feat_hideread_group_desc">عرض الرسائل في شاشة المجموعات دون علم المستخدمين</string>
+    <string name="feat_hideread_group_desc">اقرأ رسائل المجموعات دون إرسال إيصالات القراءة.</string>
     <string name="feat_blueonreply_title">أرسل علامات زرقاء عند الرد</string>
     <string name="feat_blueonreply_desc">يرسل علامة زرقاء بعد الرد على الرسالة</string>
     <string name="feat_seentick_title">إظهار زر إرسال تأكيد القراءة</string>
@@ -255,7 +255,7 @@
     <string name="feat_hide_ui_tabs_title">إخفاء علامات التبويب في الصفحة الرئيسية</string>
     <string name="feat_hide_ui_tabs_desc">إخفاء علامات التبويب الموجودة على الشاشة الرئيسية مثل التحديثات والمجتمعات والمكالمات</string>
     <string name="feat_instagram_status_layout_title">تمكين IGStatus على الشاشة الرئيسية</string>
-    <string name="feat_instagram_status_layout_desc">إظهار نمط حالة Instagram في الشاشة الرئيسية</string>
+    <string name="feat_instagram_status_layout_desc">تصفّح الحالات في صف أفقي على الشاشة الرئيسية.</string>
     <string name="feat_separate_groups_tabs_title">مجموعات منفصلة</string>
     <string name="feat_separate_groups_tabs_desc">افصل دردشاتك حسب: المجموعات، الدردشات الخاصة، الحالة، المكالمات، المجتمعات</string>
     <string name="feat_quick_home_menu_title">القائمة الرئيسية للإجراء السريع</string>
