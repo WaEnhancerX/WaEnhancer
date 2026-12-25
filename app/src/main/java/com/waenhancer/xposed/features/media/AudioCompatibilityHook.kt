@@ -45,26 +45,20 @@ class AudioCompatibilityHook(ctx: Context, loader: ClassLoader, settings: Shared
     }
 
     private fun needsConversion(file: File): Boolean {
-        if (!file.isFile || file.length() == 0L) return false
-        val reader = MediaExtractor()
-        try {
-            reader.setDataSource(file.absolutePath)
-            for (i in 0 until reader.trackCount) {
-                val track = reader.getTrackFormat(i)
-                val mime = track.getString(MediaFormat.KEY_MIME) ?: continue
-                if (!mime.startsWith("audio/")) continue
-                if (mime != MediaFormat.MIMETYPE_AUDIO_AAC) return false
-                val config = track.getByteBuffer("csd-0")?.duplicate()
-                val profile = if (config != null && config.hasRemaining()) {
-                    val first = config.get().toInt() and 255
-                    if (first < 248) first shr 3
-                    else 32 + (first and 7) * 8 + ((config.get().toInt() and 255) shr 5)
-                } else track.getInteger(MediaFormat.KEY_AAC_PROFILE)
-                return profile > 0 && profile !in listOf(1, 2, 5, 29)
-            }
-            return false
+        if (!file.isFile || file.length() <= 0) return false
+        val source = MediaExtractor()
+        return try {
+            source.setDataSource(file.path)
+            val audio = (0 until source.trackCount).asSequence()
+                .map(source::getTrackFormat)
+                .firstOrNull { it.getString(MediaFormat.KEY_MIME)?.startsWith("audio/") == true }
+                ?: return false
+            if (audio.getString(MediaFormat.KEY_MIME) != MediaFormat.MIMETYPE_AUDIO_AAC) return false
+            val declared = if (audio.containsKey(MediaFormat.KEY_AAC_PROFILE))
+                audio.getInteger(MediaFormat.KEY_AAC_PROFILE) else null
+            AacUploadPolicy.requiresConversion(audio.getByteBuffer("csd-0"), declared)
         } finally {
-            reader.release()
+            source.release()
         }
     }
 }
