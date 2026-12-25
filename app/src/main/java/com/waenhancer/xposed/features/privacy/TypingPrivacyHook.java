@@ -43,7 +43,16 @@ public class TypingPrivacyHook extends BaseFeature {
                 int state = (Integer) rawState;
                 if (state != STATE_TYPING && state != STATE_RECORDING) return;
                 String chat = findChatJid(param.args);
-                if (SafeHooks.test(() -> shouldHide(state, chat))) {
+                boolean hide = SafeHooks.test(() -> shouldHide(state, chat));
+                // Rewrite typing → recording before any hide, unless this chat is already
+                // hiding typing (including Ghost Mode). A real recording is left unchanged.
+                if (state == STATE_TYPING
+                        && !hide
+                        && SafeHooks.test(() -> getPrivacy().isOn(PrivacyToggle.TYPING_AS_RECORDING))) {
+                    param.args[stateIndex] = STATE_RECORDING;
+                    return;
+                }
+                if (hide) {
                     param.setResult(null);
                 }
             }

@@ -6,6 +6,7 @@
     "tabId": "privacy",
     "keys": [
       "always_online",
+      "typing_as_recording",
       "freezelastseen",
       "ghostmode_t",
       "ghostmode_r"

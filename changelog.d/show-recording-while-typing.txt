@@ -1,0 +1,3 @@
+[Added]
+- Show Recording While Typing: while you type, other people see a voice recording
+  instead of typing. Hide Typing and Ghost Mode still hide it.

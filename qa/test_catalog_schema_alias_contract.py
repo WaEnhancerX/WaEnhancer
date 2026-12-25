@@ -66,7 +66,7 @@ def main():
     schema = parse_schema((SRC / 'config/PreferenceSchema.java').read_text(encoding='utf-8'))
     aliases = parse_aliases((SRC / 'core/preferences/SettingsBackupCodec.kt').read_text(encoding='utf-8'))
     count, missing = validate(cat, schema, aliases)
-    assert count == 93, 'Catalog size changed; review and update feature acceptance matrix'
+    assert count == 99, 'Catalog size changed; review and update feature acceptance matrix'
     assert schema['parallel_downloading'] == 'BOOLEAN', 'Parallel downloader toggle is not a typed Boolean'
     assert schema['parallel_downloading_connections'] == 'INT', 'Parallel downloader connection count is not a typed integer'
     assert schema['app_interface_size'] == 'STRING', 'Interface size must remain a typed choice'
