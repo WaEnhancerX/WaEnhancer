@@ -6,7 +6,6 @@ import android.database.sqlite.SQLiteDatabase
 import de.robv.android.xposed.XposedBridge
 import java.io.File
 import java.nio.charset.StandardCharsets
-import java.nio.file.Files
 import com.waenhancer.xposed.utils.HookErrors
 
 /**
@@ -107,7 +106,7 @@ class MessageStore private constructor(private val context: Context) {
                 if (rootData != null) {
                     val activeAccountFile = File(rootData, "app_account_switching/active_account")
                     if (activeAccountFile.exists() && activeAccountFile.canRead()) {
-                        val bytes = Files.readAllBytes(activeAccountFile.toPath())
+                        val bytes = activeAccountFile.readBytes()
                         val accountId = String(bytes, StandardCharsets.UTF_8).trim()
                         if (accountId.isNotEmpty()) {
                             val accountDir = File(rootData, "accounts/$accountId")

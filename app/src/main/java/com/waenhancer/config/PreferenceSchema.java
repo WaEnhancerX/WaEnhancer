@@ -362,6 +362,8 @@ public final class PreferenceSchema {
         add(entries, "pref_forward_batch_enabled", Type.BOOLEAN, Sensitivity.PUBLIC_SETTING, Store.PUBLIC);
         add(entries, "pref_forward_batch_count", Type.STRING, Sensitivity.PUBLIC_SETTING, Store.PUBLIC);
         add(entries, "pref_forward_batch_delay", Type.STRING, Sensitivity.PUBLIC_SETTING, Store.PUBLIC);
+        add(entries, "pro_entitlement_vault_media", Type.BOOLEAN, Sensitivity.RUNTIME, Store.PUBLIC);
+        add(entries, "preserve_delete_for_me_media", Type.BOOLEAN, Sensitivity.PUBLIC_SETTING, Store.PUBLIC);
         add(entries, "preserve_delete_for_me", Type.BOOLEAN, Sensitivity.PUBLIC_SETTING, Store.PUBLIC);
         add(entries, "primary_color", Type.INT, Sensitivity.PUBLIC_SETTING, Store.PUBLIC);
         add(entries, "proximity_audios", Type.BOOLEAN, Sensitivity.PUBLIC_SETTING, Store.PUBLIC);

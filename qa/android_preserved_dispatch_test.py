@@ -19,6 +19,11 @@ PRODUCTION=[
  PKG/'xposed/core/HookRegistrar.java',
  PKG/'xposed/core/ViewHookDispatcher.java',
  PKG/'xposed/core/db/PreservedMessageStore.kt',
+ PKG/'xposed/core/db/MessageStore.kt',
+ PKG/'xposed/core/wa/WaMessage.java',
+ PKG/'xposed/core/wa/WaJid.java',
+ PKG/'xposed/core/wa/WaTargets.java',
+ PKG/'utils/ContactNameResolver.kt',
  PKG/'utils/ContactIdentityPolicy.java',
  PKG/'utils/DeclaredWhatsAppTargets.java',
  PKG/'config/PreferenceSchema.java',
@@ -395,6 +400,22 @@ public final class WaexPreferenceManager {
  public static final String TARGET_SEEDED_KEY="target_seeded";
  private WaexPreferenceManager(){}
 }''',
+        'com/waenhancer/licensing/features/vault/VaultMedia.java':'''package com.waenhancer.licensing.features.vault;
+import android.content.*;
+import android.os.Bundle;
+import android.database.sqlite.SQLiteDatabase;
+public final class VaultMedia {
+ public static final VaultMedia INSTANCE = new VaultMedia();
+ public static final class Pending {
+  public void attach(Bundle b){throw new AssertionError();}
+  public boolean confirmed(Bundle b){throw new AssertionError();}
+  public void close(){throw new AssertionError();}
+ }
+ public Pending capture(Context c, SharedPreferences p, SQLiteDatabase db, long row, int type){return null;}
+ public static boolean receive(Context c,SharedPreferences p,String target,Bundle b,Bundle result){throw new AssertionError();}
+ public static void publish(Context c,java.util.Map<String,Object> values){throw new AssertionError();}
+ public static Object filter(Context c,String key,Object value){return value;}
+}''',
         'com/waenhancer/licensing/LicenseManager.java':'package com.waenhancer.licensing;public class LicenseManager{public static String getProStatus(android.content.Context c){throw new AssertionError("License endpoint is outside fixture");}}',
         'com/waenhancer/update/UpdateCheckCoordinator.java':'package com.waenhancer.update;public class UpdateCheckCoordinator{public static final String TRIGGER_WHATSAPP="unused";public static void request(android.content.Context c,String s,boolean b){throw new AssertionError("Update endpoint is outside fixture");}}',
     }
@@ -411,7 +432,7 @@ public final class WaexPreferenceManager {
     if not android.is_file():raise RuntimeError('Pinned Android compilation API missing')
     cp=os.pathsep.join(map(str,[classes,*sorted(deps.glob('*.jar')),dexkit,stdlib]))
     prod_cp=os.pathsep.join(map(str,[classes,android,dexkit,stdlib]))
-    lifecycle_names={'HookRegistrar.java','ViewHookDispatcher.java'}
+    lifecycle_names={'HookRegistrar.java','ViewHookDispatcher.java','WaMessage.java','WaJid.java','WaTargets.java'}
     first=[source for source in sources if source.suffix=='.java' and source.name not in lifecycle_names|{'HookProvider.java'}]+fixture_paths
     execute(['javac','--release','17','-cp',cp,'-d',classes,*first],out/'javac-production-support.log')
     execute([*compiler_command,'-jvm-target','17','-classpath',prod_cp,'-d',classes,
