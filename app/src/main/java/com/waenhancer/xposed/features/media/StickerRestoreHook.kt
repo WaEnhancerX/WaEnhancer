@@ -5,7 +5,12 @@ import android.content.SharedPreferences
 import com.waenhancer.xposed.core.BaseFeature
 import de.robv.android.xposed.XC_MethodHook
 import android.app.Activity
-import android.app.AlertDialog
+import android.graphics.BitmapFactory
+import android.view.View
+import android.widget.*
+import com.waenhancer.xposed.core.components.WaexBottomSheet
+import com.waenhancer.xposed.utils.HookErrors
+import java.util.concurrent.atomic.AtomicBoolean
 import android.database.sqlite.SQLiteDatabase
 import android.view.Menu
 import com.waenhancer.xposed.core.db.MessageStore
@@ -38,41 +43,133 @@ class StickerRestoreHook(ctx: Context, loader: ClassLoader, settings: SharedPref
         XposedBridge.hookMethod(home.getMethod("onCreateOptionsMenu", Menu::class.java), callback)
     }
 
+    private val busy = AtomicBoolean()
+
+    private fun SQLiteDatabase.hashes(query: String) = buildSet<String> {
+        rawQuery(query, null).use { c -> while (c.moveToNext()) c.getString(0)?.let(::add) }
+    }
+
     private fun preview(owner: WeakReference<Activity>) {
+        if (!busy.compareAndSet(false, true)) return
+        Toast.makeText(context, "Checking saved stickers…", Toast.LENGTH_SHORT).show()
         CoroutineScope(Dispatchers.IO).launch {
             val dir = MessageStore.findAccountDataDir(context)
-            val pending = runCatching {
-                open(dir, SQLiteDatabase.OPEN_READONLY).use { db ->
-                    val skip = mutableSetOf<String>()
-                    db.rawQuery("SELECT plain_file_hash FROM stickers UNION SELECT plaintext_hash FROM starred_stickers",
-                        null).use { c -> while (c.moveToNext()) c.getString(0)?.let(skip::add) }
-                    requireNotNull(File(dir, "files/Stickers").listFiles()).filter {
-                        it.isFile && it.length() > 0 && it.extension in setOf("webp", "was") &&
-                            it.hashKey() !in skip && it.hashKey().length == 44 && it.canonicalFile == it.absoluteFile
-                    }
+            val scan = runCatching {
+                val (packs, favorites) = open(dir, SQLiteDatabase.OPEN_READONLY).use { db ->
+                    db.hashes("SELECT plain_file_hash FROM stickers") to
+                        db.hashes("SELECT plaintext_hash FROM starred_stickers")
                 }
-            }.getOrNull()
+                favorites.size to StickerFiles.scan(context, dir, packs + favorites)
+            }.onFailure { HookErrors.swallowed("StickerRestore", it) }.getOrNull()
             withContext(Dispatchers.Main) {
+                busy.set(false)
                 val activity = owner.get() ?: return@withContext
                 if (activity.isDestroyed || activity.isFinishing || ActivityTracker.getCurrentActivity() !== activity)
                     return@withContext
-                val dialog = AlertDialog.Builder(activity).setTitle("Restore stickers")
-                    .setNegativeButton(android.R.string.cancel, null)
+                val sheet = WaexBottomSheet(activity).setTitle("Restore stickers")
+                    .setNegativeButton(activity.getString(android.R.string.cancel), null)
                 when {
-                    pending == null -> dialog.setMessage("Could not read stickers for the current account.")
-                    pending.isEmpty() -> dialog.setMessage("No new saved stickers found.")
-                    else -> dialog.setMessage("Add " + pending.size + " saved stickers to Favorites in this account? " +
-                        "This includes stickers you never favorited. You will have to remove them manually.")
-                        .setPositiveButton("Add to Favorites") { _, _ ->
-                            context.mediaTask { restore(dir, pending) }
-                        }
+                    scan == null -> sheet.setMessage("Could not read stickers for the current account.").show()
+                    scan.second.isEmpty() -> sheet.setMessage("Already in Favorites: " + scan.first +
+                        "\nNo new stickers found in private or shared storage.").show()
+                    else -> showChoices(activity, sheet, dir, scan.first, scan.second)
                 }
-                dialog.show()
             }
         }
     }
 
-    private fun File.hashKey() = nameWithoutExtension.replace('-', '/')
+    private fun showChoices(activity: Activity, sheet: WaexBottomSheet, dir: File,
+                            favorites: Int, items: List<SavedSticker>) {
+        val selected = items.toMutableSet()
+        val panel = LinearLayout(activity).apply { orientation = LinearLayout.VERTICAL }
+        val all = CheckBox(activity).apply { isChecked = true }
+        panel.addView(all)
+        val grid = LinearLayout(activity).apply { orientation = LinearLayout.VERTICAL }
+        panel.addView(grid)
+        val pager = LinearLayout(activity)
+        val previous = Button(activity).apply { text = "Previous" }
+        val next = Button(activity).apply { text = "Next" }
+        pager.addView(previous, LinearLayout.LayoutParams(0, -2, 1f))
+        pager.addView(next, LinearLayout.LayoutParams(0, -2, 1f))
+        if (items.size > 12) panel.addView(pager)
+        var start = 0
+        var previews = MainScope()
+        fun updateCount() {
+            all.isChecked = selected.size == items.size
+            all.text = "Select all (" + selected.size + " of " + items.size + " selected)"
+        }
+        fun render() {
+            previews.cancel()
+            previews = MainScope()
+            grid.removeAllViews()
+            previous.isEnabled = start > 0
+            next.isEnabled = start + 12 < items.size
+            updateCount()
+            val side = (84 * activity.resources.displayMetrics.density).toInt()
+            items.subList(start, minOf(start + 12, items.size)).chunked(4).forEachIndexed { index, group ->
+                val line = LinearLayout(activity).apply { weightSum = 4f }
+                grid.addView(line)
+                group.forEachIndexed { column, item ->
+                    val box = FrameLayout(activity)
+                    val check = CheckBox(activity).apply {
+                        isChecked = item in selected
+                        isClickable = false
+                        isFocusable = false
+                        importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+                    }
+                    val image = ImageView(activity).apply { scaleType = ImageView.ScaleType.FIT_CENTER }
+                    box.addView(image, FrameLayout.LayoutParams(-1, -1))
+                    box.addView(check, FrameLayout.LayoutParams(-2, -2, android.view.Gravity.END))
+                    line.addView(box, LinearLayout.LayoutParams(0, side, 1f))
+                    val number = start + index * 4 + column + 1
+                    fun describe() {
+                        box.contentDescription = "Sticker $number, " + if (check.isChecked) "selected" else "not selected"
+                        image.alpha = if (check.isChecked) 1f else 0.4f
+                    }
+                    describe()
+                    box.setOnClickListener {
+                        if (!selected.add(item)) selected.remove(item)
+                        check.isChecked = item in selected
+                        describe()
+                        updateCount()
+                    }
+                    if (item.lottie) {
+                        box.addView(TextView(activity).apply {
+                            text = "Animated\n#$number"
+                            gravity = android.view.Gravity.CENTER
+                        }, FrameLayout.LayoutParams(-1, -1))
+                    } else previews.launch {
+                        val bitmap = withContext(Dispatchers.IO) {
+                            BitmapFactory.decodeFile(item.source.path, BitmapFactory.Options().apply {
+                                inSampleSize = Integer.highestOneBit((maxOf(item.width, item.height) / side).coerceAtLeast(1))
+                            })
+                        }
+                        image.setImageBitmap(bitmap)
+                    }
+                }
+            }
+        }
+        all.setOnClickListener {
+            if (all.isChecked) selected.addAll(items) else selected.clear()
+            render()
+        }
+        previous.setOnClickListener { start -= 12; render() }
+        next.setOnClickListener { start += 12; render() }
+        render()
+        sheet.setMessage("Already in Favorites: $favorites · Available: " + items.size +
+            "\nChoose stickers to add to this account. You can remove them individually in WhatsApp.")
+            .setView(panel)
+            .setPositiveButton("Add to Favorites") { _, _ ->
+                val chosen = selected.toList()
+                if (chosen.isEmpty()) {
+                    Toast.makeText(activity, "No stickers selected", Toast.LENGTH_SHORT).show()
+                } else if (busy.compareAndSet(false, true)) {
+                    context.mediaTask {
+                        try { restore(dir, chosen) } finally { busy.set(false) }
+                    }
+                }
+            }.show()?.setOnDismissListener { previews.cancel() }
+    }
 
     private fun open(dir: File, flags: Int): SQLiteDatabase {
         check(dir == MessageStore.findAccountDataDir(context))
@@ -80,8 +177,10 @@ class StickerRestoreHook(ctx: Context, loader: ClassLoader, settings: SharedPref
             flags or SQLiteDatabase.NO_LOCALIZED_COLLATORS)
     }
 
-    private fun restore(dir: File, files: List<File>): String {
+    private fun restore(dir: File, files: List<SavedSticker>): String {
+        check(dir == MessageStore.findAccountDataDir(context))
         val metadata = MessageStore.getInstance(context).database
+        val prepared = files.map { it to StickerFiles.materialize(dir, it) }
         var count = 0
         open(dir, SQLiteDatabase.OPEN_READWRITE).use { db ->
             db.beginTransaction()
@@ -91,25 +190,33 @@ class StickerRestoreHook(ctx: Context, loader: ClassLoader, settings: SharedPref
                     width,height,is_first_party,is_avatar,is_fun_sticker,is_lottie,premium)
                     VALUES (?,?,NULL,?,?,?,?,?,?,?,0,0,0,?,0)"""
                 db.compileStatement(sql).use { insert ->
-                    for (file in files) {
-                        if (!file.isFile || file.length() == 0L) continue
-                        val hash = file.hashKey()
-                        val animated = file.extension == "was"
+                    val skip = db.hashes("SELECT plain_file_hash FROM stickers UNION SELECT plaintext_hash FROM starred_stickers")
+                    for ((item, file) in prepared) {
+                        val hash = item.hash
+                        if (hash in skip) continue
+                        val animated = item.lottie
                         insert.clearBindings()
                         insert.bindString(1, hash)
                         insert.bindLong(2, file.lastModified())
                         insert.bindString(5, if (animated) "application/was" else "image/webp")
                         insert.bindLong(7, file.length())
-                        insert.bindLong(8, 512)
-                        insert.bindLong(9, 512)
+                        insert.bindLong(8, item.width.toLong())
+                        insert.bindLong(9, item.height.toLong())
                         insert.bindLong(10, if (animated) 1L else 0L)
-                        metadata?.rawQuery("SELECT enc_file_hash,direct_path,mime_type,media_key,width,height " +
-                            "FROM message_media WHERE file_hash=? AND media_key IS NOT NULL AND direct_path IS NOT NULL LIMIT 1",
-                            arrayOf(hash))?.use { row ->
-                            if (row.moveToFirst()) {
-                                for (i in 0..3) row.getString(i)?.let { insert.bindString(i + 3, it) }
-                                for (i in 4..5) if (row.getLong(i) > 0) insert.bindLong(i + 4, row.getLong(i))
+                        // Local favorites also work without an upload record. Older schemas
+                        // may lack the optional message_media fields entirely.
+                        val info = runCatching {
+                            metadata?.rawQuery("SELECT enc_file_hash,direct_path,media_key " +
+                                "FROM message_media WHERE file_hash=? AND media_key IS NOT NULL " +
+                                "AND direct_path IS NOT NULL LIMIT 1", arrayOf(hash))?.use { row ->
+                                if (row.moveToFirst()) Triple(row.getString(0), row.getString(1), row.getString(2))
+                                else null
                             }
+                        }.getOrNull()
+                        if (info != null) {
+                            info.first?.let { insert.bindString(3, it) }
+                            insert.bindString(4, info.second)
+                            insert.bindString(6, info.third)
                         }
                         count += insert.executeUpdateDelete()
                     }
