@@ -8,6 +8,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.*
 import com.waenhancer.xposed.core.db.MessageStore
+import com.waenhancer.xposed.core.wa.WaJid
 import com.waenhancer.xposed.core.wa.WaMessage
 import com.waenhancer.xposed.utils.ActivityTracker
 import com.waenhancer.xposed.utils.HookErrors
@@ -50,7 +51,8 @@ class MessageToolsHook(ctx: Context, loader: ClassLoader, settings: SharedPrefer
         val key = WaMessage.id(message)
         if (ticks) (row.child("status") as? ImageView)?.let { icon ->
             if (key != null && WaMessage.isFromMe(message) == true) {
-                icon.setOnClickListener { context.mediaTask { receipts(key) } }
+                val isGroup = WaJid.isGroup(WaMessage.remoteJid(message))
+                icon.setOnClickListener { context.mediaTask { receipts(key, isGroup) } }
                 icon.setOnLongClickListener { row.performLongClick() }
             } else {
                 icon.setOnClickListener(null)
@@ -79,7 +81,7 @@ class MessageToolsHook(ctx: Context, loader: ClassLoader, settings: SharedPrefer
         }
     }
 
-    private fun receipts(key: String): String {
+    private fun receipts(key: String, isGroup: Boolean): String {
         val store = MessageStore.getInstance(context)
         val db = store.database ?: return "Delivery info unavailable"
         val times = Array(3) { mutableListOf<Long>() }
@@ -91,7 +93,10 @@ class MessageToolsHook(ctx: Context, loader: ClassLoader, settings: SharedPrefer
         }
         val fmt = DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT)
         return listOf("Delivered", "Read", "Played").mapIndexedNotNull { i, label ->
-            times[i].maxOrNull()?.let { label + " (" + times[i].size + ") " + fmt.format(Date(it)) }
+            times[i].maxOrNull()?.let { timestamp ->
+                val count = if (isGroup) " (${times[i].size})" else ""
+                "$label$count ${fmt.format(Date(timestamp))}"
+            }
         }.joinToString("\n").ifEmpty { "No delivery info yet" }
     }
 
