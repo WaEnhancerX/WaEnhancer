@@ -1,0 +1,15 @@
+[Added]
+- Added configurable video-note saving: long-press saving remains available, with an optional in-chat download button and clear preference guidance.
+- Added richer message-media handling for the Messages Vault, including sticker restore previews and WhatsApp-style media/audio/video playback.
+- Added a labeled Message Bomber sheet with message count, send interval in seconds and live validation.
+
+[Fixes]
+- Fixed held read receipts and Seen Trace indicators so their sent/held state and source identifier stay accurate after restarts and on newer WhatsApp builds.
+- Fixed Anti Revoke status handling so deleted statuses remain available with a clear revoked-state record instead of appearing unchanged.
+- Fixed duplicate “Send blue tick” actions in chat and status menus.
+- Fixed sticker restore persistence and media preservation for Delete for Me messages.
+
+[Improvements]
+- Improved delivery/read receipt details, including group status context and clearer user-facing feedback.
+- Improved status and chat media actions with safer compatibility checks across supported WhatsApp versions.
+- Refined the Message Bomber and media tool sheets to use compact, labeled controls that match the surrounding WhatsApp UI.

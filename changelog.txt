@@ -1,4 +1,7 @@
 [Added]
+- Configurable video-note saving now supports long-press saving and an optional in-chat download button.
+- Messages Vault now provides richer sticker restore previews and WhatsApp-style audio, image and video playback.
+- Message Bomber now uses a labeled sheet with message count, interval in seconds and live validation.
 - Support for WA/WB upto 2.26.48.xx
 - Seen Trace puts a small dot on each message you receive: green when your blue
   tick was sent and red when it was held back, so you can tell at a glance which
@@ -26,6 +29,9 @@
 
 
 [Improvements]
+- Delivery/read receipt details now include clearer group context and user-facing state feedback.
+- Status, chat media and sticker tools now use safer compatibility checks across supported WhatsApp versions.
+- Media tool sheets use compact, labeled controls that better match WhatsApp's native UI.
 - Renamed the feature to "Keybox & Bootloader".
 - Keybox is now presented with a managed (cloud) keybox by default and the option
   to import a custom one.
@@ -48,6 +54,10 @@
 
 
 [Fixed]
+- Fixed duplicate "Send blue tick" actions appearing in chat and status menus.
+- Fixed held read receipts and Seen Trace identifiers becoming inaccurate after restarts or on newer WhatsApp builds.
+- Fixed Anti Revoke status entries appearing unchanged after deletion; revoked statuses now retain a clear record.
+- Fixed sticker restore persistence and media preservation for Delete for Me messages.
 - Fixed custom timestamps not working on newer WhatsApp builds.
 - Fixed "Delete for Everyone" not being offered for messages up to three days old.
 - Fixed features failing to load when WhatsApp was updated while it was still running.

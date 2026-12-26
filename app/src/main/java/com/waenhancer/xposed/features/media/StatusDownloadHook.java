@@ -234,6 +234,11 @@ public class StatusDownloadHook extends BaseFeature {
             }
         }
 
+        // The contact-menu resource is shared with the chat overflow on some builds.
+        if (targetFragment == null) {
+            Activity current = ActivityTracker.getCurrentActivity();
+            if (current == null || !current.getClass().getName().contains("StatusPlayback")) return;
+        }
         final Object capturedContext = targetFragment != null ? targetFragment : param.thisObject;
         if (menu != null) {
             injectDownloadMenuItem(menu, capturedContext);
