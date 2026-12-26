@@ -1,4 +1,6 @@
 [Added]
+- Added support for WA/WB 2.26.49.xx, updated tabs and unread badges, and added
+  outgoing-message broadcast support for Tasker.
 - Added configurable video-note saving: long-press saving remains available, with an optional in-chat download button and clear preference guidance.
 - Added richer message-media handling for the Messages Vault, including sticker restore previews and WhatsApp-style media/audio/video playback.
 - Added a labeled Message Bomber sheet with message count, send interval in seconds and live validation.

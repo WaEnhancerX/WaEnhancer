@@ -1,96 +1,17 @@
 [Added]
-- Configurable video-note saving now supports long-press saving and an optional in-chat download button.
-- Messages Vault now provides richer sticker restore previews and WhatsApp-style audio, image and video playback.
-- Message Bomber now uses a labeled sheet with message count, interval in seconds and live validation.
-- Support for WA/WB upto 2.26.48.xx
-- Seen Trace puts a small dot on each message you receive: green when your blue
-  tick was sent and red when it was held back, so you can tell at a glance which
-  read receipts actually went out.
-- With Seen Trace, select one or more messages and tap "Send blue tick" to release
-  the blue ticks for selected ones only.
-- A bootloader status card on the Keybox & Bootloader screen that reads your
-  device's real verified-boot state through hardware key attestation, and opens
-  a full report of the boot state and the attestation certificate chain.
-- A recommended module combinations guide that lists the known-good root, Zygisk
-  and integrity module setups and flags the combinations to avoid.
-- Hidden blue ticks are no longer lost. Every message whose blue tick was held back
-  (by Ghost Mode, Hide Blue Ticks or Hide Delivered) is remembered, even after
-  WhatsApp restarts.
-- "Send Blue Tick" button and "Blue Tick on Reply" now send blue ticks for all of
-  these remembered messages, including ones from before you turned them on.
-- Privacy switches like Ghost Mode and Freeze Last Seen now apply right away,
-  without restarting WhatsApp.
-- Backup app settings: export one WhatsApp's settings (appearance, chats,
-  notifications, data usage and auto-download) to a file, then restore them into
-  another WhatsApp clone or a fresh reinstall instead of setting everything up by
-  hand. Privacy, account/registration and chat-backup settings are left out so a
-  restore never carries over your account or privacy. The screen lists exactly
-  what is and is not included.
-
+- Added support for WA/WB 2.26.49.xx.
+- Added updated WhatsApp tabs and unread badges, plus outgoing-message broadcast support for Tasker.
+- Added configurable video-note saving with long-press saving and an optional in-chat download button.
+- Added richer Messages Vault media handling, including sticker restore previews and WhatsApp-style audio, image and video playback.
+- Added a labeled Message Bomber sheet with message count, interval in seconds and live validation.
 
 [Improvements]
-- Delivery/read receipt details now include clearer group context and user-facing state feedback.
-- Status, chat media and sticker tools now use safer compatibility checks across supported WhatsApp versions.
-- Media tool sheets use compact, labeled controls that better match WhatsApp's native UI.
-- Renamed the feature to "Keybox & Bootloader".
-- Keybox is now presented with a managed (cloud) keybox by default and the option
-  to import a custom one.
-- "Remove Meta AI" removes more Meta AI features, including search, voice and
-  image generation.
-- With "Blue Tick on Reply", replying to a status now marks that status as seen.
-- Improved Custom Theme Engine.
-- Privacy features are more stable and keep working better after WhatsApp updates.
-- Hide Played (voice notes and view once) now hides only the right messages instead
-  of all of them.
-- Per-contact privacy settings now also work for contacts that WhatsApp shows by
-  their new ID instead of their phone number.
-- Call Privacy reacts once per incoming call and works faster.
-- Privacy features now always start with WhatsApp, so nothing slips through
-  before you open a chat.
-- Download View Once button now shows only on view once photos and videos, and
-  opening media is faster.
-- Buttons added by WAEX (like Download) now show up on the screen right away,
-  not only after opening it a second time.
-
+- Improved delivery/read receipt details with clearer group context and user-facing state feedback.
+- Improved status, chat media and sticker tools with safer compatibility checks across supported WhatsApp versions.
+- Refined media tool sheets with compact, labeled controls that better match WhatsApp's native UI.
 
 [Fixed]
 - Fixed duplicate "Send blue tick" actions appearing in chat and status menus.
 - Fixed held read receipts and Seen Trace identifiers becoming inaccurate after restarts or on newer WhatsApp builds.
 - Fixed Anti Revoke status entries appearing unchanged after deletion; revoked statuses now retain a clear record.
 - Fixed sticker restore persistence and media preservation for Delete for Me messages.
-- Fixed custom timestamps not working on newer WhatsApp builds.
-- Fixed "Delete for Everyone" not being offered for messages up to three days old.
-- Fixed features failing to load when WhatsApp was updated while it was still running.
-- Fixed Do Not Disturb not silencing calls announced by a push notification.
-- Fixed edit history linking an edited message to the wrong original, and it now
-  tries again when the edit details arrive late.
-- Fixed the keybox applying only in debug builds; it now applies in release and
-  tester builds too, so WhatsApp integrity checks use it as intended.
-- Fixed the "Preparing features" notification sometimes staying stuck.
-- Fixed locked chats showing in the calls tab, status updates, status playback and
-  missed call notifications.
-- Fixed hiding "played" receipts stopping when WhatsApp could not tell the media type.
-- Fixed settings that change WhatsApp's own options not applying on newer builds.
-- Fixed "Remove See More" not showing long messages in full.
-- Fixed "Remove Stamp from Copied Messages" keeping the date and name when copying
-  several messages at once.
-- Fixed "Show chat broadcast icon" not marking messages received through a broadcast list.
-- Fixed custom chat bubbles colors.
-- Fixed WhatsApp crashing when someone deletes a message while Anti Delete is on.
-- Fixed Anti View Once also affecting view once photos and videos you send.
-- Fixed Freeze Last Seen turning on by itself when the online dot style was enabled.
-- Fixed "Send Blue Tick" button not showing unless Blue Tick on Reply was also on.
-- Fixed "Send Blue Tick" button needing Hide Blue Ticks to be on.
-- Fixed some hidden blue ticks being forgotten when there were many waiting.
-- Fixed delivered ticks sometimes still being sent when Hide Delivered was on.
-- Fixed blue ticks for older hidden messages not being sent when replying or using
-  the "Send Blue Tick" button.
-- Fixed "Blue Tick on Reply" and "Send Blue Tick" needing a WhatsApp restart after
-  being turned on.
-- Fixed Download View Once button not showing when opening a view once photo or video.
-- Fixed tapping Download on a status that is still loading doing nothing. It now
-  asks you to wait until the status finishes downloading.
-
-
-[Removed]
-- Bootloader Spoofing feature due to some unfixable issues.
