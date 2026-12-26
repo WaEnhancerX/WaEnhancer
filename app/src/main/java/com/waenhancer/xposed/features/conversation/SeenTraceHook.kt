@@ -145,7 +145,7 @@ class SeenTraceHook(
         val handler = object : XC_MethodHook() {
             override fun afterHookedMethod(param: MethodHookParam) {
                 try {
-                    injectSelectionItem(param.thisObject, param.args)
+                    if (!param.hasThrowable()) injectSelectionItem(param.thisObject, param.args)
                 } catch (t: Throwable) {
                     HookErrors.swallowed(TAG, t)
                 }
@@ -171,7 +171,7 @@ class SeenTraceHook(
      */
     private fun findActionModeCallbackMethods(): List<java.lang.reflect.Method> {
         val result = DexSearchEngine.getInstance().findMethodsWithCache(
-            context, classLoader, "waex_seen_trace_actionmode_cb_v1"
+            context, classLoader, "waex_seen_trace_actionmode_cb_v2"
         ) { bridge, loader ->
             val out = ArrayList<java.lang.reflect.Method>()
             for (data in bridge.findMethod(FindMethod.create().matcher(
@@ -179,7 +179,13 @@ class SeenTraceHook(
             ))) {
                 if (!data.paramTypeNames.contains("android.view.Menu")) continue
                 try {
-                    out.add(data.getMethodInstance(loader))
+                    val method = data.getMethodInstance(loader)
+                    val owner = method.parameterTypes.singleOrNull { it != Menu::class.java } ?: continue
+                    // Activity panel callbacks also take a Menu and return boolean. Require
+                    // an action mode capable of providing the menu, including AppCompat.
+                    if (!owner.isPrimitive && !Modifier.isStatic(method.modifiers) &&
+                        owner.methods.any { it.parameterTypes.isEmpty() && Menu::class.java.isAssignableFrom(it.returnType) }
+                    ) out.add(method)
                 } catch (t: Throwable) {
                     HookErrors.swallowed(TAG, t)
                 }
@@ -200,15 +206,15 @@ class SeenTraceHook(
         if (!activity.javaClass.simpleName.contains("Conversation")) return
 
         val menu = args.firstOrNull { it is Menu } as? Menu ?: return
-        val mode = args.firstOrNull { it != null && it !is Menu }
+        val mode = args.firstOrNull { it != null && it !is Menu } ?: return
+        if (mode is android.view.ActionMode && mode.menu !== menu) return
         // The selection lives on the callback (or the mode). An empty result means this is some
         // other action mode (text selection, media) — leave it alone.
         val selected = selectedMessages(callback, mode)
         if (DEBUG) debugSelection("inject", callback, mode, selected)
-        if (selected.isEmpty()) return
-        if (menu.findItem(MENU_SEND_SEEN) != null) return
+        if (!ChatReceiptMenu.needsSelectionAction(menu, selected.isNotEmpty())) return
 
-        val item = menu.add(0, MENU_SEND_SEEN, 0, UiText.get(R.string.waex_ui_send_blue_tick, "Send blue tick"))
+        val item = menu.add(0, ChatReceiptMenu.SELECTED, 0, UiText.get(R.string.waex_ui_send_blue_tick, "Send blue tick"))
         val icon = MenuIconLoader.load(context, "ic_waex_mark_read")
         if (icon != null) {
             item.icon = icon
@@ -730,8 +736,6 @@ class SeenTraceHook(
         private const val JID_CACHE_SIZE = 24
         private const val REFRESH_DEBOUNCE_MS = 80L
 
-        // Stable, unlikely-to-collide id for our selection-menu item.
-        private const val MENU_SEND_SEEN = 0x7EAE0013
         private const val MAX_SCAN_DEPTH = 4
         private const val SELECTION_SANITY_CAP = 100
 

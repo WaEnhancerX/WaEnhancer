@@ -1,6 +1,7 @@
 package com.waenhancer.xposed.features.privacy;
 
 import com.waenhancer.app.R;
+import com.waenhancer.xposed.features.conversation.ChatReceiptMenu;
 import com.waenhancer.utils.UiText;
 
 import android.content.Context;
@@ -74,7 +75,6 @@ public class BlueOnReplyHook extends BaseFeature {
     private static volatile Method enqueueJobMethod;
     private static volatile Class<?> managerClass;
     private static volatile Object jobManager;
-    private static final int MENU_SEND_BLUE_TICK = 0x7EAE0012;
     private static final Map<String, ReadJobRecipe> PENDING_STATUS_RECEIPTS = new LinkedHashMap<>();
     // Status player wrappers do not always retain the MessageKey. Keep the most recently
     // suppressed host job as the playback-order fallback; the host creates it for the
@@ -753,13 +753,9 @@ public class BlueOnReplyHook extends BaseFeature {
 
     private void injectConversationMenuItem(Menu menu, Object conversation) {
         if (menu == null) return;
-        if (!isManualButtonEnabled()) {
-            menu.removeItem(MENU_SEND_BLUE_TICK);
-            return;
-        }
-        if (menu.findItem(MENU_SEND_BLUE_TICK) != null) return;
+        if (!ChatReceiptMenu.needsChatAction(menu, isManualButtonEnabled())) return;
 
-        MenuItem item = menu.add(Menu.NONE, MENU_SEND_BLUE_TICK, Menu.NONE, UiText.get(R.string.waex_ui_send_blue_tick, "Send blue tick"));
+        MenuItem item = menu.add(Menu.NONE, ChatReceiptMenu.CHAT, Menu.NONE, UiText.get(R.string.waex_ui_send_blue_tick, "Send blue tick"));
         Drawable icon = MenuIconLoader.load(context, "ic_waex_mark_read");
         if (icon == null) {
             int iconId = context.getResources().getIdentifier(
