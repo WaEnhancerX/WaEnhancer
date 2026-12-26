@@ -144,7 +144,7 @@ public class StatusDownloadHook extends BaseFeature {
                 XposedBridge.log(TAG + " findStatusListField failed: " + t.getClass().getSimpleName());
             }
             try {
-                currentStatusIndexField = findCurrentStatusIndexField(bridge, statusBaseFragClass);
+                currentStatusIndexField = findCurrentStatusIndexField(bridge, statusBaseFragClass, classLoader);
             } catch (Throwable t) {
                 XposedBridge.log(TAG + " findCurrentStatusIndexField failed: " + t.getClass().getSimpleName());
             }
@@ -888,9 +888,9 @@ public class StatusDownloadHook extends BaseFeature {
         return null;
     }
 
-    private Field findCurrentStatusIndexField(
+    public static Field findCurrentStatusIndexField(
             DexKitBridge bridge,
-            Class<?> statusBaseFragmentClass
+            Class<?> statusBaseFragmentClass, ClassLoader classLoader
     ) {
         if (bridge == null) return null;
         try {
