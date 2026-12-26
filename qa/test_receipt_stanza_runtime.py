@@ -404,7 +404,7 @@ def run_contracts(source_root, out, kotlinc):
                             text=True, capture_output=True, timeout=60)
     (out / 'runtime.log').write_text(result.stdout + result.stderr, encoding='utf-8')
     summary=re.search(r'Receipt stanza runtime: (\d+) scenarios, (\d+) checks, (\d+) failed scenarios',result.stdout)
-    completed=summary is not None and int(summary[1])==101
+    completed=summary is not None and int(summary[1])==103
     accepted=completed and result.returncode==0 and int(summary[3])==0
     # Compile the actual shared selector, but fail if this receipt-only fixture
     # attempts its unrelated resource lookup. Exercise that boundary causally.
@@ -424,7 +424,7 @@ def run_contracts(source_root, out, kotlinc):
     report = {
         'resource_lookup_boundary_rejected': boundary_rejected,
         'resource_lookup_boundary_exit_code': boundary.returncode,
-        'completed_matrix':completed,'expected_scenarios':101,
+        'completed_matrix':completed,'expected_scenarios':103,
         'scenarios':int(summary[1]) if summary else 0,
         'checks':int(summary[2]) if summary else 0,
         'failed_scenarios':int(summary[3]) if summary else None,
