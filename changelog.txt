@@ -1,6 +1,5 @@
 [Added]
 - Added configurable video-note save modes, including long-press saving and an optional download action.
-- Added outgoing-message broadcasting for Tasker.
 - Added sticker file management and restore previews.
 
 [Improvements]
