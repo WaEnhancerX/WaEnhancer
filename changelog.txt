@@ -1,17 +1,16 @@
 [Added]
-- Added support for WA/WB 2.26.49.xx.
-- Added updated WhatsApp tabs and unread badges, plus outgoing-message broadcast support for Tasker.
-- Added configurable video-note saving with long-press saving and an optional in-chat download button.
-- Added richer Messages Vault media handling, including sticker restore previews and WhatsApp-style audio, image and video playback.
-- Added a labeled Message Bomber sheet with message count, interval in seconds and live validation.
+- Added configurable video-note save modes, including long-press saving and an optional download action.
+- Added outgoing-message broadcasting for Tasker.
+- Added sticker file management and restore previews.
 
 [Improvements]
-- Improved delivery/read receipt details with clearer group context and user-facing state feedback.
-- Improved status, chat media and sticker tools with safer compatibility checks across supported WhatsApp versions.
-- Refined media tool sheets with compact, labeled controls that better match WhatsApp's native UI.
+- Improved Messages Vault media layouts and playback for audio, images, videos and stickers.
+- Improved WhatsApp 2.26.49 compatibility for tabs, unread badges and media tools.
+- Improved Message Bomber with labeled controls, seconds-based timing and inline validation.
+- Improved delivery/read receipt feedback with clearer group context and source state.
 
 [Fixed]
-- Fixed duplicate "Send blue tick" actions appearing in chat and status menus.
-- Fixed held read receipts and Seen Trace identifiers becoming inaccurate after restarts or on newer WhatsApp builds.
-- Fixed Anti Revoke status entries appearing unchanged after deletion; revoked statuses now retain a clear record.
-- Fixed sticker restore persistence and media preservation for Delete for Me messages.
+- Fixed duplicate "Send blue tick" actions and corrected held-receipt state/identifier tracking.
+- Fixed Anti Revoke status records and per-contact Anti Revoke behavior after deletion.
+- Fixed sticker restore persistence and Delete for Me media preservation.
+- Fixed video-quality handling when the quality option is disabled and clarified delete-action feedback.
