@@ -1,6 +1,8 @@
 {
   "schema": 1,
   "channel": "nightly",
-  "fragments": [],
-  "notes": ""
+  "fragments": [
+    "nightly-ui-and-receipts.txt"
+  ],
+  "notes": "[Added]\n- Added configurable video-note save modes, including long-press saving and an optional download action.\n- Added outgoing-message broadcasting for Tasker.\n- Added sticker file management and restore previews.\n\n[Fixes]\n- Fixed duplicate “Send blue tick” actions and corrected held-receipt state/identifier tracking.\n- Fixed Anti Revoke status records and per-contact Anti Revoke behavior after deletion.\n- Fixed sticker restore persistence and Delete for Me media preservation.\n- Fixed video-quality handling when the quality option is disabled and clarified delete-action feedback.\n\n[Improvements]\n- Improved Messages Vault media layouts and playback for audio, images, videos and stickers.\n- Improved WhatsApp 2.26.49 compatibility for tabs, unread badges and media tools.\n- Improved Message Bomber with labeled controls, seconds-based timing and inline validation.\n- Improved delivery/read receipt feedback with clearer group context and source state.\n"
 }
