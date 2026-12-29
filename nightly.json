@@ -1,6 +1,315 @@
 {
   "schema": 1,
   "channel": "nightly",
-  "updated_at": "2026-12-11T21:16:05Z",
-  "releases": []
+  "updated_at": "2026-12-29T06:43:08Z",
+  "releases": [
+    {
+      "tag": "2.1.0-nightly.14",
+      "version_name": "2.1.0-nightly.14",
+      "version_code": 20100014,
+      "published_at": "2026-12-27T18:00:47Z",
+      "html_url": "https://github.com/WaEnhancerX/WaEnhancer/releases/tag/2.1.0-nightly.14",
+      "assets": [
+        {
+          "name": "WaEnhancerX-v2.1.0-nightly.14_debug.apk",
+          "url": "https://github.com/WaEnhancerX/WaEnhancer/releases/download/2.1.0-nightly.14/WaEnhancerX-v2.1.0-nightly.14_debug.apk",
+          "size": 10281867,
+          "sha256": "728d5d974940fe91bbbaa7674b00a279587ae6521c57b4d800f35a1a9cf84810"
+        },
+        {
+          "name": "WaEnhancerX-v2.1.0-nightly.14_release.apk",
+          "url": "https://github.com/WaEnhancerX/WaEnhancer/releases/download/2.1.0-nightly.14/WaEnhancerX-v2.1.0-nightly.14_release.apk",
+          "size": 10382452,
+          "sha256": "4f28456e90454bd480ee9474fa6424ae0a6477bb0db51eca7b9d682fad6c01fa"
+        }
+      ],
+      "notes": "No user-visible changes were recorded.\n\nBuilt from commit 8e2021e5fbe7cb57d14ba831ea8f60be3cc95c10\n\n\n<!-- virustotal:start -->\n**VirusTotal scan** (click a badge to open its report):\n\n[![VirusTotal WaEnhancerX-v2.1.0-nightly.14_debug.apk](https://img.shields.io/badge/VirusTotal:_WaEnhancerX--v2.1.0--nightly.14__debug.apk-0%2F68_detections-brightgreen?logo=virustotal&logoColor=white)](https://www.virustotal.com/gui/file/728d5d974940fe91bbbaa7674b00a279587ae6521c57b4d800f35a1a9cf84810)\n[![VirusTotal WaEnhancerX-v2.1.0-nightly.14_release.apk](https://img.shields.io/badge/VirusTotal:_WaEnhancerX--v2.1.0--nightly.14__release.apk-0%2F68_detections-brightgreen?logo=virustotal&logoColor=white)](https://www.virustotal.com/gui/file/4f28456e90454bd480ee9474fa6424ae0a6477bb0db51eca7b9d682fad6c01fa)\n<!-- virustotal:end -->"
+    },
+    {
+      "tag": "2.1.0-nightly.13",
+      "version_name": "2.1.0-nightly.13",
+      "version_code": 20100013,
+      "published_at": "2026-12-26T13:33:45Z",
+      "html_url": "https://github.com/WaEnhancerX/WaEnhancer/releases/tag/2.1.0-nightly.13",
+      "assets": [
+        {
+          "name": "WaEnhancerX-v2.1.0-nightly.13_debug.apk",
+          "url": "https://github.com/WaEnhancerX/WaEnhancer/releases/download/2.1.0-nightly.13/WaEnhancerX-v2.1.0-nightly.13_debug.apk",
+          "size": 10281880,
+          "sha256": "7aa10d3a932e7f46424be8840f790856398fa18ebd97189ad9484348b258edf8"
+        },
+        {
+          "name": "WaEnhancerX-v2.1.0-nightly.13_release.apk",
+          "url": "https://github.com/WaEnhancerX/WaEnhancer/releases/download/2.1.0-nightly.13/WaEnhancerX-v2.1.0-nightly.13_release.apk",
+          "size": 10382463,
+          "sha256": "9f052701a3c2424bcc6e567c667f798be37eff9b8c7ff4ede08c75d4ebbab025"
+        }
+      ],
+      "notes": "[Added]\n- Added configurable video-note save modes, including long-press saving and an optional download action.\n- Added outgoing-message broadcasting for Tasker.\n- Added sticker file management and restore previews.\n\n[Fixes]\n- Fixed duplicate “Send blue tick” actions and corrected held-receipt state/identifier tracking.\n- Fixed Anti Revoke status records and per-contact Anti Revoke behavior after deletion.\n- Fixed sticker restore persistence and Delete for Me media preservation.\n- Fixed video-quality handling when the quality option is disabled and clarified delete-action feedback.\n\n[Improvements]\n- Improved Messages Vault media layouts and playback for audio, images, videos and stickers.\n- Improved WhatsApp 2.26.49 compatibility for tabs, unread badges and media tools.\n- Improved Message Bomber with labeled controls, seconds-based timing and inline validation.\n- Improved delivery/read receipt feedback with clearer group context and source state.\n\nBuilt from commit 09a9dbd15d0d0a1945063b4b86ab569c2000e540\n\n\n<!-- virustotal:start -->\n**VirusTotal scan** (click a badge to open its report):\n\n[![VirusTotal WaEnhancerX-v2.1.0-nightly.13_debug.apk](https://img.shields.io/badge/VirusTotal:_WaEnhancerX--v2.1.0--nightly.13__debug.apk-0%2F68_detections-brightgreen?logo=virustotal&logoColor=white)](https://www.virustotal.com/gui/file/7aa10d3a932e7f46424be8840f790856398fa18ebd97189ad9484348b258edf8)\n[![VirusTotal WaEnhancerX-v2.1.0-nightly.13_release.apk](https://img.shields.io/badge/VirusTotal:_WaEnhancerX--v2.1.0--nightly.13__release.apk-0%2F68_detections-brightgreen?logo=virustotal&logoColor=white)](https://www.virustotal.com/gui/file/9f052701a3c2424bcc6e567c667f798be37eff9b8c7ff4ede08c75d4ebbab025)\n<!-- virustotal:end -->"
+    },
+    {
+      "tag": "2.1.0-nightly.12",
+      "version_name": "2.1.0-nightly.12",
+      "version_code": 20100012,
+      "published_at": "2026-12-04T13:03:30Z",
+      "html_url": "https://github.com/WaEnhancerX/WaEnhancer/releases/tag/2.1.0-nightly.12",
+      "assets": [
+        {
+          "name": "WaEnhancerX-v2.1.0-nightly.12_debug.apk",
+          "url": "https://github.com/WaEnhancerX/WaEnhancer/releases/download/2.1.0-nightly.12/WaEnhancerX-v2.1.0-nightly.12_debug.apk",
+          "size": 10229519,
+          "sha256": "2040df01aef8721a00855d7f032da8a3af8000b3a36280138c7f52e2f0910067"
+        },
+        {
+          "name": "WaEnhancerX-v2.1.0-nightly.12_release.apk",
+          "url": "https://github.com/WaEnhancerX/WaEnhancer/releases/download/2.1.0-nightly.12/WaEnhancerX-v2.1.0-nightly.12_release.apk",
+          "size": 10328385,
+          "sha256": "923914183896ae0440c756525b9492b503e6336b2744cc6e66858663fee6e7fb"
+        }
+      ],
+      "notes": "[Added]\n- A bootloader status card on the Keybox & Bootloader screen that reads your device's real verified-boot state through hardware key attestation, and opens a full report of the boot state and the attestation certificate chain.\n- A recommended module combinations guide that lists the known-good root, Zygisk and integrity module setups and flags the combinations to avoid.\n- Seen Trace puts a small dot on each message you receive: green when your blue tick was sent and red when it was held back, so you can tell at a glance which read receipts actually went out.\n- Select one or more messages and tap \"Send blue tick\" to release the blue ticks for any of them whose read receipt was still being held back.\n- Backup app settings (Module settings): export one installed WhatsApp's portable preferences to a backup file named after its package, then restore them into another WhatsApp clone or a fresh reinstall, instead of setting everything up by hand. Appearance, chats, notifications, data usage and auto-download all carry over; privacy, account/registration and chat-backup settings are deliberately left out so a restore never hijacks another install's account or privacy. The target is force-stopped before a restore so it reloads the settings on next launch. The screen lists exactly what is and is not included, and it is searchable from the in-app search.\n- Support for WhatsApp 2.26.47.xx.\n\n[Fixes]\n- Custom timestamps work on newer WhatsApp builds.\n- \"Delete for Everyone\" is offered in the delete dialog for messages up to three days old.\n- Features no longer fail to load when WhatsApp is updated while it is still running.\n- Do Not Disturb now also stops calls announced by push notification.\n- Edit history no longer links an edited message to the wrong original, and tries again when the edit details arrive late.\n- The keybox now applies in release and tester builds, not only debug ones, so WhatsApp integrity checks use it as intended.\n- The \"Preparing features\" notification no longer stays stuck.\n- Locked chats are now also hidden from the calls tab, status updates, status playback and missed call notifications.\n- Hiding \"played\" receipts for voice notes and view once now keeps working when WhatsApp cannot tell the media type.\n- Settings that change WhatsApp's own options apply again on newer WhatsApp builds.\n- \"Remove See More\" now shows long messages in full.\n- \"Remove Stamp from Copied Messages\" now copies several messages without the date and name before each one.\n- \"Show chat broadcast icon\" now marks messages received through a broadcast list.\n\n[Improvements]\n- Renamed the feature to \"Keybox & Bootloader\".\n- The feature is now presented as \"Keybox\" with a managed (cloud) keybox by default and the option to import a custom one.\n- \"Remove Meta AI\" removes more Meta AI features, including search, voice and image generation.\n- With \"Blue Tick on Reply\", replying to a status now marks that status as seen.\n\nBuilt from commit 9463ef0af0d4bcb02119a351101bc6cd9d637801\n\n\n<!-- virustotal:start -->\n**VirusTotal scan** (click a badge to open its report):\n\n[![VirusTotal WaEnhancerX-v2.1.0-nightly.12_debug.apk](https://img.shields.io/badge/VirusTotal:_WaEnhancerX--v2.1.0--nightly.12__debug.apk-0%2F66_detections-brightgreen?logo=virustotal&logoColor=white)](https://www.virustotal.com/gui/file/2040df01aef8721a00855d7f032da8a3af8000b3a36280138c7f52e2f0910067)\n[![VirusTotal WaEnhancerX-v2.1.0-nightly.12_release.apk](https://img.shields.io/badge/VirusTotal:_WaEnhancerX--v2.1.0--nightly.12__release.apk-0%2F65_detections-brightgreen?logo=virustotal&logoColor=white)](https://www.virustotal.com/gui/file/923914183896ae0440c756525b9492b503e6336b2744cc6e66858663fee6e7fb)\n<!-- virustotal:end -->"
+    },
+    {
+      "tag": "2.1.0-nightly.11",
+      "version_name": "2.1.0-nightly.11",
+      "version_code": 20100011,
+      "published_at": "2026-12-03T14:49:52Z",
+      "html_url": "https://github.com/WaEnhancerX/WaEnhancer/releases/tag/2.1.0-nightly.11",
+      "assets": [
+        {
+          "name": "WaEnhancerX-v2.1.0-nightly.11_debug.apk",
+          "url": "https://github.com/WaEnhancerX/WaEnhancer/releases/download/2.1.0-nightly.11/WaEnhancerX-v2.1.0-nightly.11_debug.apk",
+          "size": 8043565,
+          "sha256": "2577ec324e0209edde84d6c8be6c284dcf2c2f8b6c4b70c15cbffc1448e507c4"
+        },
+        {
+          "name": "WaEnhancerX-v2.1.0-nightly.11_release.apk",
+          "url": "https://github.com/WaEnhancerX/WaEnhancer/releases/download/2.1.0-nightly.11/WaEnhancerX-v2.1.0-nightly.11_release.apk",
+          "size": 8140469,
+          "sha256": "20cbca7d4f290ee2ba927dd5f839f7c24b91d26d2c4dbf9e0256e04d88007345"
+        }
+      ],
+      "notes": "[Fixes]\n- Confirm deletion of saved diagnostic data before showing success, and show a retry message when deletion could not be confirmed.\n- Avoid duplicate hook-report requests when dashboard refreshes overlap.\n- Recheck locked contacts when picker lists are reused, including when their size stays the same or a row changes identity.\n- Cancel preview downloads and discard late media results after closing or replacing the preview.\n- Keep temporary files and playback resources owned by the preview that created them.\n- Complete Slovenian labels for current settings, diagnostics and issue reporting while preserving existing translations.\n- Complete the remaining translatable Slovenian UI labels, preserving formatting and official-installation warnings.\n- Complete Slovenian cardinal plural forms for deleted recordings and prevent resource coverage regressions.\n\n[Improvements]\n- Bound pending preview work and coalesce progress updates.\n- Use short-lived unstable provider clients for hook-to-manager IPC without automatically retrying operations after Binder failures.\n\nBuilt from commit ce3692bc6923ed70c1f6ea18ff9696b4964f81f3\n\n\n<!-- virustotal:start -->\n**VirusTotal scan** (click a badge to open its report):\n\n[![VirusTotal WaEnhancerX-v2.1.0-nightly.11_debug.apk](https://img.shields.io/badge/VirusTotal:_WaEnhancerX--v2.1.0--nightly.11__debug.apk-0%2F66_detections-brightgreen?logo=virustotal&logoColor=white)](https://www.virustotal.com/gui/file/2577ec324e0209edde84d6c8be6c284dcf2c2f8b6c4b70c15cbffc1448e507c4)\n[![VirusTotal WaEnhancerX-v2.1.0-nightly.11_release.apk](https://img.shields.io/badge/VirusTotal:_WaEnhancerX--v2.1.0--nightly.11__release.apk-0%2F67_detections-brightgreen?logo=virustotal&logoColor=white)](https://www.virustotal.com/gui/file/20cbca7d4f290ee2ba927dd5f839f7c24b91d26d2c4dbf9e0256e04d88007345)\n<!-- virustotal:end -->"
+    },
+    {
+      "tag": "2.1.0-nightly.10",
+      "version_name": "2.1.0-nightly.10",
+      "version_code": 20100010,
+      "published_at": "2026-11-28T06:57:32Z",
+      "html_url": "https://github.com/WaEnhancerX/WaEnhancer/releases/tag/2.1.0-nightly.10",
+      "assets": [
+        {
+          "name": "WaEnhancerX-v2.1.0-nightly.10_debug.apk",
+          "url": "https://github.com/WaEnhancerX/WaEnhancer/releases/download/2.1.0-nightly.10/WaEnhancerX-v2.1.0-nightly.10_debug.apk",
+          "size": 8024329,
+          "sha256": "ce83729b14ecc84b0f592a004556e9e83b0178e34bb9fb4fba1bef0ce2c07b60"
+        },
+        {
+          "name": "WaEnhancerX-v2.1.0-nightly.10_release.apk",
+          "url": "https://github.com/WaEnhancerX/WaEnhancer/releases/download/2.1.0-nightly.10/WaEnhancerX-v2.1.0-nightly.10_release.apk",
+          "size": 8120453,
+          "sha256": "b9aedecd508882e31a73abd6269e2b4b1cf0a7a208c1c9551b5e345ee4017fcc"
+        }
+      ],
+      "notes": "[Fixes]\n- Keep bubble color preview text and timestamps readable on mid-tone and transparent colors.\n- Respect an explicit Bubble Colors off setting even when an older enabled preference remains. Keep the legacy fallback when the current setting is absent.\n- Look up an edited message’s history when you open it. Scrolling past an edited row with an unknown original key skips its optional snapshot.\n- Keep host view parents and layout parameters intact when hiding Meta AI controls, so deferred search layouts can still inflate. Preserve shared search controls whose accessibility labels also mention Meta AI.\n- Keep unavailable process evidence and custom version allowances distinct from verified runtime compatibility.\n- Report SELinux mode only when it can be read reliably, and show Unknown when evidence is unavailable instead of assuming Enforcing or Permissive.\n- Recheck the mode during the background diagnostic collection when the fast snapshot cannot establish it.\n- Show the bubble color controls, restart hint and preview messages in Spanish and Latin American Spanish instead of falling back to English.\n- Anti-Delete Status now honors its saved switch when deciding whether to install and run the protection.\n\n[Improvements]\n- Use the older reflection API for custom chat-bubble color factory discovery, without depending on parameter-count backports.\n- Keep exception messages and stack details out of swallowed-hook diagnostics while preserving error categories, failure counts and rate limits.\n\nBuilt from commit 3553bc189b33a7ce6bfcbe0ec9856ad7b84a5637\n\n\n<!-- virustotal:start -->\n**VirusTotal scan** (click a badge to open its report):\n\n[![VirusTotal WaEnhancerX-v2.1.0-nightly.10_debug.apk](https://img.shields.io/badge/VirusTotal:_WaEnhancerX--v2.1.0--nightly.10__debug.apk-0%2F67_detections-brightgreen?logo=virustotal&logoColor=white)](https://www.virustotal.com/gui/file/ce83729b14ecc84b0f592a004556e9e83b0178e34bb9fb4fba1bef0ce2c07b60)\n[![VirusTotal WaEnhancerX-v2.1.0-nightly.10_release.apk](https://img.shields.io/badge/VirusTotal:_WaEnhancerX--v2.1.0--nightly.10__release.apk-0%2F67_detections-brightgreen?logo=virustotal&logoColor=white)](https://www.virustotal.com/gui/file/b9aedecd508882e31a73abd6269e2b4b1cf0a7a208c1c9551b5e345ee4017fcc)\n<!-- virustotal:end -->"
+    },
+    {
+      "tag": "2.1.0-nightly.9",
+      "version_name": "2.1.0-nightly.9",
+      "version_code": 20100009,
+      "published_at": "2026-11-26T07:32:36Z",
+      "html_url": "https://github.com/WaEnhancerX/WaEnhancer/releases/tag/2.1.0-nightly.9",
+      "assets": [
+        {
+          "name": "WaEnhancerX-v2.1.0-nightly.9_debug.apk",
+          "url": "https://github.com/WaEnhancerX/WaEnhancer/releases/download/2.1.0-nightly.9/WaEnhancerX-v2.1.0-nightly.9_debug.apk",
+          "size": 8019372,
+          "sha256": "01ac66fff8c87718b334abfd99b046ea5034a7d6768c8327a717bd2a052bcfbd"
+        },
+        {
+          "name": "WaEnhancerX-v2.1.0-nightly.9_release.apk",
+          "url": "https://github.com/WaEnhancerX/WaEnhancer/releases/download/2.1.0-nightly.9/WaEnhancerX-v2.1.0-nightly.9_release.apk",
+          "size": 8118511,
+          "sha256": "ece736cd09305eefb7bde9bde9f115031a9b3277b42592dc85e9bd94faf1f55b"
+        }
+      ],
+      "notes": "[Fixes]\n- Remove an Android 14-only cache dependency from receipt privacy and JID handling on older Android versions. Preserve per-class lookup results without retaining unloaded host classes.\n\nBuilt from commit 6671421c9c6b0e9608944bd6d2b30aa07251c92b\n\n\n<!-- virustotal:start -->\n**VirusTotal scan** (click a badge to open its report):\n\n[![VirusTotal WaEnhancerX-v2.1.0-nightly.9_debug.apk](https://img.shields.io/badge/VirusTotal:_WaEnhancerX--v2.1.0--nightly.9__debug.apk-0%2F65_detections-brightgreen?logo=virustotal&logoColor=white)](https://www.virustotal.com/gui/file/01ac66fff8c87718b334abfd99b046ea5034a7d6768c8327a717bd2a052bcfbd)\n[![VirusTotal WaEnhancerX-v2.1.0-nightly.9_release.apk](https://img.shields.io/badge/VirusTotal:_WaEnhancerX--v2.1.0--nightly.9__release.apk-0%2F67_detections-brightgreen?logo=virustotal&logoColor=white)](https://www.virustotal.com/gui/file/ece736cd09305eefb7bde9bde9f115031a9b3277b42592dc85e9bd94faf1f55b)\n<!-- virustotal:end -->"
+    },
+    {
+      "tag": "2.1.0-nightly.8",
+      "version_name": "2.1.0-nightly.8",
+      "version_code": 20100008,
+      "published_at": "2026-11-24T18:18:35Z",
+      "html_url": "https://github.com/WaEnhancerX/WaEnhancer/releases/tag/2.1.0-nightly.8",
+      "assets": [
+        {
+          "name": "WaEnhancerX-v2.1.0-nightly.8_debug.apk",
+          "url": "https://github.com/WaEnhancerX/WaEnhancer/releases/download/2.1.0-nightly.8/WaEnhancerX-v2.1.0-nightly.8_debug.apk",
+          "size": 8020958,
+          "sha256": "7a2e70ac2e9f9188b5d58905492e6a35ae68202332b92a3880fc33ddf71a6375"
+        },
+        {
+          "name": "WaEnhancerX-v2.1.0-nightly.8_release.apk",
+          "url": "https://github.com/WaEnhancerX/WaEnhancer/releases/download/2.1.0-nightly.8/WaEnhancerX-v2.1.0-nightly.8_release.apk",
+          "size": 8117229,
+          "sha256": "78852b17cbcbf3e8df2ded7fb2334b427d725ac866a3fd0fff0db8c7d162e487"
+        }
+      ],
+      "notes": "[Added]\n- Hidden blue ticks are no longer lost. Every message whose blue tick was held back (by Ghost Mode, Hide Blue Ticks or Hide Delivered) is remembered, even after WhatsApp restarts.\n- \"Send Blue Tick\" button and \"Blue Tick on Reply\" now send blue ticks for all of these remembered messages, including ones from before you turned them on.\n- Privacy switches like Ghost Mode and Freeze Last Seen now apply right away, without restarting WhatsApp.\n\n[Fixes]\n- Fixed WhatsApp crashing when someone deletes a message while Anti Delete is on.\n- Fixed Anti View Once also affecting view once photos and videos you send.\n- Fixed Freeze Last Seen turning on by itself when the online dot style was enabled.\n- Fixed \"Send Blue Tick\" button not showing unless Blue Tick on Reply was also on.\n- Fixed \"Send Blue Tick\" button needing Hide Blue Ticks to be on.\n- Fixed blue ticks for older hidden messages not being sent when replying or using the \"Send Blue Tick\" button.\n- Fixed \"Blue Tick on Reply\" and \"Send Blue Tick\" needing a WhatsApp restart after being turned on.\n- Fixed delivered ticks sometimes still being sent when Hide Delivered was on.\n- Fixed Download View Once button not showing when opening a view once photo or video.\n- Fixed tapping Download on a status that is still loading doing nothing. It now asks you to wait until the status finishes downloading.\n\n[Improvements]\n- Privacy features are more stable and keep working better after WhatsApp updates.\n- Hide Played (voice notes and view once) now hides only the right messages instead of all of them.\n- Per-contact privacy settings now also work for contacts that WhatsApp shows by their new ID instead of their phone number.\n- Call Privacy reacts once per incoming call and works faster.\n- Privacy features now always start with WhatsApp, so nothing slips through before you open a chat.\n- Download View Once button now shows only on view once photos and videos, and opening media is faster.\n- Buttons added by WAEX (like Download) now show up on the screen right away, not only after opening it a second time.\n\nBuilt from commit f10e4f6d6725f8c14a063410eaaeb7e4b6512b0b\n\n\n<!-- virustotal:start -->\n**VirusTotal scan** (click a badge to open its report):\n\n[![VirusTotal WaEnhancerX-v2.1.0-nightly.8_debug.apk](https://img.shields.io/badge/VirusTotal:_WaEnhancerX--v2.1.0--nightly.8__debug.apk-0%2F67_detections-brightgreen?logo=virustotal&logoColor=white)](https://www.virustotal.com/gui/file/7a2e70ac2e9f9188b5d58905492e6a35ae68202332b92a3880fc33ddf71a6375)\n[![VirusTotal WaEnhancerX-v2.1.0-nightly.8_release.apk](https://img.shields.io/badge/VirusTotal:_WaEnhancerX--v2.1.0--nightly.8__release.apk-0%2F67_detections-brightgreen?logo=virustotal&logoColor=white)](https://www.virustotal.com/gui/file/78852b17cbcbf3e8df2ded7fb2334b427d725ac866a3fd0fff0db8c7d162e487)\n<!-- virustotal:end -->"
+    },
+    {
+      "tag": "2.1.0-nightly.7",
+      "version_name": "2.1.0-nightly.7",
+      "version_code": 20100007,
+      "published_at": "2026-11-23T06:43:49Z",
+      "html_url": "https://github.com/WaEnhancerX/WaEnhancer/releases/tag/2.1.0-nightly.7",
+      "assets": [
+        {
+          "name": "WaEnhancerX-v2.1.0-nightly.7_debug.apk",
+          "url": "https://github.com/WaEnhancerX/WaEnhancer/releases/download/2.1.0-nightly.7/WaEnhancerX-v2.1.0-nightly.7_debug.apk",
+          "size": 8012892,
+          "sha256": "f5c4222c66adb16bf3e58d287ca9a63ce4db71f185d3712172890c7ab9d3d767"
+        },
+        {
+          "name": "WaEnhancerX-v2.1.0-nightly.7_release.apk",
+          "url": "https://github.com/WaEnhancerX/WaEnhancer/releases/download/2.1.0-nightly.7/WaEnhancerX-v2.1.0-nightly.7_release.apk",
+          "size": 8111015,
+          "sha256": "3185158751c7f7b790848345eacac7dfae939e9f45372a10eee4cf77017a8982"
+        }
+      ],
+      "notes": "[Added]\n- Add a Bubble Colors screen with a live chat preview and separate colors for received and sent messages.\n- Support WaEnhancer-style `background-color: #old #new` color replacement, three-color `color-tint` states, `left`/`top`/`right`/`bottom` offsets and `rgb()`/`rgba()`/`#rgb` colors in custom theme CSS.\n- Apply `change_dpi` from a theme's header comment when no DPI is set.\n\n[Fixes]\n- Apply custom chat bubble colors again: the picked colors were never saved, so bubbles always kept WhatsApp's default colors.\n- Tint the bubble border and the date/footer area along with the bubble body.\n- Load custom theme CSS from per-target-app settings instead of showing an unthemed WhatsApp in Per Target App mode.\n- Keep themed backgrounds, images and visibility in place when WhatsApp rebinds a view, and match activity-scoped rules on activity subclasses.\n- Match selector chains, `:nth-child` and widget types the same way as WaEnhancer themes expect.\n- Reject invalid CSS in the editor with the same checks the theme engine applies.\n- Size theme images from `background-size` lengths (CSS px as dp) and keep the footprint of the icon they replace, so large theme images no longer blow up the chat input bar.\n- Keep double-tap reactions bound to the current message and conversation, preventing stale recycled views from reacting to the wrong message.\n\n[Improvements]\n- Rebuild the custom theme CSS engine around a precompiled view-id index, so themes no longer slow down scrolling.\n\nBuilt from commit 6534e07a843b44bf98af6c121f76db74f709ffe8\n\n\n<!-- virustotal:start -->\n**VirusTotal scan** (click a badge to open its report):\n\n[![VirusTotal WaEnhancerX-v2.1.0-nightly.7_debug.apk](https://img.shields.io/badge/VirusTotal:_WaEnhancerX--v2.1.0--nightly.7__debug.apk-0%2F63_detections-brightgreen?logo=virustotal&logoColor=white)](https://www.virustotal.com/gui/file/f5c4222c66adb16bf3e58d287ca9a63ce4db71f185d3712172890c7ab9d3d767)\n[![VirusTotal WaEnhancerX-v2.1.0-nightly.7_release.apk](https://img.shields.io/badge/VirusTotal:_WaEnhancerX--v2.1.0--nightly.7__release.apk-0%2F67_detections-brightgreen?logo=virustotal&logoColor=white)](https://www.virustotal.com/gui/file/3185158751c7f7b790848345eacac7dfae939e9f45372a10eee4cf77017a8982)\n<!-- virustotal:end -->"
+    },
+    {
+      "tag": "2.1.0-nightly.6",
+      "version_name": "2.1.0-nightly.6",
+      "version_code": 20100006,
+      "published_at": "2026-11-22T11:08:26Z",
+      "html_url": "https://github.com/WaEnhancerX/WaEnhancer/releases/tag/2.1.0-nightly.6",
+      "assets": [
+        {
+          "name": "WaEnhancerX-v2.1.0-nightly.6_debug.apk",
+          "url": "https://github.com/WaEnhancerX/WaEnhancer/releases/download/2.1.0-nightly.6/WaEnhancerX-v2.1.0-nightly.6_debug.apk",
+          "size": 7998064,
+          "sha256": "f0ccfb3e3b7e07c700b630c5eedbe9d3f9707ebe8d732ba839796f72558bc95d"
+        },
+        {
+          "name": "WaEnhancerX-v2.1.0-nightly.6_release.apk",
+          "url": "https://github.com/WaEnhancerX/WaEnhancer/releases/download/2.1.0-nightly.6/WaEnhancerX-v2.1.0-nightly.6_release.apk",
+          "size": 8094990,
+          "sha256": "9ad89ca44e7f3195305bfa3d5da6539df586d1742b83f8301714bcaeb2c85d79"
+        }
+      ],
+      "notes": "[Added]\n- Add Spanish and Latin American Spanish resource inventories with missing-key, extra-key and translation-divergence diagnostics, plus strict-mode controls.\n\n[Fixes]\n- Honor explicitly hidden Updates navigation when Instagram-style status is enabled.\n- Restrict LSPosed scope evidence to the current Android user and discard stale cached scope information when live scope reads are unavailable.\n- Confirm manual seen-tick changes only after a successful save and retain the last confirmed selection when saving fails.\n- Let bottom navigation grow beyond its 72 dp minimum for larger text while retaining the current two-line, ellipsized labels.\n- Constrain dashboard hook-status labels and values so they do not compete for the same row space.\n- Preserve live hook-status hints and refresh actions in the current dashboard.\n- Keep online-presence dots positioned on the measured avatar rim, including right-to-left layouts and rows without a separate photo view.\n- Isolate host resource identifier caches by app package to prevent a manager lookup from hiding the corresponding WhatsApp avatar view.\n- Use API 24-compatible reflection parameter inspections in presence resolvers.\n- Confirm profile-photo exports only after MediaStore acknowledges publication, and remove the newly created row when publication fails.\n- Release owned bitmaps when rendering fails and restore admission when worker submission is rejected.\n- Distinguish unavailable photos from gallery save errors.\n- Handle proximity wake locks when Disable Proximity is enabled so voice-note playback does not request proximity-based screen-off.\n- Reject empty default string inventories and optimized Python runs that disable duplicate-resource or regression assertions.\n- Restore the complete Spanish and Latin American Spanish resource names for current WAEX interface, emoji settings, update channels and diagnostics.\n\nBuilt from commit 6a990975585392fc24605e0c93cd08860f83868d\n\n\n<!-- virustotal:start -->\n**VirusTotal scan** (click a badge to open its report):\n\n[![VirusTotal WaEnhancerX-v2.1.0-nightly.6_debug.apk](https://img.shields.io/badge/VirusTotal:_WaEnhancerX--v2.1.0--nightly.6__debug.apk-0%2F67_detections-brightgreen?logo=virustotal&logoColor=white)](https://www.virustotal.com/gui/file/f0ccfb3e3b7e07c700b630c5eedbe9d3f9707ebe8d732ba839796f72558bc95d)\n[![VirusTotal WaEnhancerX-v2.1.0-nightly.6_release.apk](https://img.shields.io/badge/VirusTotal:_WaEnhancerX--v2.1.0--nightly.6__release.apk-0%2F67_detections-brightgreen?logo=virustotal&logoColor=white)](https://www.virustotal.com/gui/file/9ad89ca44e7f3195305bfa3d5da6539df586d1742b83f8301714bcaeb2c85d79)\n<!-- virustotal:end -->"
+    },
+    {
+      "tag": "2.1.0-nightly.5",
+      "version_name": "2.1.0-nightly.5",
+      "version_code": 20100005,
+      "published_at": "2026-11-21T18:57:47Z",
+      "html_url": "https://github.com/WaEnhancerX/WaEnhancer/releases/tag/2.1.0-nightly.5",
+      "assets": [
+        {
+          "name": "WaEnhancerX-v2.1.0-nightly.5_debug.apk",
+          "url": "https://github.com/WaEnhancerX/WaEnhancer/releases/download/2.1.0-nightly.5/WaEnhancerX-v2.1.0-nightly.5_debug.apk",
+          "size": 7978634,
+          "sha256": "6c0f43ce1a53434c9eea3e33a4158e4720253b39d6571f5dfca6f367c122be61"
+        },
+        {
+          "name": "WaEnhancerX-v2.1.0-nightly.5_release.apk",
+          "url": "https://github.com/WaEnhancerX/WaEnhancer/releases/download/2.1.0-nightly.5/WaEnhancerX-v2.1.0-nightly.5_release.apk",
+          "size": 8074546,
+          "sha256": "3c09e2de61a4278e80da7f77dd3370c3232e48b62cbe8884d82cd7be569bd94a"
+        }
+      ],
+      "notes": "[Fixes]\n- Wait for Ghost Mode, Freeze Last Seen and DND setting writes to succeed before restarting WhatsApp.\n- Cancel restart callbacks owned by closed screens and report failed or already-pending setting changes.\n- Preserve the current header and quick-action entry points while waiting for each selected setting change to be acknowledged.\n- Apply explicitly confirmed per-contact call blocks when global call privacy uses its default mode, while respecting an explicit global opt-out.\n- Resolve saved callers within the active app and profile without treating unmapped LIDs or display names as saved contacts.\n- Keep Delete for Me message preservation active until the outer deletion finishes when another hooked deletion runs inside it.\n- Scope WhatsApp restarts and root APK installation to the manager's current Android profile.\n- Verify launch targets and root launch acknowledgements before treating a restart as complete; retain normal launch fallback when needed.\n- Retain the current delegated restart flow and reject contradictory launch output that includes an error alongside a success acknowledgement.\n- Use one-shot unstable provider clients for WAEX calls from WhatsApp, closing them after each attempt without retrying ambiguous failures.\n- Keep target-specific preference namespaces out of other targets' IPC snapshots and reject target writes to manager-only settings.\n- Resolve raw disk preferences once so resolved IPC values and restart state are not overwritten when rebuilding the preference cache.\n\nBuilt from commit 34314396d8c0379f355b82af57b7020f781fea64\n\n\n<!-- virustotal:start -->\n**VirusTotal scan** (click a badge to open its report):\n\n[![VirusTotal WaEnhancerX-v2.1.0-nightly.5_debug.apk](https://img.shields.io/badge/VirusTotal:_WaEnhancerX--v2.1.0--nightly.5__debug.apk-0%2F67_detections-brightgreen?logo=virustotal&logoColor=white)](https://www.virustotal.com/gui/file/6c0f43ce1a53434c9eea3e33a4158e4720253b39d6571f5dfca6f367c122be61)\n[![VirusTotal WaEnhancerX-v2.1.0-nightly.5_release.apk](https://img.shields.io/badge/VirusTotal:_WaEnhancerX--v2.1.0--nightly.5__release.apk-0%2F67_detections-brightgreen?logo=virustotal&logoColor=white)](https://www.virustotal.com/gui/file/3c09e2de61a4278e80da7f77dd3370c3232e48b62cbe8884d82cd7be569bd94a)\n<!-- virustotal:end -->"
+    },
+    {
+      "tag": "2.1.0-nightly.4",
+      "version_name": "2.1.0-nightly.4",
+      "version_code": 20100004,
+      "published_at": "2026-11-20T12:23:56Z",
+      "html_url": "https://github.com/WaEnhancerX/WaEnhancer/releases/tag/2.1.0-nightly.4",
+      "assets": [
+        {
+          "name": "WaEnhancerX-v2.1.0-nightly.4_debug.apk",
+          "url": "https://github.com/WaEnhancerX/WaEnhancer/releases/download/2.1.0-nightly.4/WaEnhancerX-v2.1.0-nightly.4_debug.apk",
+          "size": 7976159,
+          "sha256": "6898a398cd7dda374227957f73849dec1144967c2f84cb726274f7b08dd02f1a"
+        },
+        {
+          "name": "WaEnhancerX-v2.1.0-nightly.4_release.apk",
+          "url": "https://github.com/WaEnhancerX/WaEnhancer/releases/download/2.1.0-nightly.4/WaEnhancerX-v2.1.0-nightly.4_release.apk",
+          "size": 8072631,
+          "sha256": "430f2894a8a994de8b3b653a3372cafdc40f82d254a6f27a0658301185a1915b"
+        }
+      ],
+      "notes": "[Fixes]\n- Remove private message identifiers from the Anti-Revoke native-render failure diagnostic while retaining the exception type.\n- Preserve the previous custom emoji font when a replacement download is incomplete, invalid, or cannot be saved.\n- Report 100% download progress only after the replacement font has been saved.\n- Do not substitute the account owner's photo when the viewed contact's photo source is unavailable.\n- Resolve conflicting navigation preferences in the affected universal and app-specific scopes before saving imported settings.\n- Save the status selected when Download is tapped, even if playback advances before the background save starts.\n\n[Improvements]\n- Check cloud emoji filenames, download sources, font headers, and download sizes; keep valid packs visible when the catalog also contains invalid entries.\n- Update interface-scale regression checks to cover all six spacing tokens from the redesigned settings layout.\n- Restore the utility imports needed to compile manual-read receipt retry regression fixtures.\n- Refresh preserved-message dispatch test dependencies and strict fixtures for the current Java and Kotlin contracts.\n- Restore revoke SQLite regression fixtures to compile the production row-ID predicate and reject missing or overly permissive patterns.\n- Update runtime-framework test staging to stop copying the retired observation clock source.\n- Update scoped-string preference fixtures to compile the production exclusivity helper and fail on unexpected diagnostic writes.\n\nBuilt from commit 920df51e0a2b049035417e64c0a96dbb3af978b3\n\n\n<!-- virustotal:start -->\n**VirusTotal scan** (click a badge to open its report):\n\n[![VirusTotal WaEnhancerX-v2.1.0-nightly.4_debug.apk](https://img.shields.io/badge/VirusTotal:_WaEnhancerX--v2.1.0--nightly.4__debug.apk-0%2F63_detections-brightgreen?logo=virustotal&logoColor=white)](https://www.virustotal.com/gui/file/6898a398cd7dda374227957f73849dec1144967c2f84cb726274f7b08dd02f1a)\n[![VirusTotal WaEnhancerX-v2.1.0-nightly.4_release.apk](https://img.shields.io/badge/VirusTotal:_WaEnhancerX--v2.1.0--nightly.4__release.apk-0%2F66_detections-brightgreen?logo=virustotal&logoColor=white)](https://www.virustotal.com/gui/file/430f2894a8a994de8b3b653a3372cafdc40f82d254a6f27a0658301185a1915b)\n<!-- virustotal:end -->"
+    },
+    {
+      "tag": "2.1.0-nightly.3",
+      "version_name": "2.1.0-nightly.3",
+      "version_code": 20100003,
+      "published_at": "2026-11-20T10:36:36Z",
+      "html_url": "https://github.com/WaEnhancerX/WaEnhancer/releases/tag/2.1.0-nightly.3",
+      "assets": [
+        {
+          "name": "WaEnhancerX-v2.1.0-nightly.3_debug.apk",
+          "url": "https://github.com/WaEnhancerX/WaEnhancer/releases/download/2.1.0-nightly.3/WaEnhancerX-v2.1.0-nightly.3_debug.apk",
+          "size": 7974514,
+          "sha256": "679fa9f2716d1ba27530c815a4895f4fbca5d6cddbd03fcafc3c30daff235bd5"
+        },
+        {
+          "name": "WaEnhancerX-v2.1.0-nightly.3_release.apk",
+          "url": "https://github.com/WaEnhancerX/WaEnhancer/releases/download/2.1.0-nightly.3/WaEnhancerX-v2.1.0-nightly.3_release.apk",
+          "size": 8069614,
+          "sha256": "4acfdcb59bc92335869cd91510f82d00debadfa45c3b6a58465fd08e5118ce11"
+        }
+      ],
+      "notes": "[Added]\n- Added VirusTotal scan on every Stable Release for all APKs, this makes sure all APKs are safe to use. This will attach a VirusTotal badge/link on every release page for users to verify.\n- Revived Update Channels back into the project\n\n\n[Fixes]\n- Fixed Harmful App Error by play protect\n\n\n[Improvements]\n- Migrate on-device transcription native libraries to on-demand download and provisioning\n\n\n[Update Channels]\nNow you can install stable or nightly build of WAEX on top of each other without any issues.\nContributors are always welcome to contribute to nightly branch of this project. \nBuilt from commit 64dbdf69108f112a733bc48276c55437dadca9f3\n\n\n<!-- virustotal:start -->\n**VirusTotal scan** (click a badge to open its report):\n\n[![VirusTotal WaEnhancerX-v2.1.0-nightly.3_debug.apk](https://img.shields.io/badge/VirusTotal:_WaEnhancerX--v2.1.0--nightly.3__debug.apk-0%2F66_detections-brightgreen?logo=virustotal&logoColor=white)](https://www.virustotal.com/gui/file/679fa9f2716d1ba27530c815a4895f4fbca5d6cddbd03fcafc3c30daff235bd5)\n[![VirusTotal WaEnhancerX-v2.1.0-nightly.3_release.apk](https://img.shields.io/badge/VirusTotal:_WaEnhancerX--v2.1.0--nightly.3__release.apk-0%2F65_detections-brightgreen?logo=virustotal&logoColor=white)](https://www.virustotal.com/gui/file/4acfdcb59bc92335869cd91510f82d00debadfa45c3b6a58465fd08e5118ce11)\n<!-- virustotal:end -->"
+    },
+    {
+      "tag": "2.1.0-nightly.2",
+      "version_name": "2.1.0-nightly.2",
+      "version_code": 20100002,
+      "published_at": "2026-11-20T01:59:03Z",
+      "html_url": "https://github.com/WaEnhancerX/WaEnhancer/releases/tag/2.1.0-nightly.2",
+      "assets": [
+        {
+          "name": "WaEnhancerX-v2.1.0-nightly.2_debug.apk",
+          "url": "https://github.com/WaEnhancerX/WaEnhancer/releases/download/2.1.0-nightly.2/WaEnhancerX-v2.1.0-nightly.2_debug.apk",
+          "size": 7973441,
+          "sha256": "d3cc93d76bbbd56f6728882d885c0ee4967c3c7688e17c8bc6c8a2115db253a4"
+        },
+        {
+          "name": "WaEnhancerX-v2.1.0-nightly.2_release.apk",
+          "url": "https://github.com/WaEnhancerX/WaEnhancer/releases/download/2.1.0-nightly.2/WaEnhancerX-v2.1.0-nightly.2_release.apk",
+          "size": 8070973,
+          "sha256": "b22a09bfd2c9d0ee293012e999e0d26362b129d140274e7000b4030a5a7c791d"
+        }
+      ],
+      "notes": "[Added]\n- Added VirusTotal scan on every Stable Release for all APKs, this makes sure all APKs are safe to use. This will attach a VirusTotal badge/link on every release page for users to verify.\n- Revived Update Channels back into the project\n\n\n[Fixes]\n- Fixed Harmful App Error by play protect\n\n\n[Improvements]\n- Migrate on-device transcription native libraries to on-demand download and provisioning\n\n\n[Update Channels]\nNow you can install stable or nightly build of WAEX on top of each other without any issues.\nContributors are always welcome to contribute to nightly branch of this project. \nBuilt from commit 9835ddde4b2fe7f54d2e56cd4a82bd00695b803b\n\n\n<!-- virustotal:start -->\n**VirusTotal scan** (click a badge to open its report):\n\n[![VirusTotal WaEnhancerX-v2.1.0-nightly.2_debug.apk](https://img.shields.io/badge/VirusTotal:_WaEnhancerX--v2.1.0--nightly.2__debug.apk-0%2F66_detections-brightgreen?logo=virustotal&logoColor=white)](https://www.virustotal.com/gui/file/d3cc93d76bbbd56f6728882d885c0ee4967c3c7688e17c8bc6c8a2115db253a4)\n[![VirusTotal WaEnhancerX-v2.1.0-nightly.2_release.apk](https://img.shields.io/badge/VirusTotal:_WaEnhancerX--v2.1.0--nightly.2__release.apk-0%2F67_detections-brightgreen?logo=virustotal&logoColor=white)](https://www.virustotal.com/gui/file/b22a09bfd2c9d0ee293012e999e0d26362b129d140274e7000b4030a5a7c791d)\n<!-- virustotal:end -->"
+    },
+    {
+      "tag": "2.1.0-nightly.1",
+      "version_name": "2.1.0-nightly.1",
+      "version_code": 20100001,
+      "published_at": "2026-11-19T20:25:27Z",
+      "html_url": "https://github.com/WaEnhancerX/WaEnhancer/releases/tag/2.1.0-nightly.1",
+      "assets": [
+        {
+          "name": "WaEnhancerX-v2.1.0-nightly.1_debug.apk",
+          "url": "https://github.com/WaEnhancerX/WaEnhancer/releases/download/2.1.0-nightly.1/WaEnhancerX-v2.1.0-nightly.1_debug.apk",
+          "size": 7973490,
+          "sha256": "24abcc33de4412f339c38d3f3ddc33702df285e41d55edc64e837e1587be94cb"
+        },
+        {
+          "name": "WaEnhancerX-v2.1.0-nightly.1_release.apk",
+          "url": "https://github.com/WaEnhancerX/WaEnhancer/releases/download/2.1.0-nightly.1/WaEnhancerX-v2.1.0-nightly.1_release.apk",
+          "size": 8071092,
+          "sha256": "369f3d26f4b203107f7e149c8a8bc7bde7c793425847ab6ff17501966b0cccb6"
+        }
+      ],
+      "notes": "[Added]\n- Added VirusTotal scan on every Stable Release for all APKs, this makes sure all APKs are safe to use. This will attach a VirusTotal badge/link on every release page for users to verify.\n- Revived Update Channels back into the project\n\n\n[Fixes]\n- Fixed Harmful App Error by play protect\n\n\n[Improvements]\n- Migrate on-device transcription native libraries to on-demand download and provisioning\n\n\n[Update Channels]\nNow you can install stable or nightly build of WAEX on top of each other without any issues.\nContributors are always welcome to contribute to nightly branch of this project. \nBuilt from commit 57036620d84d4045e321e403418083d75877761d\n\n\n<!-- virustotal:start -->\n**VirusTotal scan** (click a badge to open its report):\n\n[![VirusTotal WaEnhancerX-v2.1.0-nightly.1_debug.apk](https://img.shields.io/badge/VirusTotal:_WaEnhancerX--v2.1.0--nightly.1__debug.apk-0%2F67_detections-brightgreen?logo=virustotal&logoColor=white)](https://www.virustotal.com/gui/file/24abcc33de4412f339c38d3f3ddc33702df285e41d55edc64e837e1587be94cb)\n[![VirusTotal WaEnhancerX-v2.1.0-nightly.1_release.apk](https://img.shields.io/badge/VirusTotal:_WaEnhancerX--v2.1.0--nightly.1__release.apk-0%2F67_detections-brightgreen?logo=virustotal&logoColor=white)](https://www.virustotal.com/gui/file/369f3d26f4b203107f7e149c8a8bc7bde7c793425847ab6ff17501966b0cccb6)\n<!-- virustotal:end -->"
+    }
+  ]
 }
