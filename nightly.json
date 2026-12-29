@@ -1,8 +1,30 @@
 {
   "schema": 1,
   "channel": "nightly",
-  "updated_at": "2026-12-29T06:43:08Z",
+  "updated_at": "2026-12-29T19:55:54Z",
   "releases": [
+    {
+      "tag": "20100503-2.1.0-nightly.15",
+      "version_name": "2.1.0-nightly.15",
+      "version_code": 20100503,
+      "published_at": "2026-12-29T19:55:31Z",
+      "html_url": "https://github.com/WaEnhancerX/WaEnhancer/releases/tag/20100503-2.1.0-nightly.15",
+      "assets": [
+        {
+          "name": "WaEnhancerX-v2.1.0-nightly.15_debug.apk",
+          "url": "https://github.com/WaEnhancerX/WaEnhancer/releases/download/20100503-2.1.0-nightly.15/WaEnhancerX-v2.1.0-nightly.15_debug.apk",
+          "size": 10339473,
+          "sha256": "54d73fce22a742545c53cecca7545ca0d63783ca5c19561dc5ad9a04e75f103c"
+        },
+        {
+          "name": "WaEnhancerX-v2.1.0-nightly.15_release.apk",
+          "url": "https://github.com/WaEnhancerX/WaEnhancer/releases/download/20100503-2.1.0-nightly.15/WaEnhancerX-v2.1.0-nightly.15_release.apk",
+          "size": 10434800,
+          "sha256": "e887f2c93edd694a88d3f2ca27baea23ca495757494d6e19456395a95381cc4e"
+        }
+      ],
+      "notes": "[Added]\n- Added Show Recording While Typing under Controls → Privacy. When enabled, others see a recording indicator while you type. Hide Typing and Ghost Mode still take priority.\n\n[Fixes]\n- Updated DexKit to 2.3.1 to fix crashes when loading some DEX files or shutting down the query pool.\n- Restored in-app Nightly update downloads after the project repository rename.\n\n[Improvements]\n- Improved compatibility with Android devices that use 16 KiB memory pages by aligning the bundled diagnostics, licensing, and Opus audio libraries.\n\n[Community contribution]\n- Thanks to @DemonPalace (#293), @TheKillerMax (#211 and #178), and @saeed-io (#296) for valuable contributions.\n\nBuilt from commit 7b12f5135bb77130e2b767711b7adfbdfc761fbc"
+    },
     {
       "tag": "2.1.0-nightly.14",
       "version_name": "2.1.0-nightly.14",

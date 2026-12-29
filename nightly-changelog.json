@@ -1,12 +1,6 @@
 {
   "schema": 1,
   "channel": "nightly",
-  "fragments": [
-    "community-contributions.txt",
-    "dexkit-lifecycle-dependency.txt",
-    "diagnostic-native-page-alignment.txt",
-    "nightly-release-repository.txt",
-    "show-recording-while-typing.txt"
-  ],
-  "notes": "[Added]\n- Added Show Recording While Typing under Controls → Privacy. When enabled, others see a recording indicator while you type. Hide Typing and Ghost Mode still take priority.\n\n[Fixes]\n- Updated DexKit to 2.3.1 to fix crashes when loading some DEX files or shutting down the query pool.\n- Restored in-app Nightly update downloads after the project repository rename.\n\n[Improvements]\n- Improved compatibility with Android devices that use 16 KiB memory pages by aligning the bundled diagnostics, licensing, and Opus audio libraries.\n\n[Community contribution]\n- Thanks to @DemonPalace (#293), @TheKillerMax (#211 and #178), and @saeed-io (#296) for valuable contributions.\n"
+  "fragments": [],
+  "notes": ""
 }
