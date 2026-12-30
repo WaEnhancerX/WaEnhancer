@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "channel": "nightly",
-  "updated_at": "2026-12-30T19:19:00Z",
+  "updated_at": "2026-12-30T21:36:50Z",
   "releases": [
     {
       "tag": "20100504-2.1.0-nightly.16",
@@ -23,7 +23,7 @@
           "sha256": "c68093535b495ad638b944bcf90d2165664e55dc5f9c9a6fb7d699dbca4158e5"
         }
       ],
-      "notes": "[Fixes]\n- Fixed an issue where Preserve Delete for Me could report that the WhatsApp version was unsupported and fail to save selected messages.\n\nBuilt from commit 9a3e0d4982099b6bb7e4e55649a805a39661869d"
+      "notes": "[Fixes]\n- Fixed an issue where Preserve Delete for Me could report that the WhatsApp version was unsupported and fail to save selected messages.\n\nBuilt from commit 9a3e0d4982099b6bb7e4e55649a805a39661869d\n\n\n<!-- virustotal:start -->\n**VirusTotal scan** (click a badge to open its report):\n\n[![VirusTotal WaEnhancerX-v2.1.0-nightly.16_debug.apk](https://img.shields.io/badge/VirusTotal:_WaEnhancerX--v2.1.0--nightly.16__debug.apk-0%2F68_detections-brightgreen?logo=virustotal&logoColor=white)](https://www.virustotal.com/gui/file/29da2f7f1a23cf723eec46ab2d004c061bb78714865dc9dc4a5de505365c2e17)\n[![VirusTotal WaEnhancerX-v2.1.0-nightly.16_release.apk](https://img.shields.io/badge/VirusTotal:_WaEnhancerX--v2.1.0--nightly.16__release.apk-0%2F67_detections-brightgreen?logo=virustotal&logoColor=white)](https://www.virustotal.com/gui/file/c68093535b495ad638b944bcf90d2165664e55dc5f9c9a6fb7d699dbca4158e5)\n<!-- virustotal:end -->"
     },
     {
       "tag": "20100503-2.1.0-nightly.15",
