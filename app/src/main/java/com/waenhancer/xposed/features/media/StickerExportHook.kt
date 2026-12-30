@@ -66,11 +66,20 @@ class StickerExportHook(ctx: Context, loader: ClassLoader, settings: SharedPrefe
         private const val TAG = "waex.saveSticker"
         private const val MENU_ID = 0x57415853
         private val hash = Regex("[A-Za-z0-9+/]{43}=")
-        private fun label() = UiText.get(R.string.save_sticker_action, "Save sticker to gallery")
+        internal fun label() = UiText.get(R.string.save_sticker_action, "Save sticker to gallery")
+
+        internal fun isSticker(message: Any) = when (WaMessage.mediaType(message)) {
+            20, 105 -> true
+            else -> false
+        }
+
+        internal fun saveMessage(ctx: Context, message: Any) {
+            save(ctx) { folders -> messageFile(ctx, message, WaMessage.id(message), folders) }
+        }
 
         internal fun bindSelection(ctx: Context, menu: Menu, message: Any?, current: () -> Any?) {
             val item = menu.findItem(MENU_ID)
-            if (message == null || WaMessage.mediaType(message) !in setOf(20, 105)) {
+            if (message == null || !isSticker(message)) {
                 if (item != null) menu.removeItem(MENU_ID)
                 return
             }
@@ -79,7 +88,7 @@ class StickerExportHook(ctx: Context, loader: ClassLoader, settings: SharedPrefe
                 val selected = current()
                 if (selected === message || (selected != null && !id.isNullOrBlank() &&
                         WaMessage.id(selected) == id && WaMessage.remoteJid(selected) == WaMessage.remoteJid(message))) {
-                    save(ctx) { folders -> messageFile(ctx, message, id, folders) }
+                    saveMessage(ctx, message)
                 }
                 true
             }

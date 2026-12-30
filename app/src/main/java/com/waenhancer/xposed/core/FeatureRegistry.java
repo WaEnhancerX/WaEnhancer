@@ -72,6 +72,7 @@ import com.waenhancer.xposed.features.media.AudioCompatibilityHook;
 import com.waenhancer.xposed.features.media.StatusExpiryHook;
 import com.waenhancer.xposed.features.media.StickerRestoreHook;
 import com.waenhancer.xposed.features.media.StickerExportHook;
+import com.waenhancer.xposed.features.media.StickerPopupHook;
 import com.waenhancer.xposed.features.media.DocumentMetadataHook;
 import com.waenhancer.xposed.features.media.ProfilePhotoDownloadHook;
 import com.waenhancer.xposed.features.media.ProximitySensorHook;
@@ -510,6 +511,10 @@ public final class FeatureRegistry {
         registerFeature(StatusExpiryHook.class, "Media",
                 () -> prefs.getBoolean("status_expiration_time", false),
                 () -> new StatusExpiryHook(context, classLoader, prefs));
+
+        registerFeature(StickerPopupHook.class, "Media",
+                () -> prefs.getBoolean("export_stickers", false),
+                () -> new StickerPopupHook(context, classLoader, prefs));
 
         registerFeature(StickerExportHook.class, "Media",
                 () -> prefs.getBoolean("export_stickers", false),

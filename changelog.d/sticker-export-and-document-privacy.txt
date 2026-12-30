@@ -1,5 +1,6 @@
 [Added]
-- Save downloaded stickers from chat or sticker details to the gallery
-  as transparent PNGs or animated WebP files.
+- Long-press a downloaded sticker and choose Save sticker to gallery in
+  the floating menu or selection toolbar. Sticker details also support
+  saving transparent PNGs and animated WebP files.
 - Optionally remove location and camera metadata from JPEG, PNG and WebP
   images sent as documents without changing the original file.
