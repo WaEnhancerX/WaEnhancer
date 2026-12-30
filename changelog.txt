@@ -1,12 +1,8 @@
 [Added]
-- Added Show Recording While Typing under Controls → Privacy. When enabled, others see a recording indicator while you type. Hide Typing and Ghost Mode still take priority.
+- In Toolbar icons mode, drag shortcuts or use the arrows to reorder them. Choose which shortcuts appear on the toolbar and which stay in the menu.
+- Jump to First Message now has an optional shortcut above the scroll-to-bottom button in chats.
 
 [Fixes]
-- Updated DexKit to 2.3.1 to fix crashes when loading some DEX files or shutting down the query pool.
-- Restored in-app Nightly update downloads after the project repository rename.
-
-[Improvements]
-- Improved compatibility with Android devices that use 16 KiB memory pages by aligning the bundled diagnostics, licensing, and Opus audio libraries.
-
-[Community contribution]
-- Thanks to @DemonPalace (#293), @TheKillerMax (#211 and #178), and @saeed-io (#296) for valuable contributions.
+- Fixed an issue where Preserve Delete for Me could report that the WhatsApp version was unsupported and fail to save selected messages.
+- Fixed video preview controls covering the video or appearing behind system bars and display cutouts.
+- Fixed an issue where Anti-Revoke could mark the wrong message when it could not identify the original message.
