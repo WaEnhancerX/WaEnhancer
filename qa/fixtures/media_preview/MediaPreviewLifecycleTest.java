@@ -290,6 +290,31 @@ public final class MediaPreviewLifecycleTest {
         assertTrue("Original host-owned media must survive preview cleanup",file.isFile());
     }
 
+    @Test public void videoAndControlsHaveSeparateSpaceInsideSystemBars() throws Exception {
+        open(null,"video/mp4",local(".mp4"));settle();
+        Dialog dialog=latest();
+        ViewGroup content=dialog.findViewById(android.R.id.content);
+        View root=content.getChildAt(0);
+        VideoView screen=video(root);
+        assertNotNull(screen);
+        ViewGroup player=(ViewGroup)screen.getParent();
+        View controls=player.getChildAt(player.getChildCount()-1);
+        for (int[] size : new int[][]{{720,1280,0,23,0,52},{1280,720,48,0,21,0}}) {
+            android.graphics.Rect safe=new android.graphics.Rect(size[2],size[3],size[4],size[5]);
+            root.dispatchApplyWindowInsets(new android.view.WindowInsets(safe));
+            root.measure(View.MeasureSpec.makeMeasureSpec(size[0],View.MeasureSpec.EXACTLY),
+                    View.MeasureSpec.makeMeasureSpec(size[1],View.MeasureSpec.EXACTLY));
+            root.layout(0,0,size[0],size[1]);
+            assertTrue("Video must have space",screen.getHeight()>0);
+            assertTrue("Controls must be visible",controls.getHeight()>0);
+            assertTrue("Controls must sit below video",screen.getBottom()<=controls.getTop());
+            assertEquals(safe.left,root.getPaddingLeft());
+            assertEquals(safe.top,root.getPaddingTop());
+            assertEquals(safe.right,root.getPaddingRight());
+            assertEquals(safe.bottom,root.getPaddingBottom());
+        }
+    }
+
     @Test public void replacementStopsTheOldVideoUpdater() throws Exception {
         open(null,"video/mp4",local(".mp4"));settle();
         Dialog oldDialog=latest();VideoView previous=video(oldDialog.getWindow().getDecorView());assertNotNull(previous);

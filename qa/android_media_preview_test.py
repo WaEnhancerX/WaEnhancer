@@ -21,7 +21,7 @@ import urllib.request
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-EXPECTED_TESTS = 63
+EXPECTED_TESTS = 66
 JAVA = Path('app/src/main/java/com/waenhancer')
 SOURCES = [JAVA/'xposed/features/media/MediaPreviewHook.kt',
            JAVA/'xposed/core/BaseFeature.kt', JAVA/'xposed/utils/HKDFv3.kt',

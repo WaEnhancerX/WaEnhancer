@@ -21,6 +21,7 @@ import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
 import android.media.MediaPlayer
 import android.net.Uri
+import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
@@ -31,6 +32,7 @@ import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
 import android.view.Window
+import android.view.WindowInsets
 import android.view.WindowManager
 import android.widget.FrameLayout
 import android.widget.HeaderViewListAdapter
@@ -565,6 +567,10 @@ class MediaPreviewHook(
                             val progressBar = loadingUi.progressBar
                             val progressText = loadingUi.statusText
 
+                            mainContainer.setOnApplyWindowInsetsListener { view, insets ->
+                                applyPreviewInsets(view, insets)
+                                insets
+                            }
                             dialog.setContentView(mainContainer)
                             dialog.setOnDismissListener { closePreview(session) }
                             dialog.window?.decorView?.addOnAttachStateChangeListener(object : View.OnAttachStateChangeListener {
@@ -940,13 +946,35 @@ class MediaPreviewHook(
         }
     }
 
+    // Use only the insets passed through the dialog decor. Recompute on rotation.
+    @Suppress("DEPRECATION")
+    private fun applyPreviewInsets(view: View, insets: WindowInsets) {
+        if (Build.VERSION.SDK_INT >= 30) {
+            val area = insets.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout())
+            view.setPadding(area.left, area.top, area.right, area.bottom)
+        } else {
+            val cutout = if (Build.VERSION.SDK_INT >= 28) insets.displayCutout else null
+            view.setPadding(
+                maxOf(insets.systemWindowInsetLeft, cutout?.safeInsetLeft ?: 0),
+                maxOf(insets.systemWindowInsetTop, cutout?.safeInsetTop ?: 0),
+                maxOf(insets.systemWindowInsetRight, cutout?.safeInsetRight ?: 0),
+                maxOf(insets.systemWindowInsetBottom, cutout?.safeInsetBottom ?: 0)
+            )
+        }
+    }
+
     private fun displayVideo(session: PreviewSession, context: Context, container: FrameLayout, file: File) {
         try {
             val screen = VideoView(context)
             session.videoView = screen
             val panel = PlaybackPanel(session, screen)
-            container.addView(screen, FrameLayout.LayoutParams(-1, -1, Gravity.CENTER))
-            container.addView(panel.root, FrameLayout.LayoutParams(-1, -2, Gravity.BOTTOM))
+            val playerLayout = LinearLayout(context).apply {
+                orientation = LinearLayout.VERTICAL
+                gravity = Gravity.CENTER
+                addView(screen, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
+                addView(panel.root, ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
+            }
+            container.addView(playerLayout, FrameLayout.LayoutParams(-1, -1))
             screen.setOnPreparedListener { player ->
                 if (isCurrent(session)) {
                     session.mediaPlayer = player
