@@ -325,11 +325,9 @@ public class AntiRevokeHook extends BaseFeature {
 
     @Nullable
     private String revokeTargetId(Object event, @Nullable Field target) throws IllegalAccessException {
-        if (target != null && target.getDeclaringClass().isInstance(event)) {
-            String value = (String) target.get(event);
-            return value == null || value.trim().isEmpty() ? null : value;
-        }
-        return extractKeyIdFromFMessage(event);
+        if (target == null || !target.getDeclaringClass().isInstance(event)) return null;
+        String value = (String) target.get(event);
+        return value == null || value.trim().isEmpty() ? null : value;
     }
 
     private void hookBytecodeRevocation() {
@@ -345,6 +343,8 @@ public class AntiRevokeHook extends BaseFeature {
             }
             if (revokeMethod != null) {
                 final Field targetField = resolveRevokeTarget(revokeMethod);
+                // Never disable SQLite recovery unless we can identify the original bubble.
+                if (targetField == null) return;
                 XposedBridge.hookMethod(revokeMethod, new XC_MethodHook() {
                     @Override
                     protected void beforeHookedMethod(MethodHookParam param) {
@@ -353,11 +353,11 @@ public class AntiRevokeHook extends BaseFeature {
 
                         try {
                             Object fMessage = null;
-                            if (param.args != null) {
-                                for (Object arg : param.args) {
-                                    if (WaMessage.isMessage(arg)) { fMessage = arg; break; }
-                                }
-                                if (fMessage == null && param.args.length > 0) fMessage = param.args[0];
+                            if (param.args == null) return;
+                            for (Object arg : param.args) {
+                                if (!targetField.getDeclaringClass().isInstance(arg)) continue;
+                                if (fMessage != null && fMessage != arg) return;
+                                fMessage = arg;
                             }
                             if (fMessage == null) return;
 

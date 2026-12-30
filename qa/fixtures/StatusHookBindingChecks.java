@@ -27,6 +27,7 @@ public final class StatusHookBindingChecks {
         String target = "original-bubble";
         String unrelated = "other";
     }
+    static class AdminControl extends Control { String moderator = "admin"; }
     static class FieldUse {
         final Field value;
         FieldUse(Field field) { value = field; }
@@ -94,7 +95,7 @@ public final class StatusHookBindingChecks {
 
     private boolean isAntiRevokeStatusEnabled() { return enabled; }
     private Boolean extractIsFromMe(Object key) { return key instanceof Key ? ((Key) key).fromMe : null; }
-    private String extractKeyIdFromFMessage(Object key) { return key instanceof Key ? ((Key) key).id : null; }
+    private String extractKeyIdFromFMessage(Object key) { return key instanceof Key ? ((Key) key).id : WaMessage.id(key); }
     private String extractSenderJid(Object key) { return "fixture"; }
     private void showDeletedMessageToast(String sender) {}
     private String resolveStatusSenderJid(Object target, Object metadata) { return "fixture"; }
@@ -259,6 +260,10 @@ public final class StatusHookBindingChecks {
         dex.reads.add(new FieldUse(Control.class.getDeclaredField("target")));
         Field target = host.resolveRevokeTarget(XposedBridge.method);
         check("original-bubble".equals(host.revokeTargetId(event,target)), "event must resolve to original bubble");
+        check("original-bubble".equals(host.revokeTargetId(new AdminControl(), target)),
+                "admin event must use the inherited original ID");
+        check(host.revokeTargetId(event, null) == null, "missing target must not use envelope ID");
+        check(host.revokeTargetId(new SpecificMessage(), target) == null, "wrong subtype must not use envelope ID");
         event.target = "";
         check(host.revokeTargetId(event,target) == null, "empty target must not mark event ID");
         dex.reads.add(new FieldUse(Control.class.getDeclaredField("unrelated")));

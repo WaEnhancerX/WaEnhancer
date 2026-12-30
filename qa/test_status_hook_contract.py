@@ -59,12 +59,15 @@ def main() -> None:
             subprocess.run(["java", "-cp", str(temp), "TestStatusHookContract"], check=True)
         subprocess.run(["java", "-cp", str(temp), "StatusHookBindingChecks", args.scenario], check=True)
     if args.source.resolve() == (PRIVACY / "AntiRevokeHook.java").resolve():
+        revoke = method(source, "hookBytecodeRevocation")
+        assert revoke.index("if (targetField == null) return;") < revoke.index("XposedBridge.hookMethod(")
+        assert "targetField.getDeclaringClass().isInstance(arg)" in revoke
         # Cache invalidation and call binding are checked alongside the compiled behavior.
         for key in ("waex_status_to_message_mapper_v2", "waex_status_key_class_v4", "waex_revoke_status_manager_v4"):
             assert '"' + key + '"' in source, key
         assert "findArgumentOfType" not in method(source, "hookStatusBytecodeRevocation")
         assert "setHandledResult(param)" not in method(source, "hookStatusBytecodeRevocation")
-        print("5 status discovery/cache callsite guards passed")
+        print("7 revoke and status callsite guards passed")
 
 
 if __name__ == "__main__":
