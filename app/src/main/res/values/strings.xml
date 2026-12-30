@@ -604,6 +604,15 @@
     <string name="feat_transcode_unsupported_aac_desc">Convert unsupported AAC tracks when uploading videos.</string>
     <string name="feat_status_expiration_time_title">Status time remaining</string>
     <string name="feat_status_expiration_time_desc">Show how long each status has left in the viewer.</string>
+    <string name="feat_export_stickers_title">Save stickers to gallery</string>
+    <string name="feat_export_stickers_desc">Select a sticker in chat or open its details to save a static PNG or animated WebP.</string>
+    <string name="save_sticker_action">Save sticker to gallery</string>
+    <string name="save_sticker_success">Sticker saved to gallery</string>
+    <string name="save_sticker_missing">Download a WebP sticker first</string>
+    <string name="feat_remove_document_metadata_title">Remove EXIF from image documents</string>
+    <string name="feat_remove_document_metadata_desc">Strip location and camera details from JPEG, PNG and WebP images sent as documents. Keeps orientation and the original file. Unsupported formats pass through. Invalid images, motion photos and supported images over 128 MiB may be blocked.</string>
+    <string name="document_metadata_unavailable">EXIF removal is unavailable. Documents may include location data.</string>
+    <string name="document_metadata_error">Could not safely prepare the document. Sending stopped.</string>
     <string name="feat_restore_stickers_title">Restore favorite stickers</string>
     <string name="feat_restore_stickers_desc">Adds Restore stickers to the WhatsApp Home menu. Preview saved stickers before adding them to Favorites.</string>
     <string name="home_action_hint">Long-press and drag or use arrows to reorder. Checked actions appear on the toolbar, others in the menu. Only enabled shortcuts appear in WhatsApp.</string>

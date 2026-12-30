@@ -29,6 +29,7 @@ import com.waenhancer.xposed.core.db.HideSeenStore
 import com.waenhancer.xposed.core.devkit.DexSearchEngine
 import com.waenhancer.xposed.core.wa.WaJid
 import com.waenhancer.xposed.core.wa.WaMessage
+import com.waenhancer.xposed.features.media.StickerExportHook
 import com.waenhancer.xposed.features.homescreen.MenuIconLoader
 import com.waenhancer.xposed.features.privacy.BlueOnReplyHook
 import com.waenhancer.xposed.utils.ActivityTracker
@@ -77,9 +78,14 @@ class SeenTraceHook(
 
     @Throws(Throwable::class)
     override fun hook() {
-        if (!isEnabled(PREF_KEY, false)) return
+        val receipts = isEnabled(PREF_KEY, false)
+        if (!receipts && !isEnabled("export_stickers")) return
 
         WaMessage.init(context, classLoader)
+        if (!receipts) {
+            hookSelectionMenu()
+            return
+        }
 
         HideSeenStore.setChangeListener { jid, messageId, type, sent ->
             onReceiptChanged(jid, messageId, type, sent)
@@ -201,7 +207,8 @@ class SeenTraceHook(
      */
     private fun injectSelectionItem(callback: Any?, args: Array<Any?>) {
         if (callback == null) return
-        if (!isEnabled(PREF_KEY, false)) return
+        val stickers = isEnabled("export_stickers")
+        if (!stickers && !isEnabled(PREF_KEY, false)) return
         val activity = ActivityTracker.getCurrentActivity() ?: return
         if (!activity.javaClass.simpleName.contains("Conversation")) return
 
@@ -211,6 +218,12 @@ class SeenTraceHook(
         // The selection lives on the callback (or the mode). An empty result means this is some
         // other action mode (text selection, media) — leave it alone.
         val selected = selectedMessages(callback, mode)
+        if (stickers) runCatching {
+            StickerExportHook.bindSelection(context, menu, selected.singleOrNull()) {
+                if (isEnabled("export_stickers")) selectedMessages(callback, mode).singleOrNull() else null
+            }
+        }.onFailure { HookErrors.swallowed(TAG, it) }
+        if (!isEnabled(PREF_KEY, false)) return
         if (DEBUG) debugSelection("inject", callback, mode, selected)
         if (!ChatReceiptMenu.needsSelectionAction(menu, selected.isNotEmpty())) return
 

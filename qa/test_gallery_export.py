@@ -7,6 +7,8 @@ from pathlib import Path
 import argparse, subprocess, tempfile
 ROOT = Path(__file__).resolve().parents[1]
 STUBS = {
+'com/waenhancer/xposed/utils/HookErrors.java': '''package com.waenhancer.xposed.utils;
+public final class HookErrors { public static void swallowed(String name, Throwable failure) {} }''',
 'android/content/ContentValues.java': '''package android.content;
 import java.util.*; public class ContentValues { public final Map<String,Object> m=new HashMap<>();
 public void put(String k,String v){m.put(k,v);}public void put(String k,Integer v){m.put(k,v);}

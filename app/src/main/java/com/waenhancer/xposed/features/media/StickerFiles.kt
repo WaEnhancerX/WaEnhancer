@@ -22,7 +22,7 @@ internal object StickerFiles {
     private val encodedName = Regex("[A-Za-z0-9+-]{43}=")
 
     @Suppress("DEPRECATION")
-    private fun folders(context: Context, account: File): List<File> {
+    fun folders(context: Context, account: File): List<File> {
         val folders = mutableListOf(File(account, "files/Stickers"))
         val app = if (context.packageName == "com.whatsapp.w4b") "WhatsApp Business" else "WhatsApp"
         val roots = context.externalMediaDirs.filterNotNull().toMutableList()

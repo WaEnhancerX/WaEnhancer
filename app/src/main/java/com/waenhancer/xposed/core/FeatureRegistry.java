@@ -71,6 +71,8 @@ import com.waenhancer.xposed.features.media.VoiceSpeedHook;
 import com.waenhancer.xposed.features.media.AudioCompatibilityHook;
 import com.waenhancer.xposed.features.media.StatusExpiryHook;
 import com.waenhancer.xposed.features.media.StickerRestoreHook;
+import com.waenhancer.xposed.features.media.StickerExportHook;
+import com.waenhancer.xposed.features.media.DocumentMetadataHook;
 import com.waenhancer.xposed.features.media.ProfilePhotoDownloadHook;
 import com.waenhancer.xposed.features.media.ProximitySensorHook;
 import com.waenhancer.xposed.features.media.StatusDownloadHook;
@@ -417,7 +419,7 @@ public final class FeatureRegistry {
                 () -> new MessageDeviceSourceHook(context, classLoader, prefs));
 
         registerFeature(SeenTraceHook.class, "Conversation",
-                () -> prefs.getBoolean("seen_trace", false),
+                () -> prefs.getBoolean("seen_trace", false) || prefs.getBoolean("export_stickers", false),
                 () -> new SeenTraceHook(context, classLoader, prefs));
 
         registerFeature(MinorFixesHook.class, "Conversation",
@@ -508,6 +510,14 @@ public final class FeatureRegistry {
         registerFeature(StatusExpiryHook.class, "Media",
                 () -> prefs.getBoolean("status_expiration_time", false),
                 () -> new StatusExpiryHook(context, classLoader, prefs));
+
+        registerFeature(StickerExportHook.class, "Media",
+                () -> prefs.getBoolean("export_stickers", false),
+                () -> new StickerExportHook(context, classLoader, prefs));
+
+        registerFeature(DocumentMetadataHook.class, "Media",
+                () -> prefs.getBoolean("remove_document_metadata", false),
+                () -> new DocumentMetadataHook(context, classLoader, prefs));
 
         registerFeature(StickerRestoreHook.class, "Media",
                 () -> prefs.getBoolean("restore_stickers", false),
@@ -643,7 +653,8 @@ public final class FeatureRegistry {
             Collections.unmodifiableSet(new HashSet<>(Arrays.asList(
                     HideReceiptsHook.class, BlueOnReplyHook.class, TypingPrivacyHook.class,
                     FreezeLastSeenHook.class, AlwaysOnlineHook.class, CallPrivacyHook.class,
-                    AntiRevokeHook.class, AntiViewOnceHook.class, DndModeHook.class)));
+                    AntiRevokeHook.class, AntiViewOnceHook.class, DndModeHook.class,
+                    DocumentMetadataHook.class)));
 
     private void registerFeature(Class<? extends BaseFeature> type, String category,
                                  FeatureFactory factory) {
