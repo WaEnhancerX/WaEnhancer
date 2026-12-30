@@ -1,5 +1,7 @@
 package com.waenhancer.ui.screens.settings
 
+import com.waenhancer.config.HomeActionLayout
+import com.waenhancer.ui.components.HomeActionEditor
 import com.waenhancer.theme.ThemeCssValidator
 import com.waenhancer.ui.components.WaexSheetTitle
 
@@ -820,6 +822,9 @@ private fun TypedStyleEditorDialog(
     onSaved: () -> Unit
 ) {
     val context = LocalContext.current
+    var homeLayout by remember(key, preferenceManager) {
+        mutableStateOf(if (key == "quick_home_menu") preferenceManager.getString(HomeActionLayout.KEY, "").orEmpty() else "")
+    }
     val completeSave: (Boolean) -> Unit = { saved ->
         if (saved) {
             onSaved()
@@ -869,7 +874,16 @@ private fun TypedStyleEditorDialog(
                 "icons" to UiText.get(R.string.waex_ui_toolbar_icons, "Toolbar icons")
             ),
             onDismiss = onDismiss,
-            onSave = { completeSave(preferenceManager.putPublicString("waex_menu_style", it)) }
+            extraContent = { mode ->
+                if (mode == "icons") HomeActionEditor(homeLayout) { homeLayout = it }
+            },
+            onSave = { mode ->
+                if (mode == "icons") {
+                    completeSave(preferenceManager.putPublicStrings(mapOf("waex_menu_style" to mode, HomeActionLayout.KEY to homeLayout)))
+                } else {
+                    completeSave(preferenceManager.putPublicString("waex_menu_style", mode))
+                }
+            }
         )
         "hide_ui_tabs" -> MultiChoiceValueEditorDialog(
             title = UiText.get(R.string.waex_ui_hide_home_tabs_label, "Hide home tabs"),
@@ -975,6 +989,7 @@ private fun ChoiceValueEditorDialog(
     selectedValue: String,
     choices: List<Pair<String, String>>,
     optionPreview: ((String) -> String)? = null,
+    extraContent: (@Composable (String) -> Unit)? = null,
     onDismiss: () -> Unit,
     onSave: (String) -> Unit
 ) {
@@ -1061,6 +1076,7 @@ private fun ChoiceValueEditorDialog(
                         )
                     }
                 }
+                extraContent?.invoke(selected)
             }
 
             Spacer(modifier = Modifier.height(24.dp))

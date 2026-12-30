@@ -23,7 +23,7 @@ EDITORS = {
     'custom_theme': ('css_theme', 'String', 'TextValueEditorDialog', 'it.trim()'),
     'custom_view_dpi': ('change_dpi', 'String', 'TextValueEditorDialog', 'it.trim()'),
     'chat_filters': ('chatfilter', 'String', 'ChoiceValueEditorDialog', 'it'),
-    'quick_home_menu': ('waex_menu_style', 'String', 'ChoiceValueEditorDialog', 'it'),
+    'quick_home_menu': ('waex_menu_style', 'String', 'ChoiceValueEditorDialog', 'mode'),
     'hide_ui_tabs': ('hidetabs', 'StringSet', 'MultiChoiceValueEditorDialog', 'it'),
 }
 CONSUMERS = {
@@ -56,7 +56,12 @@ def check_wiring(styles):
         arm = re.split(r'\n        (?:"[^"]+"|else) ->', arm, maxsplit=1)[0]
         assert 'preferenceManager.get' + typ + '("' + key + '",' in arm
         call = f'completeSave(preferenceManager.putPublic{typ}("{key}", {value}))'
-        assert 'onSave = { ' + call + ' }' in arm, ui
+        if ui == "quick_home_menu":
+            assert 'onSave = { mode ->' in arm and call in arm
+            assert 'if (mode == "icons")' in arm and 'HomeActionEditor(homeLayout)' in arm
+            assert 'completeSave(preferenceManager.putPublicStrings(mapOf("waex_menu_style" to mode, HomeActionLayout.KEY to homeLayout)))' in arm
+        else:
+            assert 'onSave = { ' + call + ' }' in arm, ui
     # Do not erase optional receipt and current proximity integration when rebasing.
     if 'ManualSeenTickPreferencePolicy.isEnabled' in styles:
         # #35 may include the checked persistence follow-up independently of #39.
@@ -81,7 +86,11 @@ def main():
         schema_type = 'STRING_SET' if typ == 'StringSet' else 'STRING'
         assert re.search(r'add\(entries,\s*"'+key+r'",\s*Type\.'+schema_type+r'\b', schema), key
         consumer = (SRC/CONSUMERS[key]).read_text(encoding='utf-8')
-        assert re.search(r'get'+typ+r'\(\s*"'+key+r'"', consumer), key
+        if key == "css_theme":
+            assert 'const val CSS_KEY = "css_theme"' in consumer
+            assert 'if (hasPref(CSS_KEY)) getStringPref(CSS_KEY, "")' in consumer
+        else:
+            assert re.search(r'get'+typ+r'\(\s*"'+key+r'"', consumer), key
     check_wiring(styles)
     mutations = []
     for key, typ, _, value in EDITORS.values():

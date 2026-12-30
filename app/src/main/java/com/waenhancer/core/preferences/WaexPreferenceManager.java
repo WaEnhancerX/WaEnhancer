@@ -269,6 +269,31 @@ public final class WaexPreferenceManager implements CustomAbPropsStore {
         }
     }
 
+    /** Save related text settings in one transaction, including their target prefix. */
+    public boolean putPublicStrings(Map<String, String> values) {
+        if (values == null || values.isEmpty()) return false;
+        try {
+            Map<String, String> batch = new LinkedHashMap<>(values);
+            SharedPreferences store = PreferenceStores.publicStore(context);
+            SharedPreferences.Editor editor = store.edit();
+            for (Map.Entry<String, String> entry : batch.entrySet()) {
+                if (entry.getValue() == null || !isPublicType(entry.getKey(), PreferenceSchema.Type.STRING)) {
+                    return false;
+                }
+                editor.putString(resolvedKey(entry.getKey()), entry.getValue());
+            }
+            if (!editor.commit()) return false;
+            for (String key : batch.keySet()) {
+                recordChanged(key, "PUT");
+                PreferenceRestartTracker.onPreferenceChanged(store, resolvedKey(key));
+            }
+            notifyChange();
+            return true;
+        } catch (RuntimeException ignored) {
+            return false;
+        }
+    }
+
     /** Commit a defensive snapshot of a public STRING_SET, notifying only on success. */
     public boolean putPublicStringSet(String key, Set<String> value) {
         if (value == null || !isPublicType(key, PreferenceSchema.Type.STRING_SET)) return false;

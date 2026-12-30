@@ -1,5 +1,7 @@
 package com.waenhancer.ui.screens.privacy
 
+import com.waenhancer.config.HomeActionLayout
+import com.waenhancer.ui.components.HomeActionEditor
 import com.waenhancer.utils.UiText
 import com.waenhancer.utils.EmojiInputPolicy
 
@@ -202,7 +204,7 @@ fun GlobalPrivacySettingsScreen(
         )
     }
 
-    var waexMenuStyle by remember {
+    var waexMenuStyle by remember(preferenceManager, targetEpoch) {
         mutableStateOf(preferenceManager.getString("waex_menu_style", "grouped") ?: "grouped")
     }
 
@@ -720,6 +722,26 @@ fun GlobalPrivacySettingsScreen(
                                         isUnlocked = isPro,
                                         modifier = Modifier.align(Alignment.TopEnd)
                                     )
+                                }
+                            }
+
+                            if (item.key == "jump_to_first_message" && settingsState[item.key] == true && !isItemDisabled) {
+                                var showButton by remember(preferenceManager, targetEpoch) {
+                                    mutableStateOf(preferenceManager.getBoolean("first_message_scroll_button", false))
+                                }
+                                Row(
+                                    modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 8.dp),
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Text(UiText.get(R.string.first_message_scroll_button, "Show a shortcut above the scroll-to-bottom button"),
+                                        modifier = Modifier.weight(1f), style = typography.bodyMd, color = colors.onSurface)
+                                    StitchSwitch(checked = showButton, onCheckedChange = { next ->
+                                        if (preferenceManager.putBooleans(mapOf("first_message_scroll_button" to next))) {
+                                            showButton = next
+                                        } else {
+                                            Toast.makeText(context, R.string.waex_ui_unable_to_save_setting, Toast.LENGTH_SHORT).show()
+                                        }
+                                    })
                                 }
                             }
 
@@ -1270,8 +1292,11 @@ fun GlobalPrivacySettingsScreen(
                                                         .clip(RoundedCornerShape(8.dp))
                                                         .background(if (isSelected) colors.primary else Color.Transparent)
                                                         .clickable {
-                                                            waexMenuStyle = value
-                                                            preferenceManager.putString("waex_menu_style", value)
+                                                            if (preferenceManager.putPublicString("waex_menu_style", value)) {
+                                                                waexMenuStyle = value
+                                                            } else {
+                                                                Toast.makeText(context, R.string.waex_ui_unable_to_save_setting, Toast.LENGTH_SHORT).show()
+                                                            }
                                                         }
                                                         .padding(vertical = 8.dp),
                                                     contentAlignment = Alignment.Center
@@ -1282,6 +1307,18 @@ fun GlobalPrivacySettingsScreen(
                                                         fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
                                                         color = if (isSelected) Color.White else colors.onSurfaceVariant
                                                     )
+                                                }
+                                            }
+                                        }
+                                        if (waexMenuStyle == "icons") {
+                                            var layout by remember(preferenceManager, targetEpoch) {
+                                                mutableStateOf(preferenceManager.getString(HomeActionLayout.KEY, "").orEmpty())
+                                            }
+                                            HomeActionEditor(layout) { next ->
+                                                if (preferenceManager.putPublicString(HomeActionLayout.KEY, next)) {
+                                                    layout = next
+                                                } else {
+                                                    Toast.makeText(context, R.string.waex_ui_unable_to_save_setting, Toast.LENGTH_SHORT).show()
                                                 }
                                             }
                                         }

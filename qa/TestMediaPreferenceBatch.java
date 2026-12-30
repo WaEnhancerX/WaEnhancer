@@ -129,6 +129,12 @@ public final class TestMediaPreferenceBatch {
             check(c.publicStore.commits == commits + 1, "typed string commits exactly once");
             check(c.resolver.notifications == notifications + 1, "typed string notification");
         }
+        int beforeLayout = c.publicStore.commits, beforeNotify = c.resolver.notifications;
+        Map<String, String> layout = Map.of("waex_menu_style", "icons", "home_action_layout", "-restartbutton,ghostmode");
+        check(m.putPublicStrings(layout), "home layout save failed");
+        check(c.publicStore.commits == beforeLayout + 1, "layout must be committed atomically");
+        check(c.resolver.notifications == beforeNotify + 1, "layout must notify once");
+        check("-restartbutton,ghostmode".equals(m.getString("home_action_layout", "")), "layout lost");
         Set<String> tabs = new LinkedHashSet<>(Arrays.asList("300", "600"));
         check(m.putPublicStringSet("hidetabs", tabs), "valid typed set rejected");
         tabs.add("400");
@@ -140,11 +146,13 @@ public final class TestMediaPreferenceBatch {
         check(m.getStringSet("hidetabs", tabs).isEmpty(), "empty set did not reset tabs");
         check(m.putPublicString("css_theme", ""), "empty CSS reset rejected");
         int commits = c.publicStore.commits, notifications = c.resolver.notifications;
-        check(PreferenceRestartTracker.changes.size() == restartBefore + 7,
+        check(PreferenceRestartTracker.changes.size() == restartBefore + 9,
                 "typed successful writes did not report every changed key");
         for (String key : new String[]{null, "", "unknown_typed_setting", "imagequality", "hidetabs", "app_theme_mode"}) {
             check(!m.putPublicString(key, "invalid"), "unknown, private or wrong-type string accepted: " + key);
         }
+        check(!m.putPublicStrings(Map.of("waex_menu_style", "grouped", "imagequality", "on")), "mixed batch accepted");
+        check("icons".equals(m.getString("waex_menu_style", "")), "invalid batch partially applied");
         check(!m.putPublicString("css_theme", null), "null string accepted");
         for (String key : new String[]{null, "", "unknown_typed_setting", "css_theme", "imagequality", "app_theme_mode"}) {
             check(!m.putPublicStringSet(key, tabs), "unknown, private or wrong-type set accepted: " + key);
@@ -158,6 +166,7 @@ public final class TestMediaPreferenceBatch {
         check(c.resolver.notifications == notifications, "rejected input notified");
         for (boolean mutateMemory : new boolean[]{false, true}) {
             c.publicStore.failCommit = true; c.publicStore.applyBeforeFailure = mutateMemory;
+            check(!m.putPublicStrings(layout), "failed layout commit reported success");
             check(!m.putPublicString("css_theme", "failed-save"), "failed string commit reported success");
             check(!m.putPublicStringSet("hidetabs", tabs), "failed set commit reported success");
             check(c.resolver.notifications == notifications, "failed commit notified");
@@ -172,13 +181,13 @@ public final class TestMediaPreferenceBatch {
         check(!m.putPublicString("css_theme", "error"), "editor exception escaped string writer");
         check(!m.putPublicStringSet("hidetabs", tabs), "editor exception escaped set writer");
         check(c.resolver.notifications == notifications, "exception triggered notification");
-        check(PreferenceRestartTracker.changes.size() == restartBefore + 7,
+        check(PreferenceRestartTracker.changes.size() == restartBefore + 9,
                 "rejected, failed or exceptional typed writes were reported as changes");
         c.publicStore.throwEdit = false;
         check(m.putPublicString("css_theme", "retry"), "string retry failed");
         check(m.putPublicStringSet("hidetabs", tabs), "set retry failed");
         check(c.resolver.notifications == notifications + 2, "successful retries not notified");
-        check(PreferenceRestartTracker.changes.size() == restartBefore + 9,
+        check(PreferenceRestartTracker.changes.size() == restartBefore + 11,
                 "successful retries were not reported as changes");
     }
 

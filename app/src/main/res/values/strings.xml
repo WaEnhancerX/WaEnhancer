@@ -606,4 +606,8 @@
     <string name="feat_status_expiration_time_desc">Show how long each status has left in the viewer.</string>
     <string name="feat_restore_stickers_title">Restore favorite stickers</string>
     <string name="feat_restore_stickers_desc">Adds Restore stickers to the WhatsApp Home menu. Preview saved stickers before adding them to Favorites.</string>
+    <string name="home_action_hint">Long-press and drag or use arrows to reorder. Checked actions appear on the toolbar, others in the menu. Only enabled shortcuts appear in WhatsApp.</string>
+    <string name="home_action_up">Move %1$s up</string>
+    <string name="home_action_down">Move %1$s down</string>
+    <string name="first_message_scroll_button">Show a shortcut above the scroll-to-bottom button</string>
 </resources>
