@@ -45,9 +45,17 @@ class TargetScopeStateTest {
     }
 
     @Test fun `process list parses modern ps output and skips header`() {
-        val snap = parseProcessList("  PID NAME\n  101 com.example.chat\n  202 com.example.chat:service\n  303 zygote64\n  404 com.example.chat\n", 5L)
+        val snap = parseProcessList("  PID NAME\n  101 com.example.chat\n  404 com.example.chat\n", 5L)
         assertEquals(setOf(101, 404), snap.pidsFor("com.example.chat"))
         assertEquals(emptySet<Int>(), snap.pidsFor("com.other.app")) // exhaustive: absent means not running
+    }
+
+    @Test fun `unfiltered service or system rows make the process list uncertain`() {
+        for (name in listOf("com.example.chat:service", "zygote64")) {
+            val snap = parseProcessList("101 com.example.chat\n202 $name\n", 5L)
+            assertFalse(snap.complete)
+            assertEquals(null, snap.pidsFor("com.example.chat"))
+        }
     }
 
     @Test fun `process list parses legacy toolbox layout`() {
@@ -73,9 +81,14 @@ class TargetScopeStateTest {
         assertEquals(emptySet<Int>(), snap?.pidsFor("com.whatsapp.w4b"))
     }
 
+    @Test fun `framed probe without manager or with foreign rows is rejected`() {
+        assertEquals(null, RootProbe.parseRuntime("WAEX_PS_BEGIN\n 9 com.whatsapp\nWAEX_PS_END\n", 0L))
+        assertEquals(null, RootProbe.parseRuntime("WAEX_PS_BEGIN\n 8 com.waenhancer\n 9 com.a.b\nWAEX_PS_END\n", 0L))
+    }
+
     @Test fun `complete process probe yields snapshot`() {
-        val snap = RootProbe.parseRuntime("WAEX_LSPOSED_DB_OK\nWAEX_PS_BEGIN\n PID NAME\n 9 com.a.b\nWAEX_PS_END\n", 0L)
-        assertEquals(setOf(9), snap?.pidsFor("com.a.b"))
+        val snap = RootProbe.parseRuntime("WAEX_LSPOSED_DB_OK\nWAEX_PS_BEGIN\n PID NAME\n 8 com.waenhancer\n 9 com.whatsapp\nWAEX_PS_END\n", 0L)
+        assertEquals(setOf(9), snap?.pidsFor("com.whatsapp"))
     }
 
     @Test fun `scoped app outside the supported list is never a target`() {
