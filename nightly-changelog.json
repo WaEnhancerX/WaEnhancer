@@ -1,6 +1,8 @@
 {
   "schema": 1,
   "channel": "nightly",
-  "fragments": [],
-  "notes": ""
+  "fragments": [
+    "delete-for-me-compatibility.txt"
+  ],
+  "notes": "[Fixes]\n- Fixed an issue where Preserve Delete for Me could report that the WhatsApp version was unsupported and fail to save selected messages.\n"
 }
