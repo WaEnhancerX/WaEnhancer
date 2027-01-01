@@ -26,7 +26,7 @@ EXPECTED_CALLS = {
     "xposed/bridge/client/PreferenceBridgeClient.java": 2,
     "xposed/core/FeatureRegistry.java": 1,
     "xposed/features/conversation/PreserveDeleteForMeHook.kt": 1,
-    "xposed/features/media/CallRecordingHook.java": 3,
+    "xposed/features/media/CallRecordingHook.java": 6,
     "xposed/features/media/VoiceTranscriptionBridge.java": 3,
     "xposed/utils/WhatsAppProcessRestarter.java": 1,
     "xposed/utils/TargetExitReporter.java": 1,
