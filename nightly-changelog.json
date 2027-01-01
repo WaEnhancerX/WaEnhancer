@@ -1,10 +1,6 @@
 {
   "schema": 1,
   "channel": "nightly",
-  "fragments": [
-    "navigation-and-message-fixes.txt",
-    "restore-delete-for-me.txt",
-    "sticker-export-and-document-privacy.txt"
-  ],
-  "notes": "[Added]\n- In Toolbar icons mode, drag shortcuts or use the arrows to reorder them. Choose which shortcuts appear on the toolbar and which stay in the menu.\n- Jump to First Message now has an optional shortcut above the scroll-to-bottom button in chats.\n- Restore messages saved by Delete for Me from this build onward to their original chat without sending them again. Text restoration is free. Restoring media requires Pro.\n- Save downloaded stickers to the gallery from sticker details, the floating menu or the selection toolbar. Static stickers keep their transparency as PNGs and animated stickers stay in WebP format.\n- Optionally remove location and camera metadata from JPEG, PNG and WebP images sent as documents without changing the original file.\n\n[Fixes]\n- Fixed video preview controls covering the video or appearing behind system bars and display cutouts.\n- Fixed an issue where Anti-Revoke could mark the wrong message when it could not identify the original message.\n- Fixed the Save sticker action failing to load in sticker details on WhatsApp and WhatsApp Business 2.27.2.2.\n\n[Improvements]\n- WAEX removes a preserved message from the vault after WhatsApp confirms the restore. If the original media file is unavailable, the vault keeps its saved copy.\n- Confirm actions in bottom sheets throughout WAEX, including message restores, update warnings and clearing diagnostic logs.\n"
+  "fragments": [],
+  "notes": ""
 }

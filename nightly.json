@@ -1,8 +1,30 @@
 {
   "schema": 1,
   "channel": "nightly",
-  "updated_at": "2026-12-30T21:36:50Z",
+  "updated_at": "2027-01-01T15:56:32Z",
   "releases": [
+    {
+      "tag": "20100505-2.1.0-nightly.17",
+      "version_name": "2.1.0-nightly.17",
+      "version_code": 20100505,
+      "published_at": "2027-01-01T15:56:03Z",
+      "html_url": "https://github.com/WaEnhancerX/WaEnhancer/releases/tag/20100505-2.1.0-nightly.17",
+      "assets": [
+        {
+          "name": "WaEnhancerX-v2.1.0-nightly.17_debug.apk",
+          "url": "https://github.com/WaEnhancerX/WaEnhancer/releases/download/20100505-2.1.0-nightly.17/WaEnhancerX-v2.1.0-nightly.17_debug.apk",
+          "size": 10363836,
+          "sha256": "6e5b1a0a1de4f9152a2acbf2b1d5d4144960cc8c087dd401928e48f924f43bac"
+        },
+        {
+          "name": "WaEnhancerX-v2.1.0-nightly.17_release.apk",
+          "url": "https://github.com/WaEnhancerX/WaEnhancer/releases/download/20100505-2.1.0-nightly.17/WaEnhancerX-v2.1.0-nightly.17_release.apk",
+          "size": 10462077,
+          "sha256": "5d921d9e4d3156420bfd497032e301b324fac9e88541961a3c7a58f1b2a9b20f"
+        }
+      ],
+      "notes": "[Added]\n- In Toolbar icons mode, drag shortcuts or use the arrows to reorder them. Choose which shortcuts appear on the toolbar and which stay in the menu.\n- Jump to First Message now has an optional shortcut above the scroll-to-bottom button in chats.\n- Restore messages saved by Delete for Me from this build onward to their original chat without sending them again. Text restoration is free. Restoring media requires Pro.\n- Save downloaded stickers to the gallery from sticker details, the floating menu or the selection toolbar. Static stickers keep their transparency as PNGs and animated stickers stay in WebP format.\n- Optionally remove location and camera metadata from JPEG, PNG and WebP images sent as documents without changing the original file.\n\n[Fixes]\n- Fixed video preview controls covering the video or appearing behind system bars and display cutouts.\n- Fixed an issue where Anti-Revoke could mark the wrong message when it could not identify the original message.\n- Fixed the Save sticker action failing to load in sticker details on WhatsApp and WhatsApp Business 2.27.2.2.\n\n[Improvements]\n- WAEX removes a preserved message from the vault after WhatsApp confirms the restore. If the original media file is unavailable, the vault keeps its saved copy.\n- Confirm actions in bottom sheets throughout WAEX, including message restores, update warnings and clearing diagnostic logs.\n\nBuilt from commit 8fc43144f3c86a67d82c0ae096a7b6b2d6d565ae"
+    },
     {
       "tag": "20100504-2.1.0-nightly.16",
       "version_name": "2.1.0-nightly.16",
