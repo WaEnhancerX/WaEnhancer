@@ -170,6 +170,8 @@
       "transcode_unsupported_aac",
       "status_expiration_time",
       "restore_stickers",
+      "export_stickers",
+      "remove_document_metadata",
       "download_profile",
       "parallel_downloading"
     ]

@@ -30,6 +30,18 @@ with tempfile.TemporaryDirectory(prefix="waex_media_policy_") as output:
 # Compile the production preference manager against minimal Android/Hilt doubles,
 # then exercise commit atomicity, schema validation and failure/notification behavior.
 STUBS = {
+    "androidx/annotation/NonNull.java": "package androidx.annotation; public @interface NonNull {}",
+    "androidx/annotation/Nullable.java": "package androidx.annotation; public @interface Nullable {}",
+    "com/waenhancer/utils/DiagnosticsRecorder.java": """package com.waenhancer.utils;
+public final class DiagnosticsRecorder {
+ public static void recordPreferenceChange(android.content.Context c, String key, boolean scoped, String operation) {
+  if (key == null || key.isEmpty()) throw new AssertionError("Missing diagnostic key");
+ }
+ public static void recordSettingsTransfer(android.content.Context c, String operation, int count) {
+  throw new AssertionError("Unexpected settings transfer");
+ }
+}
+""",
     "android/net/Uri.java": """package android.net;
 public final class Uri {
  private final String value;
@@ -134,6 +146,7 @@ with tempfile.TemporaryDirectory(prefix="waex_media_manager_") as output:
         source.write_text(content)
         stub_paths.append(str(source))
     sources = stub_paths + [
+        str(SRC / "config/ExclusivePreferences.java"),
         str(SRC / "config/PreferenceSchema.java"),
         str(SRC / "config/PreferenceStores.java"),
         str(manager_source),

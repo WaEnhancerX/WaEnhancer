@@ -13,6 +13,8 @@ import android.os.Handler;
 import android.os.Looper;
 import android.os.Message;
 import android.view.View;
+import android.widget.RelativeLayout;
+import com.waenhancer.xposed.features.conversation.FirstMessageShortcut;
 import android.view.WindowManager;
 import com.waenhancer.xposed.bridge.client.PreferenceBridgeClient;
 import com.waenhancer.xposed.core.components.WaexBottomSheet;
@@ -203,6 +205,83 @@ public class HomeRestartLifecycleTest {
 
     private HomeScreenHeaderActionsHook hook() {
         return hook(context.getSharedPreferences("home_restart", Context.MODE_PRIVATE));
+    }
+
+    @Test public void firstMessageButtonFollowsScrollControlAndYieldsToSearch() {
+        Activity host = activity().get();
+        RelativeLayout parent = new RelativeLayout(host);
+        host.setContentView(parent);
+        View anchor = new View(host);
+        anchor.setId(View.generateViewId());
+        RelativeLayout.LayoutParams position = new RelativeLayout.LayoutParams(120, 120);
+        position.addRule(RelativeLayout.ALIGN_PARENT_BOTTOM);
+        position.addRule(RelativeLayout.ALIGN_PARENT_RIGHT);
+        parent.addView(anchor, position);
+        View search = new View(host);
+        search.setId(View.generateViewId());
+        search.setVisibility(View.GONE);
+        parent.addView(search);
+        int[] taps = {0};
+        for (int i = 0; i < 2; i++) {
+            FirstMessageShortcut.INSTANCE.attach(anchor, search.getId(), "First", () -> {
+                taps[0]++;
+                return kotlin.Unit.INSTANCE;
+            });
+        }
+        assertEquals(3, parent.getChildCount());
+        View button = parent.getChildAt(2);
+        parent.measure(View.MeasureSpec.makeMeasureSpec(720, View.MeasureSpec.EXACTLY),
+                View.MeasureSpec.makeMeasureSpec(1280, View.MeasureSpec.EXACTLY));
+        parent.layout(0, 0, 720, 1280);
+        parent.getViewTreeObserver().dispatchOnGlobalLayout();
+        assertTrue(button.isShown());
+        assertTrue(button.getBottom() < anchor.getTop());
+        button.performClick();
+        assertEquals(1, taps[0]);
+        search.setVisibility(View.VISIBLE);
+        parent.getViewTreeObserver().dispatchOnGlobalLayout();
+        assertFalse(button.isShown());
+        search.setVisibility(View.GONE);
+        anchor.setVisibility(View.GONE);
+        parent.getViewTreeObserver().dispatchOnGlobalLayout();
+        assertFalse(button.isShown());
+        parent.removeView(anchor);
+        org.robolectric.Shadows.shadowOf(Looper.getMainLooper()).idle();
+        assertNull(button.getParent());
+    }
+
+    @Test public void toolbarLayoutPreservesDefaultsAndFiltersDisabledActions() throws Exception {
+        Activity host = activity().get();
+        SharedPreferences settings = host.getSharedPreferences("toolbar", Context.MODE_PRIVATE);
+        settings.edit().putString("waex_menu_style", "icons").putBoolean("ghostmode", true)
+                .putBoolean("restartbutton", true).putBoolean("open_wae", true).commit();
+        HomeScreenHeaderActionsHook header = hook(settings);
+        android.view.Menu menu = new android.widget.PopupMenu(host, host.getWindow().getDecorView()).getMenu();
+        Method inject = HomeScreenHeaderActionsHook.class.getDeclaredMethod(
+                "injectMenuItems", android.view.Menu.class, Activity.class);
+        inject.setAccessible(true);
+        inject.invoke(header, menu, host);
+        assertEquals(3, menu.size());
+        int ghost = menu.getItem(0).getItemId();
+        int restart = menu.getItem(1).getItemId();
+        int manager = menu.getItem(2).getItemId();
+
+        settings.edit().putString("home_action_layout",
+                "unknown,-restartbutton,show_dndmode,restartbutton,open_wae").commit();
+        inject.invoke(header, menu, host);
+        assertEquals(3, menu.size());
+        assertEquals(restart, menu.getItem(0).getItemId());
+        assertEquals(manager, menu.getItem(1).getItemId());
+        assertEquals(ghost, menu.getItem(2).getItemId());
+        Method required = menu.getItem(0).getClass().getMethod("requiresActionButton");
+        required.setAccessible(true);
+        assertEquals(false, required.invoke(menu.getItem(0)));
+        assertEquals(true, required.invoke(menu.getItem(1)));
+        assertEquals(true, required.invoke(menu.getItem(2)));
+        settings.edit().putString("waex_menu_style", "grouped").commit();
+        inject.invoke(header, menu, host);
+        assertEquals(1, menu.size());
+        assertEquals(ghost, menu.getItem(0).getSubMenu().getItem(0).getItemId());
     }
 
     private static void call(HomeScreenHeaderActionsHook hook, String method, Activity activity) throws Exception {

@@ -4,7 +4,7 @@ import android.content.Context
 import android.content.SharedPreferences
 import com.waenhancer.xposed.core.BaseFeature
 import de.robv.android.xposed.XC_MethodHook
-import android.app.AlertDialog
+import com.waenhancer.xposed.core.components.WaexBottomSheet
 import android.view.View
 import android.widget.SeekBar
 import android.widget.TextView
@@ -47,18 +47,23 @@ class VoiceSpeedHook(ctx: Context, loader: ClassLoader, settings: SharedPreferen
                         max = 25
                         progress = ((speed ?: 1f) * 10).toInt() - 5
                     }
-                    val dialog = AlertDialog.Builder(label.context).setTitle("Voice speed")
+                    val currentSpeed = TextView(label.context).apply {
+                        text = "${(slider.progress + 5) / 10f}×"
+                        textSize = 18f
+                    }
+                    WaexBottomSheet(label.context).setTitle("Voice speed")
+                        .setTopRightView(currentSpeed)
                         .setView(slider).setPositiveButton("Apply") { _, _ ->
                             speed = (slider.progress + 5) / 10f
                             label.performClick()
                             label.text = "$speed×"
-                        }.setNeutralButton("Use WhatsApp speed") { _, _ ->
+                        }.setNegativeButton("Use WhatsApp speed") { _, _ ->
                             speed = null
                             label.performClick()
-                        }.setNegativeButton(android.R.string.cancel, null).show()
+                        }.show()
                     slider.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
                         override fun onProgressChanged(bar: SeekBar, n: Int, user: Boolean) {
-                            dialog.setTitle("Voice speed " + (n + 5) / 10f + "×")
+                            currentSpeed.text = "${(n + 5) / 10f}×"
                         }
                         override fun onStartTrackingTouch(bar: SeekBar) {}
                         override fun onStopTrackingTouch(bar: SeekBar) {}

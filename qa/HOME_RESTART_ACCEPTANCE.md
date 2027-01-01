@@ -114,7 +114,7 @@ view dispatch, schema, resource-ID and diagnostic dependencies. The test invokes
 the real confirmation callbacks and uses the real bridge with a controlled
 ContentProvider that can hold or reject its acknowledgement.
 
-The 19 scenarios execute on API 24, 28 and 34, requiring exactly **57 cases**:
+The runner requires **63 cases** on API 24, 28 and 34. It checks toolbar order and overflow placement, shortcut visibility and detach cleanup, and the original 19 restart scenarios per API. These scenarios cover
 manual defer/deduplication; rejected decor post; destroyed, detached and already
 destroyed targets; a Ghost write held beyond 350 ms; rejected and throwing main
 posts; rejected write and retry; Ghost off, Freeze on/off and DND on/off writes;
@@ -144,7 +144,7 @@ APIs, not 51 independent user defects. A separate negative control on the
 candidate before the cleanup catch fails only that scenario on all three APIs.
 
 `--expect-assertion-failures 51` accepts only that complete known baseline
-result. The default requires 57 successful cases; zero tests, compilation
+result. The default requires 63 successful cases; zero tests, compilation
 errors, runtime exceptions and a mismatched failure count are rejected.
 
 ## Device acceptance still required

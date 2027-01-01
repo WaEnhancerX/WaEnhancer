@@ -98,6 +98,11 @@ def main():
     keys = re.findall(r'val msg = PreservedMessage\(\s*(?://[^\n]*\n\s*)*id = ([^\n]+),', screen_text)
     if len(keys) != 1:
         raise RuntimeError('Cannot identify exactly one production vault row-key expression')
+    # The manager-only fixture does not load the Xposed logging runtime.
+    logging = stage / 'HookErrors.kt'
+    logging.write_text("""package com.waenhancer.xposed.utils
+object HookErrors { fun swallowed(site: String, failure: Throwable) {} }
+""")
     row_key = stage / 'VaultRowKey.kt'
     row_key.write_text('''package com.waenhancer.xposed.core.db
 object VaultRowKey {
@@ -120,7 +125,7 @@ object VaultRowKey {
     # internals may use a newer Kotlin metadata version than the app compiler.
     production_cp = os.pathsep.join([str(classes), str(android), str(kotlin_runtime)])
     run(['javac', '--release', '17', '-cp', cp, '-d', str(classes), str(staged[0])], out / 'javac-production.log')
-    run([compiler, '-jvm-target', '17', '-classpath', production_cp, '-d', str(classes), str(staged[1]), str(row_key)], out / 'kotlinc-production.log')
+    run([compiler, '-jvm-target', '17', '-classpath', production_cp, '-d', str(classes), str(staged[1]), str(logging), str(row_key)], out / 'kotlinc-production.log')
     run(['javac', '--release', '17', '-cp', classpath, '-d', str(classes), str(test_dest)], out / 'javac-tests.log')
     opens = ['java.base/java.lang', 'java.base/java.util', 'java.base/java.io', 'java.base/java.net',
              'java.base/java.security', 'java.base/java.text', 'java.base/jdk.internal.access',

@@ -4,7 +4,7 @@ This carries the session-lifecycle implementation from PR #90 at `110f70413d9100
 
 ## Required framework result
 
-The positive runner requires **21 methods × API 24/28/34 = 63 JUnit executions**, zero failures and a successful process exit. It compiles the complete hook and current lifecycle helpers against real Android, DexKit 2.2 and OkHttp 4.12 APIs. The original 20 methods remain, with a Back-event regression added.
+The positive runner requires **22 methods × API 24/28/34 = 66 JUnit executions**, zero failures and a successful process exit. It compiles the complete hook and current lifecycle helpers against real Android, DexKit 2.3.1 and OkHttp 4.12 APIs. The additional cases cover Back cancellation and layout. The layout check measures portrait and landscape video, requires separate space for the controls and verifies that changed system insets replace the previous padding.
 
 Back must be consumed by the actual Dialog, invoke Android cancel once and close it before cleanup is credited. A deliberately late synthetic response must not attach an image to the closed view or leave a created temporary file. The test checks HTTP cancellation, response closure, no late error, successful reopening and unchanged borrowed-file bytes. The unchanged nightly source violated these Back oracles on all three SDKs; the session implementation satisfied them.
 

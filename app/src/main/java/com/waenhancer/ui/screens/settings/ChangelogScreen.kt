@@ -83,7 +83,7 @@ import com.waenhancer.update.WaexAsset
 import com.waenhancer.update.WaexRelease
 import com.waenhancer.update.InstalledBuild
 import com.waenhancer.update.UpdateChannel
-import com.waenhancer.ui.components.RiskConfirmDialog
+import com.waenhancer.ui.components.WaexConfirmationBottomSheet
 import com.waenhancer.ui.components.ReleaseKindChip
 import com.waenhancer.ui.components.WaexSegmentedTabs
 import com.waenhancer.ui.components.channelLabel
@@ -452,7 +452,7 @@ fun ChangelogScreen() {
     }
 
     pendingRisk?.let { (message, proceed) ->
-        RiskConfirmDialog(
+        WaexConfirmationBottomSheet(
             title = UiText.get(R.string.waex_ui_install_risk_title, "Install this build?"),
             message = message,
             confirmLabel = UiText.get(R.string.waex_ui_install_risk_confirm, "Install anyway"),

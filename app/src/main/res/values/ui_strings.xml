@@ -1282,4 +1282,17 @@
     <string name="waex_ui_avoid_two_root" formatted="false">"Two root providers (e.g. Magisk + KernelSU) — unsupported and causes bootloops."</string>
     <string name="waex_ui_avoid_bad_keybox" formatted="false">"Tricky Store with an invalid or revoked keybox — Strong integrity fails. Use a valid keybox or leave it off."</string>
     <string name="waex_ui_avoid_multi_fingerprint" formatted="false">"More than one fingerprint spoofer — fingerprints collide and Device integrity fails."</string>
+    <string name="vault_restore">Restore</string>
+    <string name="vault_restore_title">Restore message?</string>
+    <string name="vault_restore_body">Restore this message to the original chat on this device? After restoration, it will be removed from the vault. It will not be sent again.</string>
+    <string name="vault_restore_missing">This copy lacks the original message or account details needed to restore it.</string>
+    <string name="vault_restore_timeout">No confirmation. Open WhatsApp with WAEX active and check the chat before retrying.</string>
+    <string name="vault_restored">Message restored. Reopen the chat to see it.</string>
+    <string name="vault_restore_exists">This message is already in the chat.</string>
+    <string name="vault_restore_account">Open the original WhatsApp account and try again.</string>
+    <string name="vault_restore_failed">Could not restore the message. The vault copy is still available.</string>
+    <string name="vault_restore_pro">Restoring media requires Pro.</string>
+    <string name="vault_restore_pro_body">You can restore text messages for free. Activate Pro to restore photos, videos, audio and other attachments.</string>
+    <string name="vault_restore_cleanup_failed">Message restored, but vault cleanup could not be completed.</string>
+    <string name="vault_restore_media_missing">WhatsApp cannot access the original media file. Your vault copy was kept.</string>
 </resources>

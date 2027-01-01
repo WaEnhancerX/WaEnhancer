@@ -104,6 +104,7 @@ fun MediaStatusHubScreen(targetEpoch: Int = 0) {
             "media_upload_quality", "send_audio_as_voice_status", "status_video_splitter", "file_size_spoofer",
             "download_profile", "download_video_note_long_press", "download_video_note_button",
             "tick_receipt_info", "download_video_note", "download_cover_photo", "audio_speed_control", "transcode_unsupported_aac", "status_expiration_time", "restore_stickers",
+            "export_stickers", "remove_document_metadata",
             "downloadviewonce", "download_view_once", "media_preview", "enable_media_preview",
             "parallel_downloading"
         )

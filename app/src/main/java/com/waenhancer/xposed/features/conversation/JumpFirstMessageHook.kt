@@ -10,6 +10,9 @@ import android.content.SharedPreferences
 import android.database.sqlite.SQLiteDatabase
 import android.os.SystemClock
 import android.view.Menu
+import android.view.ViewStub
+import com.waenhancer.xposed.core.ViewHookDispatcher
+import com.waenhancer.xposed.utils.HostResourceIds
 import android.view.MenuItem
 import android.widget.Toast
 import com.waenhancer.xposed.core.BaseFeature
@@ -77,6 +80,23 @@ class JumpFirstMessageHook(
         } catch (t: Throwable) {
             XposedBridge.log("$TAG Installation error: ${t.message}")
         }
+        if (isEnabled("first_message_scroll_button", false)) {
+            val anchorId = HostResourceIds.id(context, "scroll_bottom")
+            val searchId = HostResourceIds.id(context, "search_fab")
+            if (anchorId > 0) ViewHookDispatcher.onAttached(this) { view ->
+                if (view.id != anchorId || view is ViewStub) return@onAttached
+                view.post {
+                    val activity = ActivityTracker.getCurrentActivity() ?: return@post
+                    if (!isConversationActivity(activity) || activity.window.decorView !== view.rootView) return@post
+                    runCatching {
+                        FirstMessageShortcut.attach(view, searchId,
+                            UiText.get(R.string.feat_jump_to_first_message_title, MENU_LABEL)) {
+                            jump(activity)
+                        }
+                    }.onFailure { HookErrors.swallowed("JumpFirstMessageHook", it) }
+                }
+            }
+        }
     }
 
     private fun resolveConversationClass(): Class<*>? {
@@ -129,26 +149,30 @@ class JumpFirstMessageHook(
         val menuItem = menu.add(Menu.NONE, MENU_ITEM_ID, Menu.NONE, UiText.get(R.string.feat_jump_to_first_message_title, MENU_LABEL))
         menuItem.setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER)
         menuItem.setOnMenuItemClickListener {
-            val chatJid = extractChatJidFromActivity(activity)
-            if (chatJid.isNullOrEmpty()) {
-                Toast.makeText(activity, UiText.get(R.string.waex_ui_unable_to_determine_chat_jid, "Unable to determine chat JID"), Toast.LENGTH_SHORT).show()
-                return@setOnMenuItemClickListener true
-            }
+            jump(activity)
+            true
+        }
+    }
 
-            bgExecutor.execute {
-                val firstMsg = queryFirstMessage(activity, chatJid)
+    private fun jump(activity: Activity) {
+        if (!isEnabled(PREF_KEY, false) || activity.isFinishing || activity.isDestroyed) return
+        val chatJid = extractChatJidFromActivity(activity)
+        if (chatJid.isNullOrEmpty()) {
+            Toast.makeText(activity, UiText.get(R.string.waex_ui_unable_to_determine_chat_jid, "Unable to determine chat JID"), Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        bgExecutor.execute {
+            val firstMsg = queryFirstMessage(activity.applicationContext, chatJid)
+            activity.runOnUiThread {
+                if (activity.isFinishing || activity.isDestroyed || !activity.hasWindowFocus() ||
+                    extractChatJidFromActivity(activity) != chatJid) return@runOnUiThread
                 if (firstMsg == null) {
-                    activity.runOnUiThread {
-                        Toast.makeText(activity, UiText.get(R.string.waex_ui_no_message_history_found, "No message history found"), Toast.LENGTH_SHORT).show()
-                    }
-                    return@execute
-                }
-
-                activity.runOnUiThread {
+                    Toast.makeText(activity, UiText.get(R.string.waex_ui_no_message_history_found, "No message history found"), Toast.LENGTH_SHORT).show()
+                } else {
                     navigateToFirstMessage(activity, chatJid, firstMsg)
                 }
             }
-            true
         }
     }
 

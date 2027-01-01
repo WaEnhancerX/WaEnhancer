@@ -18,11 +18,14 @@ import subprocess
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-EXPECTED_TESTS = 57
+EXPECTED_TESTS = 63
 SOURCES = [Path(p) for p in (
+ 'app/src/main/java/com/waenhancer/xposed/features/conversation/FirstMessageShortcut.kt',
  'app/src/main/java/com/waenhancer/xposed/features/homescreen/HomeScreenHeaderActionsHook.java',
+ 'app/src/main/java/com/waenhancer/config/HomeActionLayout.java',
  'app/src/main/java/com/waenhancer/xposed/core/BaseFeature.kt',
  'app/src/main/java/com/waenhancer/xposed/bridge/client/PreferenceBridgeClient.java',
+ 'app/src/main/java/com/waenhancer/xposed/bridge/client/HookProviderIpc.java',
  'app/src/main/java/com/waenhancer/config/PreferenceSchema.java',
  'app/src/main/java/com/waenhancer/xposed/utils/HookErrors.java',
  'app/src/main/java/com/waenhancer/xposed/utils/HostResourceIds.java',
@@ -187,6 +190,13 @@ SERVICES = {'androidx/annotation/NonNull.java': 'package androidx.annotation; pu
 # Only external registration endpoints are replaced. Calls not covered by the
 # restart lifecycle contract fail loudly rather than pretending to install hooks.
 SERVICES.update({
+    'com/waenhancer/xposed/core/privacy/PrivacyPrefs.java': '''package com.waenhancer.xposed.core.privacy;
+public final class PrivacyPrefs {
+    public static PrivacyPrefs of(android.content.Context context, android.content.SharedPreferences prefs) {
+        throw new AssertionError("Privacy operations are outside this home menu fixture");
+    }
+}
+''',
  'androidx/annotation/VisibleForTesting.java': 'package androidx.annotation; public @interface VisibleForTesting {}',
  'com/waenhancer/config/PreferenceRestartTracker.java': '''package com.waenhancer.config;
  public final class PreferenceRestartTracker {

@@ -48,6 +48,7 @@ import org.luckypray.dexkit.result.ClassData;
 import com.waenhancer.xposed.utils.HookErrors;
 import com.waenhancer.xposed.utils.HostResourceIds;
 import com.waenhancer.xposed.utils.WhatsAppProcessRestarter;
+import com.waenhancer.config.HomeActionLayout;
 import java.util.Locale;
 import java.lang.reflect.Method;
 
@@ -57,8 +58,8 @@ import java.lang.reflect.Method;
  *
  * Supports three display modes controlled by the "waex_menu_style" preference:
  *   "grouped"  (default) — items nested under a "WAEX" submenu entry
- *   "separate"            — items injected directly in the root options menu
- *   "icons"               — items shown as action icons in the app bar
+ *   "separate"            — single toolbar shortcut to the quick actions sheet
+ *   "icons"               — individual toolbar or overflow actions
  */
 public class HomeScreenHeaderActionsHook extends BaseFeature {
 
@@ -553,39 +554,28 @@ public class HomeScreenHeaderActionsHook extends BaseFeature {
     // -------------------------------------------------------------------------
 
     private void appendWaexItems(Menu target, Activity activity, int showAsAction) {
-        if (isEnabled("ghostmode", false)) {
-            boolean active = prefs.getBoolean("ghostmode_active", false);
-            MenuItem item = target.add(Menu.NONE, MENU_ID_GHOST_MODE, Menu.NONE,
-                    active ? UiText.get(R.string.waex_ui_ghost_mode_on, "Ghost Mode: ON") : UiText.get(R.string.waex_ui_ghost_mode_off, "Ghost Mode: OFF"));
-            item.setShowAsAction(showAsAction);
-            item.setOnMenuItemClickListener(mi -> handleItemSelected(mi, activity));
-        }
-
-        if (isEnabled("freezelastseen", false)) {
-            boolean active = prefs.getBoolean("freeze_last_seen_active", false);
-            MenuItem item = target.add(Menu.NONE, MENU_ID_FREEZE_LS, Menu.NONE,
-                    active ? UiText.get(R.string.waex_ui_freeze_last_seen_on, "Freeze Last Seen: ON") : UiText.get(R.string.waex_ui_freeze_last_seen_off, "Freeze Last Seen: OFF"));
-            item.setShowAsAction(showAsAction);
-            item.setOnMenuItemClickListener(mi -> handleItemSelected(mi, activity));
-        }
-
-        if (isEnabled("show_dndmode", false)) {
-            boolean active = isDndEnabled();
-            MenuItem item = target.add(Menu.NONE, MENU_ID_DND, Menu.NONE,
-                    active ? UiText.get(R.string.waex_ui_dnd_on, "DND: ON") : UiText.get(R.string.waex_ui_dnd_off, "DND: OFF"));
-            item.setShowAsAction(showAsAction);
-            item.setOnMenuItemClickListener(mi -> handleItemSelected(mi, activity));
-        }
-
-        if (isEnabled("restartbutton", false)) {
-            MenuItem item = target.add(Menu.NONE, MENU_ID_RESTART, Menu.NONE, UiText.get(R.string.waex_ui_restart_whatsapp, "Restart WhatsApp"));
-            item.setShowAsAction(showAsAction);
-            item.setOnMenuItemClickListener(mi -> handleItemSelected(mi, activity));
-        }
-
-        if (isEnabled("open_wae", false)) {
-            MenuItem item = target.add(Menu.NONE, MENU_ID_SETTINGS, Menu.NONE, UiText.get(R.string.waex_ui_wa_enhancer_settings, "WA Enhancer Settings"));
-            item.setShowAsAction(showAsAction);
+        String layout = showAsAction == MenuItem.SHOW_AS_ACTION_ALWAYS
+                ? prefs.getString(HomeActionLayout.KEY, "") : "";
+        for (HomeActionLayout.Entry entry : HomeActionLayout.parse(layout)) {
+            if (!isEnabled(entry.action().toggle, false)) continue;
+            MenuItem item = switch (entry.action()) {
+                case GHOST -> target.add(Menu.NONE, MENU_ID_GHOST_MODE, Menu.NONE,
+                        prefs.getBoolean("ghostmode_active", false)
+                                ? UiText.get(R.string.waex_ui_ghost_mode_on, "Ghost Mode: ON")
+                                : UiText.get(R.string.waex_ui_ghost_mode_off, "Ghost Mode: OFF"));
+                case FREEZE -> target.add(Menu.NONE, MENU_ID_FREEZE_LS, Menu.NONE,
+                        prefs.getBoolean("freeze_last_seen_active", false)
+                                ? UiText.get(R.string.waex_ui_freeze_last_seen_on, "Freeze Last Seen: ON")
+                                : UiText.get(R.string.waex_ui_freeze_last_seen_off, "Freeze Last Seen: OFF"));
+                case DND -> target.add(Menu.NONE, MENU_ID_DND, Menu.NONE,
+                        isDndEnabled() ? UiText.get(R.string.waex_ui_dnd_on, "DND: ON")
+                                : UiText.get(R.string.waex_ui_dnd_off, "DND: OFF"));
+                case RESTART -> target.add(Menu.NONE, MENU_ID_RESTART, Menu.NONE,
+                        UiText.get(R.string.waex_ui_restart_whatsapp, "Restart WhatsApp"));
+                case SETTINGS -> target.add(Menu.NONE, MENU_ID_SETTINGS, Menu.NONE,
+                        UiText.get(R.string.waex_ui_wa_enhancer_settings, "WA Enhancer Settings"));
+            };
+            item.setShowAsAction(entry.pinned() ? showAsAction : MenuItem.SHOW_AS_ACTION_NEVER);
             item.setOnMenuItemClickListener(mi -> handleItemSelected(mi, activity));
         }
         appendRecoveryEntries(target, activity);

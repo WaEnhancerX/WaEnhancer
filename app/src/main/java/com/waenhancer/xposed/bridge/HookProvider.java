@@ -452,7 +452,8 @@ public class HookProvider extends ContentProvider {
                 boolean isGroup = extras.getBoolean("isGroup", false);
 
                 boolean saved = PreservedMessageStore.getInstance(context)
-                        .tryInsertPreservedMessage(jid, contactName, senderName, msgId, text, timestamp, fromMe, isGroup);
+                        .tryInsertPreservedMessage(jid, contactName, senderName, msgId, text, timestamp, fromMe, isGroup,
+                                targetPackageForCaller(context, callerUid), extras.getByteArray("restoreSnapshot"));
                 Bundle result = writeResult(saved);
                 if (extras.hasFileDescriptors() && VaultMedia.receive(context, prefs,
                         targetPackageForCaller(context, callerUid), extras, result)) {

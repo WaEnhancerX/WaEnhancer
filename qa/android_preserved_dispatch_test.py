@@ -9,7 +9,7 @@ from pathlib import Path
 import argparse,hashlib,json,os,re,shutil,subprocess,zipfile,urllib.request,io
 
 ROOT=Path(__file__).resolve().parents[1]
-EXPECTED_TESTS=108
+EXPECTED_TESTS=129
 PKG=Path('app/src/main/java/com/waenhancer')
 PRODUCTION=[
  PKG/'xposed/features/conversation/PreserveDeleteForMeHook.kt',
@@ -20,6 +20,8 @@ PRODUCTION=[
  PKG/'xposed/core/ViewHookDispatcher.java',
  PKG/'xposed/core/db/PreservedMessageStore.kt',
  PKG/'xposed/core/db/MessageStore.kt',
+ PKG/'xposed/core/db/MessageRestore.kt',
+ PKG/'xposed/core/db/RestoreReceiver.kt',
  PKG/'xposed/core/wa/WaMessage.java',
  PKG/'xposed/core/wa/WaJid.java',
  PKG/'xposed/core/wa/WaTargets.java',
@@ -416,6 +418,7 @@ public final class VaultMedia {
   public boolean confirmed(Bundle b){throw new AssertionError();}
   public void close(){throw new AssertionError();}
  }
+ public static boolean originalAvailable(Context c, SQLiteDatabase db, String path){return false;}
  public static Pending capture(Context c, SharedPreferences p, SQLiteDatabase db, long row, int type){return null;}
  public static boolean receive(Context c,SharedPreferences p,String target,Bundle b,Bundle result){throw new AssertionError();}
  public static void publish(Context c,java.util.Map<String,Object> values){throw new AssertionError();}

@@ -12,6 +12,7 @@ import android.net.Uri;
 import android.os.Bundle;
 import com.waenhancer.xposed.bridge.HookProvider;
 import com.waenhancer.xposed.core.db.PreservedMessageStore;
+import com.waenhancer.xposed.core.db.MessageRestore;
 import com.waenhancer.xposed.core.devkit.DexCacheManager;
 import com.waenhancer.xposed.core.devkit.DexSearchEngine;
 import com.waenhancer.xposed.features.conversation.PreserveDeleteForMeHook;
@@ -147,6 +148,95 @@ public class PreservedDispatchContractTest {
         }
     }
 
+    @Test public void restorePreservesPositionTextMediaAndSkipsDuplicate() {
+        try (SQLiteDatabase db = context.openOrCreateDatabase(MSGSTORE, Context.MODE_PRIVATE, null)) {
+            db.execSQL("CREATE TABLE message_media(message_row_id INTEGER PRIMARY KEY, payload BLOB)");
+            db.execSQL("INSERT INTO message_media VALUES(1,X'00FF')");
+            db.execSQL("UPDATE message SET message_type=1");
+            byte[] copy = MessageRestore.INSTANCE.capture(db, 1, GROUP);
+            assertNotNull(copy);
+            db.execSQL("DELETE FROM message_media");
+            db.execSQL("DELETE FROM message");
+            assertFalse(MessageRestore.INSTANCE.isTextOnly(copy));
+            assertEquals(MessageRestore.PRO_REQUIRED, MessageRestore.INSTANCE.restore(db, copy));
+            assertEquals(0,sourceRows());
+            assertEquals(MessageRestore.MEDIA_UNAVAILABLE, MessageRestore.INSTANCE.restore(db, copy, true, path -> false));
+            assertEquals(0,sourceRows());
+            assertEquals(MessageRestore.RESTORED, MessageRestore.INSTANCE.restore(db, copy, true, path -> true));
+            assertEquals(MessageRestore.EXISTS, MessageRestore.INSTANCE.restore(db, copy, true));
+            try (Cursor c = db.rawQuery("SELECT text_data,timestamp,payload FROM message JOIN message_media " +
+                    "ON message._id=message_row_id WHERE message._id=1 AND key_id=?",new String[]{ID})) {
+                assertTrue(c.moveToFirst());
+                assertEquals(TEXT,c.getString(0));
+                assertEquals(10000,c.getLong(1));
+                assertArrayEquals(new byte[]{0,-1},c.getBlob(2));
+                assertFalse(c.moveToNext());
+            }
+        }
+    }
+
+    @Test public void textWithMediaMetadataRequiresProEvenIfPreviewIsHidden() {
+        try (SQLiteDatabase db = context.openOrCreateDatabase(MSGSTORE, Context.MODE_PRIVATE, null)) {
+            assertTrue(MessageRestore.INSTANCE.isTextOnly(MessageRestore.INSTANCE.capture(db,1,GROUP)));
+            db.execSQL("CREATE TABLE message_media(message_row_id INTEGER PRIMARY KEY, file_path TEXT)");
+            db.execSQL("INSERT INTO message_media VALUES(1,'missing.jpg')");
+            byte[] copy = MessageRestore.INSTANCE.capture(db,1,GROUP);
+            assertFalse(MessageRestore.INSTANCE.isTextOnly(copy));
+            db.execSQL("DELETE FROM message");
+            assertEquals(MessageRestore.PRO_REQUIRED, MessageRestore.INSTANCE.restore(db,copy,false));
+            assertEquals(0,sourceRows());
+        }
+    }
+
+    @Test public void cleanupOnlyRemovesConfirmedVaultRowAndNotifiesView() {
+        assertTrue(store().tryInsertPreservedMessage(GROUP,"Chat","User",ID,TEXT,10000,false,true,
+                "com.whatsapp",new byte[]{1,2}));
+        long row = store().getAllPreservedMessages().get(0).getStorageId();
+        PreservedMessageStore.RestoreCopy copy = store().restoreCopy(row);
+        store().insertPreservedMessage(GROUP,"Chat","User","other",TEXT,11000,true,true);
+        java.util.concurrent.atomic.AtomicInteger changes = new java.util.concurrent.atomic.AtomicInteger();
+        store().addChangeListener(changes::incrementAndGet);
+        assertNull(store().removeRestored(row,new PreservedMessageStore.RestoreCopy("com.whatsapp",new byte[]{3})));
+        assertEquals(0,changes.get());
+        assertEquals(2,store().getAllPreservedMessages().size());
+        assertEquals(ID,store().removeRestored(row,copy).getMessageId());
+        assertNull(store().restoreCopy(row));
+        assertNull(store().removeRestored(row,copy));
+        assertEquals(1,changes.get());
+        assertEquals(1,store().getAllPreservedMessages().size());
+        assertEquals("other",store().getAllPreservedMessages().get(0).getId());
+    }
+
+    @Test public void changedChatIsRejectedAndChildConflictRollsBack() {
+        try (SQLiteDatabase db = context.openOrCreateDatabase(MSGSTORE, Context.MODE_PRIVATE, null)) {
+            db.execSQL("CREATE TABLE message_text(message_row_id INTEGER PRIMARY KEY, body TEXT)");
+            db.execSQL("INSERT INTO message_text VALUES(1,'original')");
+            byte[] copy = MessageRestore.INSTANCE.capture(db, 1, GROUP);
+            db.execSQL("DELETE FROM message");
+            db.execSQL("UPDATE jid SET raw_string='different@g.us'");
+            assertEquals(MessageRestore.WRONG_ACCOUNT, MessageRestore.INSTANCE.restore(db, copy));
+            db.execSQL("UPDATE jid SET raw_string=?",new Object[]{GROUP});
+            db.execSQL("UPDATE message_text SET body='different'");
+            try {
+                MessageRestore.INSTANCE.restore(db, copy);
+                fail("Child conflict must abort");
+            } catch (android.database.sqlite.SQLiteConstraintException expected) {}
+            try (Cursor c = db.rawQuery("SELECT count(*) FROM message",null)) {
+                assertTrue(c.moveToFirst());
+                assertEquals(0,c.getInt(0));
+            }
+        }
+    }
+
+    @Test public void restoreCopyFollowsPhysicalVaultRow() throws Exception {
+        assertTrue(store().tryInsertPreservedMessage(GROUP,"Chat","User",ID,TEXT,10000,false,true,
+                "com.whatsapp",new byte[]{1,2}));
+        long row = store().getAllPreservedMessages().get(0).getStorageId();
+        assertArrayEquals(new byte[]{1,2},store().restoreCopy(row).getBytes());
+        store().insertPreservedMessage(GROUP,"Chat","User",ID,TEXT,10000,false,true);
+        assertNull(store().restoreCopy(row));
+    }
+
     public static final class FixtureJid {
         @Override public String toString() { return GROUP; }
     }
@@ -217,7 +307,7 @@ public class PreservedDispatchContractTest {
 
     private Method resultMethod() {
         Method method = Arrays.stream(PreservedMessageStore.class.getDeclaredMethods())
-                .filter(candidate -> candidate.getName().equals("tryInsertPreservedMessage")).findFirst().orElse(null);
+                .filter(candidate -> candidate.getName().equals("tryInsertPreservedMessage") && candidate.getParameterCount() == 8).findFirst().orElse(null);
         assertNotNull("A Boolean result API must coexist with the legacy void method", method);
         assertEquals(boolean.class, method.getReturnType());
         return method;
@@ -358,6 +448,43 @@ public class PreservedDispatchContractTest {
         assertEquals(Boolean.TRUE,dispatch()); // The queue accepted the request, not the insert.
         awaitPreservationQueue();
         assertEquals(1,vaultRows()); assertEquals(1,warningCount());
+    }
+
+    @Test public void restoreReceiverOpensActiveDatabaseAndAcknowledgesCommit() throws Exception {
+        String permission = "com.waenhancer.permission.RESTART_TARGET";
+        Shadows.shadowOf(RuntimeEnvironment.getApplication()).grantPermissions(permission);
+        com.waenhancer.xposed.core.db.RestoreReceiver.register(context, permission);
+        byte[] copy;
+        try (SQLiteDatabase db = context.openOrCreateDatabase(MSGSTORE, Context.MODE_PRIVATE, null)) {
+            copy = MessageRestore.INSTANCE.capture(db,1,GROUP);
+            db.execSQL("DELETE FROM message");
+        }
+        java.util.concurrent.CompletableFuture<Integer> result = new java.util.concurrent.CompletableFuture<>();
+        android.os.ResultReceiver callback = new android.os.ResultReceiver(null) {
+            @Override protected void onReceiveResult(int code, Bundle extras) { result.complete(code); }
+        };
+        context.sendBroadcast(new android.content.Intent(MessageRestore.ACTION)
+                .setPackage(context.getPackageName()).putExtra("reply",callback).putExtra("snapshot",copy));
+        Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();
+        assertEquals(MessageRestore.RESTORED,(int)result.get(3,java.util.concurrent.TimeUnit.SECONDS));
+        assertEquals(1,sourceRows());
+    }
+
+    @Test public void capturedCopyReturnsToSourceAfterVaultReopen() throws Exception {
+        registerProvider();
+        Shadows.shadowOf(context.getPackageManager()).setPackagesForUid(
+                context.getApplicationInfo().uid, "com.whatsapp");
+        assertTrue(captureAndAwait());
+        resetStore();
+        long row = store().getAllPreservedMessages().get(0).getStorageId();
+        PreservedMessageStore.RestoreCopy copy = store().restoreCopy(row);
+        assertNotNull(copy);
+        assertEquals("com.whatsapp",copy.getTarget());
+        try (SQLiteDatabase db = context.openOrCreateDatabase(MSGSTORE, Context.MODE_PRIVATE, null)) {
+            db.execSQL("DELETE FROM message");
+            assertEquals(MessageRestore.RESTORED, MessageRestore.INSTANCE.restore(db,copy.getBytes()));
+        }
+        assertEquals(1,sourceRows());
     }
 
     @Test public void successfulCapturePreservesDataWithoutFailureWarning() throws Exception {

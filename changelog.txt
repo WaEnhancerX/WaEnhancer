@@ -1,12 +1,15 @@
 [Added]
-- Added Show Recording While Typing under Controls → Privacy. When enabled, others see a recording indicator while you type. Hide Typing and Ghost Mode still take priority.
+- In Toolbar icons mode, drag shortcuts or use the arrows to reorder them. Choose which shortcuts appear on the toolbar and which stay in the menu.
+- Jump to First Message now has an optional shortcut above the scroll-to-bottom button in chats.
+- Restore messages saved by Delete for Me from this build onward to their original chat without sending them again. Text restoration is free. Restoring media requires Pro.
+- Save downloaded stickers to the gallery from sticker details, the floating menu or the selection toolbar. Static stickers keep their transparency as PNGs and animated stickers stay in WebP format.
+- Optionally remove location and camera metadata from JPEG, PNG and WebP images sent as documents without changing the original file.
 
 [Fixes]
-- Updated DexKit to 2.3.1 to fix crashes when loading some DEX files or shutting down the query pool.
-- Restored in-app Nightly update downloads after the project repository rename.
+- Fixed video preview controls covering the video or appearing behind system bars and display cutouts.
+- Fixed an issue where Anti-Revoke could mark the wrong message when it could not identify the original message.
+- Fixed the Save sticker action failing to load in sticker details on WhatsApp and WhatsApp Business 2.27.2.2.
 
 [Improvements]
-- Improved compatibility with Android devices that use 16 KiB memory pages by aligning the bundled diagnostics, licensing, and Opus audio libraries.
-
-[Community contribution]
-- Thanks to @DemonPalace (#293), @TheKillerMax (#211 and #178), and @saeed-io (#296) for valuable contributions.
+- WAEX removes a preserved message from the vault after WhatsApp confirms the restore. If the original media file is unavailable, the vault keeps its saved copy.
+- Confirm actions in bottom sheets throughout WAEX, including message restores, update warnings and clearing diagnostic logs.

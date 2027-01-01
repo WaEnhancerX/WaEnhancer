@@ -500,6 +500,11 @@ public class MainHook implements IXposedHookLoadPackage, IXposedHookZygoteInit {
                         logStartupStage("TOTAL target init (main thread)", initStart);
                         queueDeferred(() -> registry.reportInjectedHooks(appContext, packageName));
                         registerHookReportReceiver(appContext, packageName, registry);
+                        try {
+                            com.waenhancer.xposed.core.db.RestoreReceiver.register(appContext, RESTART_PERMISSION);
+                        } catch (Throwable t) {
+                            HookErrors.swallowed("RestoreReceiver", t);
+                        }
                         reportTargetRuntime(
                                 appContext,
                                 packageName,

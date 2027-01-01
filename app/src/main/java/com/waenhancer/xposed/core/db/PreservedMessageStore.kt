@@ -65,6 +65,49 @@ class PreservedMessageStore private constructor(context: Context) : SQLiteOpenHe
         val storageId: Long = 0L
     )
 
+    override fun onConfigure(db: SQLiteDatabase) {
+        db.setForeignKeyConstraintsEnabled(true)
+    }
+
+    data class RestoreCopy(val target: String, val bytes: ByteArray)
+
+    fun restoreCopy(storageId: Long): RestoreCopy? {
+        val db = readableDatabase
+        db.rawQuery("SELECT 1 FROM sqlite_master WHERE type='table' AND name='restore_copies'", null).use {
+            if (!it.moveToFirst()) return null
+        }
+        return db.rawQuery("SELECT target, snapshot FROM restore_copies WHERE vault_id=?",
+            arrayOf(storageId.toString())).use {
+            if (it.moveToFirst()) RestoreCopy(it.getString(0), it.getBlob(1)) else null
+        }
+    }
+
+    data class RemovedMessage(val jid: String, val messageId: String, val sent: Boolean)
+
+    /** A delayed reply must not delete a newer copy of the same WhatsApp message. */
+    fun removeRestored(storageId: Long, expected: RestoreCopy): RemovedMessage? {
+        val db = writableDatabase
+        val args = arrayOf(storageId.toString())
+        val removed: RemovedMessage
+        db.beginTransaction()
+        try {
+            val current = restoreCopy(storageId) ?: return null
+            if (current.target != expected.target || !current.bytes.contentEquals(expected.bytes)) return null
+            removed = db.rawQuery(
+                "SELECT $COL_JID,$COL_MSG_ID,$COL_FROM_ME FROM $TABLE_NAME WHERE $COL_ID=?", args
+            ).use {
+                if (!it.moveToFirst()) return null
+                RemovedMessage(it.getString(0), it.getString(1), it.getInt(2) == 1)
+            }
+            if (db.delete(TABLE_NAME, "$COL_ID=?", args) != 1) return null
+            db.setTransactionSuccessful()
+        } finally {
+            db.endTransaction()
+        }
+        notifyVaultChanged()
+        return removed
+    }
+
     override fun onCreate(db: SQLiteDatabase) {
         db.execSQL(
             """
@@ -117,6 +160,7 @@ class PreservedMessageStore private constructor(context: Context) : SQLiteOpenHe
     }
 
     /** True only after SQLite confirms the message INSERT/REPLACE. */
+    @JvmOverloads
     fun tryInsertPreservedMessage(
         jid: String,
         chatName: String?,
@@ -125,7 +169,9 @@ class PreservedMessageStore private constructor(context: Context) : SQLiteOpenHe
         text: String,
         timestamp: Long,
         fromMe: Boolean,
-        isGroup: Boolean
+        isGroup: Boolean,
+        target: String? = null,
+        snapshot: ByteArray? = null
     ): Boolean {
         if (msgId.isBlank()) return false
         try {
@@ -153,8 +199,26 @@ class PreservedMessageStore private constructor(context: Context) : SQLiteOpenHe
                 put(COL_FROM_ME, if (fromMe) 1 else 0)
                 put(COL_IS_GROUP, if (isGroup) 1 else 0)
             }
-            val insertedId = db.insertWithOnConflict(TABLE_NAME, null, cv, SQLiteDatabase.CONFLICT_REPLACE)
-            if (insertedId == -1L) return false
+            // Keep the published vault schema readable. The optional child table
+            // follows the physical row, including replacement and deletion.
+            db.beginTransaction()
+            try {
+                val insertedId = db.insertWithOnConflict(TABLE_NAME, null, cv, SQLiteDatabase.CONFLICT_REPLACE)
+                if (insertedId == -1L) return false
+                if (!target.isNullOrBlank() && snapshot != null && snapshot.size in 1..196608) {
+                    try {
+                        db.execSQL("""CREATE TABLE IF NOT EXISTS restore_copies (
+                            vault_id INTEGER PRIMARY KEY REFERENCES $TABLE_NAME($COL_ID) ON DELETE CASCADE,
+                            target TEXT NOT NULL, snapshot BLOB NOT NULL)""")
+                        db.execSQL("INSERT INTO restore_copies VALUES (?,?,?)", arrayOf(insertedId, target, snapshot))
+                    } catch (_: Exception) {
+                        Log.w("WAEX:PreservedStore", "Restore copy unavailable")
+                    }
+                }
+                db.setTransactionSuccessful()
+            } finally {
+                db.endTransaction()
+            }
             notifyVaultChanged()
 
             if (!chatName.isNullOrBlank() && !chatName.all { it.isDigit() }) {
