@@ -6,6 +6,9 @@ from pathlib import Path
 import re, sqlite3, subprocess, tempfile, json
 ROOT=Path(__file__).resolve().parents[1]; SRC=ROOT/'app/src/main/java/com/waenhancer'
 STUBS={
+'HookErrors.kt':"""package com.waenhancer.xposed.utils
+object HookErrors { fun swallowed(site:String,failure:Throwable){} }
+""",
 'Cursor.kt':'''package android.database
 class Cursor(val rows:List<List<Any?>>):java.io.Closeable {var index=-1;val columnCount:Int get()=rows.firstOrNull()?.size?:0
  fun moveToFirst():Boolean {index=0;return rows.isNotEmpty()}
@@ -25,16 +28,22 @@ class SQLiteDatabase(val path:String):java.io.Closeable {
  var handler:(String,String,List<String>)->List<List<Any?>> = { _, _, _ -> emptyList() }
  fun openDatabase(path:String,factory:Any?,flags:Int)=SQLiteDatabase(path) }
  fun rawQuery(sql:String,args:Array<String>?):Cursor{val a=args?.toList()?:emptyList();reads.add(Triple(path,sql,a));return Cursor(handler(path,sql,a))}
+ fun setForeignKeyConstraintsEnabled(enabled:Boolean){}
+ fun beginTransaction(){};fun setTransactionSuccessful(){};fun endTransaction(){}
+ fun execSQL(sql:String,args:Array<out Any>){}
  fun execSQL(sql:String){};fun insertWithOnConflict(t:String,n:String?,v:ContentValues,f:Int)=1L
+ fun delete(t:String,w:String,args:Array<String>)=1
  fun update(t:String,v:ContentValues,w:String,args:Array<String>)=1
- fun query(t:String,cols:Array<String>,s:String?,a:Array<String>?,g:String?,h:String?,o:String?):Cursor=Cursor(emptyList())
+ fun query(t:String,cols:Array<String>,s:String?,a:Array<String>?,g:String?,h:String?,o:String?,limit:String?=null):Cursor=Cursor(emptyList())
  override fun close(){} }
 abstract class SQLiteOpenHelper(c:Context,n:String,f:Any?,v:Int){val readableDatabase=SQLiteDatabase("preserved");val writableDatabase=readableDatabase
+ open fun onConfigure(db:SQLiteDatabase){}
  abstract fun onCreate(db:SQLiteDatabase);abstract fun onUpgrade(db:SQLiteDatabase,oldVersion:Int,newVersion:Int)
  open fun onDowngrade(db:SQLiteDatabase,oldVersion:Int,newVersion:Int){throw IllegalStateException("Unsupported database downgrade")}}
 ''',
 'Log.kt':'''package android.util
 object Log {
+ @JvmStatic fun w(tag:String,message:String):Int=0
  @JvmStatic fun e(tag:String,message:String):Int=0
  @JvmStatic fun e(tag:String,message:String,error:Throwable):Int=0
 }
@@ -172,6 +181,7 @@ private final List<? extends List<?>> rows;private int index=-1;
 public Cursor(List<? extends List<?>> r){rows=r;}
 public boolean moveToFirst(){index=0;return !rows.isEmpty();}
 public boolean moveToNext(){return ++index<rows.size();}
+public byte[] getBlob(int n){return (byte[])rows.get(index).get(n);}
 public String getString(int n){return (String)rows.get(index).get(n);}
 public int getInt(int n){return ((Number)rows.get(index).get(n)).intValue();}
 public long getLong(int n){return ((Number)rows.get(index).get(n)).longValue();}

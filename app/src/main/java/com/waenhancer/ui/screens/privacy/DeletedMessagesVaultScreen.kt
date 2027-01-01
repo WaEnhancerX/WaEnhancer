@@ -153,7 +153,7 @@ fun DeletedMessagesVaultScreen() {
         preservedChats.clear()
         preservedChats.addAll(loadedList)
         activeChatDetails = activeChatDetails?.let { activeChat ->
-            loadedList.firstOrNull { it.jid == activeChat.jid } ?: activeChat
+            loadedList.firstOrNull { it.jid == activeChat.jid }
         }
         isLoading = false
     }
@@ -166,6 +166,7 @@ fun DeletedMessagesVaultScreen() {
 
     AnimatedContent(
         targetState = activeChatDetails,
+        contentKey = { it?.jid },
         transitionSpec = {
             if (targetState != null) {
                 slideInHorizontally { width -> width } + fadeIn() togetherWith

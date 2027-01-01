@@ -5,6 +5,7 @@ import android.content.Intent
 import android.os.Build
 import androidx.core.content.FileProvider
 import com.waenhancer.app.R
+import com.waenhancer.ui.components.WaexConfirmationBottomSheet
 import com.waenhancer.utils.UiText
 
 import androidx.compose.foundation.layout.Arrangement
@@ -18,7 +19,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -26,7 +26,6 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -127,27 +126,22 @@ fun SystemHealthScreen() {
     }
 
     if (confirmCaptureClear) {
-        AlertDialog(
-            onDismissRequest = { confirmCaptureClear = false },
-            title = { Text(stringResource(R.string.diag_capture_confirm_clear_title)) },
-            text = { Text(stringResource(R.string.diag_capture_confirm_clear_body)) },
-            confirmButton = {
-                TextButton(onClick = {
-                    confirmCaptureClear = false
-                    scope.launch {
-                        val cleared = withContext(Dispatchers.IO) {
-                            DiagnosticsRecorder.clearWithResult(context)
-                        }
-                        captureFeedback = context.getString(
-                            if (cleared) R.string.diag_capture_cleared
-                            else R.string.diag_capture_clear_failed
-                        )
+        WaexConfirmationBottomSheet(
+            title = stringResource(R.string.diag_capture_confirm_clear_title),
+            message = stringResource(R.string.diag_capture_confirm_clear_body),
+            confirmLabel = stringResource(R.string.diag_capture_confirm),
+            destructive = true,
+            onDismiss = { confirmCaptureClear = false },
+            onConfirm = {
+                confirmCaptureClear = false
+                scope.launch {
+                    val cleared = withContext(Dispatchers.IO) {
+                        DiagnosticsRecorder.clearWithResult(context)
                     }
-                }) { Text(stringResource(R.string.diag_capture_confirm)) }
-            },
-            dismissButton = {
-                TextButton(onClick = { confirmCaptureClear = false }) {
-                    Text(stringResource(R.string.diag_capture_cancel))
+                    captureFeedback = context.getString(
+                        if (cleared) R.string.diag_capture_cleared
+                        else R.string.diag_capture_clear_failed
+                    )
                 }
             }
         )

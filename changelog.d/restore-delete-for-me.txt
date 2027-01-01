@@ -1,0 +1,7 @@
+[Added]
+- Restore newly preserved Delete for Me messages to their original chat
+  without sending them again. Text is free and media requires Pro.
+  Successfully restored messages leave the vault.
+
+[Improvements]
+- Use bottom sheets for confirmations throughout WAEX.

@@ -57,7 +57,7 @@ import com.waenhancer.update.UpdateChannel
 import com.waenhancer.update.UpdateCheckCoordinator
 import com.waenhancer.update.UpdateDownloader
 import com.waenhancer.config.PreferenceStores
-import com.waenhancer.ui.components.RiskConfirmDialog
+import com.waenhancer.ui.components.WaexConfirmationBottomSheet
 import com.waenhancer.ui.components.channelDescription
 import com.waenhancer.ui.components.channelLabel
 import kotlinx.coroutines.Dispatchers
@@ -315,7 +315,7 @@ fun UpdateSettingsScreen() {
         }
     }
 
-    ChannelRiskDialogHost(
+    ChannelRiskSheetHost(
         pending = pendingChannel,
         onConfirm = { applyChannel(it); pendingChannel = null },
         onDismiss = { pendingChannel = null }
@@ -407,9 +407,9 @@ fun UpdateSettingsScreen() {
 }
 
 @Composable
-private fun ChannelRiskDialogHost(pending: UpdateChannel?, onConfirm: (UpdateChannel) -> Unit, onDismiss: () -> Unit) {
+private fun ChannelRiskSheetHost(pending: UpdateChannel?, onConfirm: (UpdateChannel) -> Unit, onDismiss: () -> Unit) {
     if (pending == null) return
-    RiskConfirmDialog(
+    WaexConfirmationBottomSheet(
         title = UiText.get(R.string.waex_ui_channel_risk_title, "Switch to a less stable channel?"),
         message = UiText.get(R.string.waex_ui_channel_risk_message, "Builds on this channel are less tested and may contain bugs. Switching only changes which updates are offered; nothing is installed until you choose to."),
         confirmLabel = UiText.get(R.string.waex_ui_channel_risk_confirm, "Switch channel"),

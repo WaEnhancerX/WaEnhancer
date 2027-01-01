@@ -24,6 +24,7 @@ import java.lang.reflect.Field
 import java.util.Collections
 import java.util.IdentityHashMap
 import com.waenhancer.xposed.core.db.MessageStore
+import com.waenhancer.xposed.core.db.MessageRestore
 import com.waenhancer.licensing.features.vault.VaultMedia
 import com.waenhancer.xposed.core.wa.WaMessage
 import java.lang.reflect.Modifier
@@ -211,11 +212,10 @@ class PreserveDeleteForMeHook(
             }
         }
         val attachment = VaultMedia.capture(context, prefs, db, cursor.getLong(0), cursor.getInt(4))
-        val queued = if (attachment == null) {
-            dispatchToManagerApp(jid, chat, sender, id, text, cursor.getLong(6), fromMe, group)
-        } else {
-            dispatchToManagerApp(jid, chat, sender, id, text, cursor.getLong(6), fromMe, group, attachment)
-        }
+        // A schema we cannot restore must never interrupt normal preservation.
+        val snapshot = runCatching { MessageRestore.capture(db, cursor.getLong(0), jid) }.getOrNull()
+        val queued = dispatchToManagerApp(jid, chat, sender, id, text, cursor.getLong(6),
+            fromMe, group, attachment, snapshot)
         if (queued) {
             queuedIds.get()?.add(id)
         } else warnPreservationUnconfirmed()
@@ -380,7 +380,7 @@ class PreserveDeleteForMeHook(
     private fun dispatchToManagerApp(
         jid: String, chatName: String, senderName: String, msgId: String,
         text: String, timestamp: Long, fromMe: Boolean, isGroup: Boolean
-    ): Boolean = dispatchToManagerApp(jid, chatName, senderName, msgId, text, timestamp, fromMe, isGroup, null)
+    ): Boolean = dispatchToManagerApp(jid, chatName, senderName, msgId, text, timestamp, fromMe, isGroup, null, null)
 
     private fun dispatchToManagerApp(
         jid: String,
@@ -391,7 +391,8 @@ class PreserveDeleteForMeHook(
         timestamp: Long,
         fromMe: Boolean,
         isGroup: Boolean,
-        attachment: VaultMedia.Pending?
+        attachment: VaultMedia.Pending?,
+        snapshot: ByteArray?
     ): Boolean {
         return try {
             val bundle = Bundle().apply {
@@ -403,6 +404,7 @@ class PreserveDeleteForMeHook(
                 putLong("timestamp", timestamp)
                 putBoolean("fromMe", fromMe)
                 putBoolean("isGroup", isGroup)
+                snapshot?.let { putByteArray("restoreSnapshot", it) }
                 attachment?.attach(this)
             }
             // This runs inside WhatsApp's delete path. Do not wait for the manager process or its

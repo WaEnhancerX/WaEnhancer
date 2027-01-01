@@ -2,8 +2,6 @@ package com.waenhancer.xposed.features.media
 
 import android.content.Context
 import android.content.SharedPreferences
-import android.os.Bundle
-import android.os.Parcelable
 import android.view.Menu
 import android.view.View
 import android.widget.Button
@@ -15,7 +13,6 @@ import com.waenhancer.xposed.core.db.MessageStore
 import com.waenhancer.xposed.core.wa.WaMessage
 import de.robv.android.xposed.XC_MethodHook
 import java.io.File
-import java.lang.reflect.Modifier
 
 class StickerExportHook(ctx: Context, loader: ClassLoader, settings: SharedPreferences) :
     BaseFeature(ctx, loader, settings) {
@@ -24,28 +21,19 @@ class StickerExportHook(ctx: Context, loader: ClassLoader, settings: SharedPrefe
     override fun hook() {
         if (!isEnabled("export_stickers")) return
         val sheet = classLoader.loadClass("com.whatsapp.stickers.ui.info.bottomsheet.StickerInfoBottomSheet")
-        val bind = sheet.declaredMethods.single {
-            it.returnType == Void.TYPE && it.parameterTypes.contentEquals(arrayOf(Bundle::class.java, View::class.java))
-        }
-        val model = sheet.declaredFields.single { field ->
-            !Modifier.isStatic(field.modifiers) && Parcelable::class.java.isAssignableFrom(field.type) &&
-                field.type.declaredFields.count { it.type == String::class.java && !Modifier.isStatic(it.modifiers) } >= 5
-        }.apply { isAccessible = true }
-        val strings = model.type.declaredFields.filter {
-            it.type == String::class.java && !Modifier.isStatic(it.modifiers)
-        }.onEach { it.isAccessible = true }
-        XposedBridge.hookMethod(bind, object : XC_MethodHook() {
+        val binding = StickerDetailsBinding.resolve(sheet)
+        XposedBridge.hookMethod(binding.bind, object : XC_MethodHook() {
             override fun afterHookedMethod(param: MethodHookParam) {
                 if (param.hasThrowable() || !isEnabled("export_stickers")) return
                 val owner = param.thisObject
-                val container = (param.args[1] as View).child("button_container_view") as? LinearLayout ?: return
+                val root = param.args[binding.viewIndex] as? View ?: return
+                val container = root.child("button_container_view") as? LinearLayout ?: return
                 val button = Button(container.context, null, android.R.attr.borderlessButtonStyle).apply {
                     text = label()
                     isAllCaps = false
                     setOnClickListener {
                         if (!isEnabled("export_stickers")) return@setOnClickListener
-                        val sticker = model.get(owner) ?: return@setOnClickListener
-                        val values = strings.mapNotNull { it.get(sticker) as? String }
+                        val values = runCatching { binding.values(owner) }.getOrDefault(emptyList())
                         save(context) { folders -> findSticker(values, folders) }
                     }
                 }

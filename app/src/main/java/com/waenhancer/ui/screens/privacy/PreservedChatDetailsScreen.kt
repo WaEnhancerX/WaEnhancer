@@ -1,13 +1,25 @@
 package com.waenhancer.ui.screens.privacy
 
 import com.waenhancer.app.R
+import com.waenhancer.ui.components.WaexConfirmationBottomSheet
 import com.waenhancer.utils.UiText
 
+import android.widget.Toast
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Restore
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import com.waenhancer.licensing.features.vault.VaultAttachment
 import com.waenhancer.licensing.features.vault.VaultPlaybackHost
 import com.waenhancer.ui.navigation.LocalIsPro
+import com.waenhancer.ui.navigation.LocalOnActivatePro
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -62,6 +74,41 @@ fun PreservedChatDetailsScreen(
     val colors = WaexTheme.colors
     val typography = WaexTheme.typography
     val spacing = WaexTheme.spacing
+
+    val context = LocalContext.current.applicationContext
+    val scope = rememberCoroutineScope()
+    val pro = LocalIsPro.current
+    val activate = LocalOnActivatePro.current
+    var selected by remember(chat.id) { mutableStateOf<VaultRestoreRequest?>(null) }
+    var restoring by remember(chat.id) { mutableStateOf<String?>(null) }
+    val restoreLabel = UiText.get(R.string.vault_restore, "Restore")
+    selected?.let { request ->
+        val locked = request.media && !pro
+        WaexConfirmationBottomSheet(
+            title = if (locked) UiText.get(R.string.vault_restore_pro, "Restoring media requires Pro.")
+                else UiText.get(R.string.vault_restore_title, "Restore message?"),
+            message = if (locked) UiText.get(R.string.vault_restore_pro_body, "You can restore text messages for free. Activate Pro to restore photos, videos, audio and other attachments.")
+                else UiText.get(R.string.vault_restore_body, "Restore this message to the original chat on this device? After restoration, it will be removed from the vault. It will not be sent again."),
+            confirmLabel = if (locked) UiText.get(R.string.waex_ui_activate_pro_license, "Activate Pro License") else restoreLabel,
+            onDismiss = { selected = null },
+            onConfirm = {
+                selected = null
+                if (locked) {
+                    activate()
+                } else {
+                    restoring = request.id.toString()
+                    scope.launch {
+                        try {
+                            val status = restoreVaultMessage(context, request)
+                            Toast.makeText(context, status, Toast.LENGTH_LONG).show()
+                        } finally {
+                            restoring = null
+                        }
+                    }
+                }
+            }
+        )
+    }
 
     // Intercept system back button / gesture to return to conversations list
     BackHandler(enabled = true) {
@@ -147,7 +194,34 @@ fun PreservedChatDetailsScreen(
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 items(chat.messages, key = { it.id }) { message ->
-                    PreservedMessageBubble(message = message, isGroup = chat.isGroup)
+                    val action: @Composable () -> Unit = {
+                        IconButton(onClick = {
+                            restoring = message.id
+                            scope.launch {
+                                try {
+                                    selected = prepareVaultRestore(context, message.id.toLong())
+                                    if (selected == null) {
+                                        Toast.makeText(context, missingRestoreMessage(), Toast.LENGTH_LONG).show()
+                                    }
+                                } finally {
+                                    restoring = null
+                                }
+                            }
+                        }, enabled = restoring == null && selected == null) {
+                            if (restoring == message.id) {
+                                CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
+                            } else {
+                                Icon(Icons.Rounded.Restore, contentDescription = restoreLabel, tint = colors.primary)
+                            }
+                        }
+                    }
+                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                        if (message.isFromMe) action()
+                        Box(Modifier.weight(1f)) {
+                            PreservedMessageBubble(message = message, isGroup = chat.isGroup)
+                        }
+                        if (!message.isFromMe) action()
+                    }
                 }
             }
         }
@@ -207,7 +281,7 @@ private fun PreservedMessageBubble(
             modifier = when {
                 compact -> Modifier.width(232.dp)
                 audio -> Modifier.width(276.dp)
-                else -> Modifier.fillMaxWidth(0.88f)
+                else -> Modifier.fillMaxWidth()
             }
         ) {
             Column(

@@ -39,7 +39,7 @@ import com.waenhancer.ui.navigation.LocalWaexPreferenceManager
 import com.waenhancer.app.BuildConfig
 import com.waenhancer.update.ReleaseRepository
 import com.waenhancer.update.InstalledBuild
-import com.waenhancer.ui.components.RiskConfirmDialog
+import com.waenhancer.ui.components.WaexConfirmationBottomSheet
 import com.waenhancer.ui.components.installRiskMessage
 import com.waenhancer.update.WaexAsset
 import com.waenhancer.update.WaexRelease
@@ -202,7 +202,7 @@ fun ReleaseDetailsScreen(tagName: String) {
     }
 
     pendingRisk?.let { (message, proceed) ->
-        RiskConfirmDialog(
+        WaexConfirmationBottomSheet(
             title = UiText.get(R.string.waex_ui_install_risk_title, "Install this build?"),
             message = message,
             confirmLabel = UiText.get(R.string.waex_ui_install_risk_confirm, "Install anyway"),
